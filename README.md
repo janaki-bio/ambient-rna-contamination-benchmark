@@ -58,8 +58,8 @@ Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, SoupX
 ## Quick start: reproduce one seed
 
 ```bash
-git clone [repository URL]
-cd [repository]
+git clone https://github.com/janaki-bio/ambient-rna-contamination-benchmark.git
+cd ambient-rna-contamination-benchmark
 
 # 1. Build the analysis image
 docker build -t ambient-r:0.4 containers/r-env

@@ -1,0 +1,8 @@
+# Grid DE and scoring, 2026-10-05
+preflight_04q analysis/checks/04q_method_results_complete.R
+de_s1 analysis/04_methods_de.R SEED=1 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_s2 analysis/04_methods_de.R SEED=2 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_s3 analysis/04_methods_de.R SEED=3 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_s4 analysis/04_methods_de.R SEED=4 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_s5 analysis/04_methods_de.R SEED=5 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+grid_summary analysis/04_grid_summary.R

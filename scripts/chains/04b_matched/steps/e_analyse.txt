@@ -1,0 +1,2 @@
+# E analyse over all sets and seeds (primary and robust in diff_vs_none.csv)
+analyse_all analysis/04b_matched_error.R MODE=analyse SETS=phase4,fastcar,datacl,eq,mm SEEDS=1,2,3,4,5 OUT=results/04b_matched

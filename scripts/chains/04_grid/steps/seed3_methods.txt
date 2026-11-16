@@ -1,0 +1,47 @@
+# Seed 3 method steps only (after 04k summary fix, 2026-10-05)
+meth_s3_f0_16 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=16
+meth_s3_f0_33 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=33
+meth_s3_f0_34 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=34
+meth_s3_f0_35 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=35
+meth_s3_f0_24 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=24
+meth_s3_f0_25 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=25
+meth_s3_f0_28 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=28
+meth_s3_f0_17 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=17
+meth_s3_f0_29 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=29
+meth_s3_f0_36 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=36
+meth_s3_f0_37 analysis/04_methods_sample.R SEED=3 SCENARIO=f0 SAMPLE=37
+meth_s3_c1_f0.02_16 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.02 SAMPLE=16
+meth_s3_c1_f0.02_34 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.02 SAMPLE=34
+meth_s3_c1_f0.02_24 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.02 SAMPLE=24
+meth_s3_c1_f0.02_36 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.02 SAMPLE=36
+meth_s3_c1_f0.02_37 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.02 SAMPLE=37
+meth_s3_c1_f0.05_16 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.05 SAMPLE=16
+meth_s3_c1_f0.05_34 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.05 SAMPLE=34
+meth_s3_c1_f0.05_24 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.05 SAMPLE=24
+meth_s3_c1_f0.05_36 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.05 SAMPLE=36
+meth_s3_c1_f0.05_37 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.05 SAMPLE=37
+meth_s3_c1_f0.10_16 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.10 SAMPLE=16 STOP_ON_FAIL=1
+meth_s3_c1_f0.10_34 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.10 SAMPLE=34 STOP_ON_FAIL=1
+meth_s3_c1_f0.10_24 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.10 SAMPLE=24 STOP_ON_FAIL=1
+meth_s3_c1_f0.10_36 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.10 SAMPLE=36 STOP_ON_FAIL=1
+meth_s3_c1_f0.10_37 analysis/04_methods_sample.R SEED=3 SCENARIO=c1_f0.10 SAMPLE=37 STOP_ON_FAIL=1
+meth_s3_c6_f0.02_16 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.02 SAMPLE=16
+meth_s3_c6_f0.02_34 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.02 SAMPLE=34
+meth_s3_c6_f0.02_24 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.02 SAMPLE=24
+meth_s3_c6_f0.02_36 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.02 SAMPLE=36
+meth_s3_c6_f0.02_37 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.02 SAMPLE=37
+meth_s3_c6_f0.05_16 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.05 SAMPLE=16
+meth_s3_c6_f0.05_34 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.05 SAMPLE=34
+meth_s3_c6_f0.05_24 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.05 SAMPLE=24
+meth_s3_c6_f0.05_36 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.05 SAMPLE=36
+meth_s3_c6_f0.05_37 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.05 SAMPLE=37
+meth_s3_c6_f0.10_16 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.10 SAMPLE=16
+meth_s3_c6_f0.10_34 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.10 SAMPLE=34
+meth_s3_c6_f0.10_24 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.10 SAMPLE=24
+meth_s3_c6_f0.10_36 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.10 SAMPLE=36
+meth_s3_c6_f0.10_37 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.10 SAMPLE=37
+meth_s3_c6_f0.20_16 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.20 SAMPLE=16
+meth_s3_c6_f0.20_34 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.20 SAMPLE=34
+meth_s3_c6_f0.20_24 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.20 SAMPLE=24
+meth_s3_c6_f0.20_36 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.20 SAMPLE=36
+meth_s3_c6_f0.20_37 analysis/04_methods_sample.R SEED=3 SCENARIO=c6_f0.20 SAMPLE=37

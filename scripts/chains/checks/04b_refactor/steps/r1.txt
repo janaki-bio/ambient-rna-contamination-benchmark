@@ -1,0 +1,40 @@
+# R1 code commit: f40473ee253e5f917aabcfa216e73e57cdfbef35
+# Phase 4b step 5 R1 (after the refactor). Backups of 04k seed 1 and 04p seed 2 are copied to results/checks/04b_refactor/r1/ before this list runs.
+r1_files analysis/checks/04y_refactor_regression.R MODE=record TAG=r1 PART=files
+r1_null analysis/checks/04y_refactor_regression.R MODE=record TAG=r1 PART=null
+r1_seed1 analysis/checks/04y_refactor_regression.R MODE=record TAG=r1 PART=seed SEED=1
+r1_seed2 analysis/checks/04y_refactor_regression.R MODE=record TAG=r1 PART=seed SEED=2
+r1_seed3 analysis/checks/04y_refactor_regression.R MODE=record TAG=r1 PART=seed SEED=3
+r1_seed4 analysis/checks/04y_refactor_regression.R MODE=record TAG=r1 PART=seed SEED=4
+r1_seed5 analysis/checks/04y_refactor_regression.R MODE=record TAG=r1 PART=seed SEED=5
+r1_compare analysis/checks/04y_refactor_regression.R MODE=compare
+r1_guards1 analysis/checks/04y_refactor_regression.R MODE=guards SEED=1
+r1_guards2 analysis/checks/04y_refactor_regression.R MODE=guards SEED=2
+r1_plans analysis/04_sim_plan.R PLAN_OUT_ROOT=results/checks/04b_refactor/r1/plans
+r1_gen_s1_planted_33 analysis/04_sim_generate.R SEED=1 LAYER=planted SAMPLE=33 OUT_FILE=results/checks/04b_refactor/r1/gen/seed1_planted_sample33.rds
+r1_gen_s1_c6_f0.20_33 analysis/04_sim_generate.R SEED=1 LAYER=c6_f0.20 SAMPLE=33 OUT_FILE=results/checks/04b_refactor/r1/gen/seed1_c6_f0.20_sample33.rds
+r1_gen_s2_planted_29 analysis/04_sim_generate.R SEED=2 LAYER=planted SAMPLE=29 OUT_FILE=results/checks/04b_refactor/r1/gen/seed2_planted_sample29.rds
+r1_gen_s2_c1_f0.02_29 analysis/04_sim_generate.R SEED=2 LAYER=c1_f0.02 SAMPLE=29 OUT_FILE=results/checks/04b_refactor/r1/gen/seed2_c1_f0.02_sample29.rds
+r1_gen_s3_planted_37 analysis/04_sim_generate.R SEED=3 LAYER=planted SAMPLE=37 OUT_FILE=results/checks/04b_refactor/r1/gen/seed3_planted_sample37.rds
+r1_gen_s3_c6_f0.10_37 analysis/04_sim_generate.R SEED=3 LAYER=c6_f0.10 SAMPLE=37 OUT_FILE=results/checks/04b_refactor/r1/gen/seed3_c6_f0.10_sample37.rds
+r1_gen_s4_planted_17 analysis/04_sim_generate.R SEED=4 LAYER=planted SAMPLE=17 OUT_FILE=results/checks/04b_refactor/r1/gen/seed4_planted_sample17.rds
+r1_gen_s4_c1_f0.05_17 analysis/04_sim_generate.R SEED=4 LAYER=c1_f0.05 SAMPLE=17 OUT_FILE=results/checks/04b_refactor/r1/gen/seed4_c1_f0.05_sample17.rds
+r1_gen_s5_planted_25 analysis/04_sim_generate.R SEED=5 LAYER=planted SAMPLE=25 OUT_FILE=results/checks/04b_refactor/r1/gen/seed5_planted_sample25.rds
+r1_gen_s5_c6_f0.02_25 analysis/04_sim_generate.R SEED=5 LAYER=c6_f0.02 SAMPLE=25 OUT_FILE=results/checks/04b_refactor/r1/gen/seed5_c6_f0.02_sample25.rds
+r1_04k_guard16 analysis/checks/04k_sim_checks.R SEED=1 LAYER=loader_guard SAMPLE=16
+r1_04k_guard33 analysis/checks/04k_sim_checks.R SEED=1 LAYER=loader_guard SAMPLE=33
+r1_04k_repro_planted16 analysis/checks/04k_sim_checks.R SEED=1 LAYER=reproduce REPRO_LAYER=planted SAMPLE=16
+r1_04k_repro_c6_f0.10_33 analysis/checks/04k_sim_checks.R SEED=1 LAYER=reproduce REPRO_LAYER=c6_f0.10 SAMPLE=33
+r1_04k_c6_f0.10_37 analysis/checks/04k_sim_checks.R SEED=1 LAYER=c6_f0.10 SAMPLE=37
+r1_04k_summary analysis/checks/04k_sim_checks.R SEED=1 SAMPLE=summary
+r1_04p_seed1 analysis/checks/04p_method_file_guard_check.R SEED=1
+r1_04p_seed2 analysis/checks/04p_method_file_guard_check.R SEED=2
+r1_04p_seed3 analysis/checks/04p_method_file_guard_check.R SEED=3
+r1_04p_seed4 analysis/checks/04p_method_file_guard_check.R SEED=4
+r1_04p_seed5 analysis/checks/04p_method_file_guard_check.R SEED=5
+r1_methods analysis/04_methods_sample.R SEED=1 SCENARIO=c6_f0.10 SAMPLE=37 OUT_DIR=results/checks/04b_refactor/r1/methods/rds RES_DIR=results/checks/04b_refactor/r1/methods/csv
+r1_fastcar analysis/04b_fastcar_sample.R SEED=1 SCENARIO=c6_f0.10 SAMPLE=34 VARIANT=primary OUT_DIR=results/checks/04b_refactor/r1/fastcar/rds RES_DIR=results/checks/04b_refactor/r1/fastcar/csv
+r1_de analysis/04_methods_de.R SEED=1 SCENARIOS=f0,c6_f0.10 SET=refactor_r1
+r1_null_methods analysis/04_methods_sample.R SEED=0 SCENARIO=null_f0 SAMPLE=37 OUT_DIR=results/checks/04b_refactor/r1/null_smoke/rds RES_DIR=results/checks/04b_refactor/r1/null_smoke/csv
+r1_null_fastcar analysis/04b_fastcar_sample.R SEED=0 SCENARIO=null_f0 SAMPLE=37 VARIANT=primary OUT_DIR=results/checks/04b_refactor/r1/null_smoke/fastcar_rds RES_DIR=results/checks/04b_refactor/r1/null_smoke/fastcar_csv
+r1_units analysis/checks/04y_refactor_regression.R MODE=units

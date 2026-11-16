@@ -1,0 +1,13 @@
+# 04r soup window check, 2026-10-06
+chk04r_16 analysis/checks/04r_soup_window_check.R SAMPLE=16
+chk04r_33 analysis/checks/04r_soup_window_check.R SAMPLE=33
+chk04r_34 analysis/checks/04r_soup_window_check.R SAMPLE=34
+chk04r_35 analysis/checks/04r_soup_window_check.R SAMPLE=35
+chk04r_24 analysis/checks/04r_soup_window_check.R SAMPLE=24
+chk04r_25 analysis/checks/04r_soup_window_check.R SAMPLE=25
+chk04r_28 analysis/checks/04r_soup_window_check.R SAMPLE=28
+chk04r_17 analysis/checks/04r_soup_window_check.R SAMPLE=17
+chk04r_29 analysis/checks/04r_soup_window_check.R SAMPLE=29
+chk04r_36 analysis/checks/04r_soup_window_check.R SAMPLE=36
+chk04r_37 analysis/checks/04r_soup_window_check.R SAMPLE=37
+chk04r_summary analysis/checks/04r_soup_window_check.R SAMPLE=summary

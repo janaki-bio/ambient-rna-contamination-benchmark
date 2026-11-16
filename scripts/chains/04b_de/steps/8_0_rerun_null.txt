@@ -1,0 +1,1 @@
+reg_null analysis/04b_null_de.R SCENARIO=null_f0 METHODS=none RES_DIR=results/04b_de/regression/null_f0

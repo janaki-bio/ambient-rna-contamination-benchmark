@@ -1,0 +1,1 @@
+fc_f0_37 analysis/checks/04u_fastcar_feasibility.R SEED=1 SCENARIO=f0 SAMPLE=37

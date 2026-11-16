@@ -1,0 +1,8 @@
+# Phase 4b step 7.0 small regression: existing generator branches md5-identical; 04y guards seed 1
+regen_planted_s1_16 analysis/04_sim_generate.R SEED=1 LAYER=planted SAMPLE=16 OUT_FILE=results/04b_mm/regression/regen/planted_s1_16.rds
+regen_c6_f0.10_s1_33 analysis/04_sim_generate.R SEED=1 LAYER=c6_f0.10 SAMPLE=33 OUT_FILE=results/04b_mm/regression/regen/c6_f0.10_s1_33.rds
+regen_c6_f0.05_s2_35 analysis/04_sim_generate.R SEED=2 LAYER=c6_f0.05 SAMPLE=35 OUT_FILE=results/04b_mm/regression/regen/c6_f0.05_s2_35.rds
+regen_eq_added_28 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=28 OUT_FILE=results/04b_mm/regression/regen/eq_added_28.rds
+regen_eq_s3_24 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=24 OUT_FILE=results/04b_mm/regression/regen/eq_s3_24.rds
+regen_eq_null_28 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=28 OUT_FILE=results/04b_mm/regression/regen/eq_null_28.rds
+guards_s1 analysis/checks/04y_refactor_regression.R MODE=guards SEED=1

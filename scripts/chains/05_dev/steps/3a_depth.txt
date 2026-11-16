@@ -1,0 +1,6 @@
+# 2026-10-24 Phase 5 step 3a: cell library sizes per signal unit (one process per seed)
+dep_s1 analysis/05c_unit_depth.R SEED=1 DONE_FILE=results/05_dev/depth/seed1.csv
+dep_s2 analysis/05c_unit_depth.R SEED=2 DONE_FILE=results/05_dev/depth/seed2.csv
+dep_s3 analysis/05c_unit_depth.R SEED=3 DONE_FILE=results/05_dev/depth/seed3.csv
+dep_s4 analysis/05c_unit_depth.R SEED=4 DONE_FILE=results/05_dev/depth/seed4.csv
+dep_s5 analysis/05c_unit_depth.R SEED=5 DONE_FILE=results/05_dev/depth/seed5.csv

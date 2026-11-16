@@ -1,0 +1,5 @@
+# Step 4.6 addendum (model-change check), 2026-10-10: regression of the script changes (light).
+# Before running: back up results/04_sens/{sets.*,class_check.csv} and legacy/no_pool24 compare/ to the scratchpad, then diff.
+sets analysis/04_sens_sets.R
+cmp_legacy analysis/04_sens_compare.R SET=legacy
+cmp_no_pool24 analysis/04_sens_compare.R SET=no_pool24 SEEDS_SEPARATE=1,3

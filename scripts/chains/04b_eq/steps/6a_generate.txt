@@ -1,0 +1,78 @@
+# Phase 4b step 6a: equal-contamination generation (c6, f 0.05, both groups); code at 250da92 + 04z
+eqgen_added_16 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=16 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample16.csv
+eqgen_added_33 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=33 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample33.csv
+eqgen_added_34 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=34 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample34.csv
+eqgen_added_35 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=35 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample35.csv
+eqgen_added_24 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=24 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample24.csv
+eqgen_added_25 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=25 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample25.csv
+eqgen_added_28 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=28 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample28.csv
+eqgen_added_17 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=17 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample17.csv
+eqgen_added_29 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=29 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample29.csv
+eqgen_added_36 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=36 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample36.csv
+eqgen_added_37 analysis/04_sim_generate.R LAYER=eq_added SAMPLE=37 DONE_FILE=results/04_sim/eq_c6_f0.05/added_sample37.csv
+eqgen_s1_16 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=16 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample16.csv
+eqgen_s1_33 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=33 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample33.csv
+eqgen_s1_34 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=34 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample34.csv
+eqgen_s1_35 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=35 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample35.csv
+eqgen_s1_24 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=24 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample24.csv
+eqgen_s1_25 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=25 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample25.csv
+eqgen_s1_28 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=28 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample28.csv
+eqgen_s1_17 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=17 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample17.csv
+eqgen_s1_29 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=29 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample29.csv
+eqgen_s1_36 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=36 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample36.csv
+eqgen_s1_37 analysis/04_sim_generate.R SEED=1 LAYER=eq_c6_f0.05 SAMPLE=37 DONE_FILE=results/04_sim/seed1/eq_c6_f0.05/sample37.csv
+eqgen_s2_16 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=16 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample16.csv
+eqgen_s2_33 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=33 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample33.csv
+eqgen_s2_34 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=34 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample34.csv
+eqgen_s2_35 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=35 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample35.csv
+eqgen_s2_24 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=24 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample24.csv
+eqgen_s2_25 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=25 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample25.csv
+eqgen_s2_28 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=28 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample28.csv
+eqgen_s2_17 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=17 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample17.csv
+eqgen_s2_29 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=29 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample29.csv
+eqgen_s2_36 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=36 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample36.csv
+eqgen_s2_37 analysis/04_sim_generate.R SEED=2 LAYER=eq_c6_f0.05 SAMPLE=37 DONE_FILE=results/04_sim/seed2/eq_c6_f0.05/sample37.csv
+eqgen_s3_16 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=16 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample16.csv
+eqgen_s3_33 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=33 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample33.csv
+eqgen_s3_34 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=34 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample34.csv
+eqgen_s3_35 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=35 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample35.csv
+eqgen_s3_24 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=24 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample24.csv
+eqgen_s3_25 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=25 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample25.csv
+eqgen_s3_28 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=28 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample28.csv
+eqgen_s3_17 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=17 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample17.csv
+eqgen_s3_29 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=29 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample29.csv
+eqgen_s3_36 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=36 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample36.csv
+eqgen_s3_37 analysis/04_sim_generate.R SEED=3 LAYER=eq_c6_f0.05 SAMPLE=37 DONE_FILE=results/04_sim/seed3/eq_c6_f0.05/sample37.csv
+eqgen_s4_16 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=16 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample16.csv
+eqgen_s4_33 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=33 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample33.csv
+eqgen_s4_34 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=34 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample34.csv
+eqgen_s4_35 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=35 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample35.csv
+eqgen_s4_24 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=24 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample24.csv
+eqgen_s4_25 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=25 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample25.csv
+eqgen_s4_28 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=28 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample28.csv
+eqgen_s4_17 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=17 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample17.csv
+eqgen_s4_29 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=29 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample29.csv
+eqgen_s4_36 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=36 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample36.csv
+eqgen_s4_37 analysis/04_sim_generate.R SEED=4 LAYER=eq_c6_f0.05 SAMPLE=37 DONE_FILE=results/04_sim/seed4/eq_c6_f0.05/sample37.csv
+eqgen_s5_16 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=16 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample16.csv
+eqgen_s5_33 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=33 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample33.csv
+eqgen_s5_34 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=34 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample34.csv
+eqgen_s5_35 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=35 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample35.csv
+eqgen_s5_24 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=24 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample24.csv
+eqgen_s5_25 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=25 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample25.csv
+eqgen_s5_28 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=28 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample28.csv
+eqgen_s5_17 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=17 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample17.csv
+eqgen_s5_29 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=29 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample29.csv
+eqgen_s5_36 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=36 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample36.csv
+eqgen_s5_37 analysis/04_sim_generate.R SEED=5 LAYER=eq_c6_f0.05 SAMPLE=37 DONE_FILE=results/04_sim/seed5/eq_c6_f0.05/sample37.csv
+eqgen_null_16 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=16 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample16.csv
+eqgen_null_33 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=33 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample33.csv
+eqgen_null_34 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=34 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample34.csv
+eqgen_null_35 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=35 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample35.csv
+eqgen_null_24 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=24 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample24.csv
+eqgen_null_25 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=25 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample25.csv
+eqgen_null_28 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=28 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample28.csv
+eqgen_null_17 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=17 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample17.csv
+eqgen_null_29 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=29 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample29.csv
+eqgen_null_36 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=36 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample36.csv
+eqgen_null_37 analysis/04_sim_generate.R LAYER=eq_null_c6_f0.05 SAMPLE=37 DONE_FILE=results/04_sim/null/eq_null_c6_f0.05/sample37.csv

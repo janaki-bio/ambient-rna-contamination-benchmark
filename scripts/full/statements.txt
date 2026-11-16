@@ -1,0 +1,3 @@
+# Phase 4b step 8.3: judged statements from the step-8 DE outputs (run on its own originally;
+# results/04b_de/statements/). Run after scripts/chains/04b_de/steps/8_1_de.txt.
+statements analysis/04b_statements.R

@@ -1,0 +1,15 @@
+# Phase 4 null scenario (analysis/04_null.R): 11 pseudo-bulk checks, then the 40 DE runs.
+# REBUILT 2026-11-15 from the run's log (results/04_null/logs/, 2026-10-04): the original list
+# was not kept. Tags and order as logged; parameters from the tags and the script's header.
+null_pb_16 analysis/04_null.R SAMPLE=16
+null_pb_33 analysis/04_null.R SAMPLE=33
+null_pb_34 analysis/04_null.R SAMPLE=34
+null_pb_35 analysis/04_null.R SAMPLE=35
+null_pb_24 analysis/04_null.R SAMPLE=24
+null_pb_25 analysis/04_null.R SAMPLE=25
+null_pb_28 analysis/04_null.R SAMPLE=28
+null_pb_17 analysis/04_null.R SAMPLE=17
+null_pb_29 analysis/04_null.R SAMPLE=29
+null_pb_36 analysis/04_null.R SAMPLE=36
+null_pb_37 analysis/04_null.R SAMPLE=37
+null_de analysis/04_null.R SAMPLE=de

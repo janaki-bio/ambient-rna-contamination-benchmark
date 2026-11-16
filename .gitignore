@@ -1,0 +1,17 @@
+# Large files: never commit data or results (folders kept via .gitkeep)
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Secrets
+.env
+
+# Python
+__pycache__/

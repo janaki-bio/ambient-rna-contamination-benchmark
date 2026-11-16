@@ -1,0 +1,8 @@
+# Phase 4b step 5 R0 (before the refactor; check script at b43cd5a)
+r0_files analysis/checks/04y_refactor_regression.R MODE=record TAG=r0 PART=files
+r0_null analysis/checks/04y_refactor_regression.R MODE=record TAG=r0 PART=null
+r0_seed1 analysis/checks/04y_refactor_regression.R MODE=record TAG=r0 PART=seed SEED=1
+r0_seed2 analysis/checks/04y_refactor_regression.R MODE=record TAG=r0 PART=seed SEED=2
+r0_seed3 analysis/checks/04y_refactor_regression.R MODE=record TAG=r0 PART=seed SEED=3
+r0_seed4 analysis/checks/04y_refactor_regression.R MODE=record TAG=r0 PART=seed SEED=4
+r0_seed5 analysis/checks/04y_refactor_regression.R MODE=record TAG=r0 PART=seed SEED=5

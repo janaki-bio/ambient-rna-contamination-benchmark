@@ -1,0 +1,12 @@
+de_soupx_peak_s2 analysis/04_methods_de.R SEED=2 SET=soupx_peak SOUPX_IN_DIR=data/intermediate/04_sens/soupx_peak SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_soupx_low10_s2 analysis/04_methods_de.R SEED=2 SET=soupx_low10 SOUPX_IN_DIR=data/intermediate/04_sens/soupx_low10 SCENARIOS=f0,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_soupx_peak_s3 analysis/04_methods_de.R SEED=3 SET=soupx_peak SOUPX_IN_DIR=data/intermediate/04_sens/soupx_peak SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_soupx_low10_s3 analysis/04_methods_de.R SEED=3 SET=soupx_low10 SOUPX_IN_DIR=data/intermediate/04_sens/soupx_low10 SCENARIOS=f0,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_soupx_peak_s4 analysis/04_methods_de.R SEED=4 SET=soupx_peak SOUPX_IN_DIR=data/intermediate/04_sens/soupx_peak SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_soupx_low10_s4 analysis/04_methods_de.R SEED=4 SET=soupx_low10 SOUPX_IN_DIR=data/intermediate/04_sens/soupx_low10 SCENARIOS=f0,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_soupx_peak_s5 analysis/04_methods_de.R SEED=5 SET=soupx_peak SOUPX_IN_DIR=data/intermediate/04_sens/soupx_peak SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_soupx_low10_s5 analysis/04_methods_de.R SEED=5 SET=soupx_low10 SOUPX_IN_DIR=data/intermediate/04_sens/soupx_low10 SCENARIOS=f0,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+sum_soupx_peak analysis/04_grid_summary.R SET=soupx_peak CC_DIR=results/04_sens/soupx_peak/per_sample
+cmp_soupx_peak analysis/04_sens_compare.R SET=soupx_peak
+sum_soupx_low10 analysis/04_grid_summary.R SET=soupx_low10 SCENARIOS=f0,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20 CC_DIR=results/04_sens/soupx_low10/per_sample
+cmp_soupx_low10 analysis/04_sens_compare.R SET=soupx_low10

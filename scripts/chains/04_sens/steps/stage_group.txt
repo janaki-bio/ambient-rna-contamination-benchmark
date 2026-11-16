@@ -1,0 +1,10 @@
+# Step 4.6 addendum: set stage_group (~ stage + group on all 11 samples, DE only), 2026-10-10
+de_stage_group_s1 analysis/04_methods_de.R SEED=1 SET=stage_group FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_stage_group_s2 analysis/04_methods_de.R SEED=2 SET=stage_group FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_stage_group_s3 analysis/04_methods_de.R SEED=3 SET=stage_group FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_stage_group_s4 analysis/04_methods_de.R SEED=4 SET=stage_group FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_stage_group_s5 analysis/04_methods_de.R SEED=5 SET=stage_group FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+sum_stage_group analysis/04_grid_summary.R SET=stage_group
+cmp_stage_group analysis/04_sens_compare.R SET=stage_group
+cmp_one_per_pool_vs_sg analysis/04_sens_compare.R SET=one_per_pool BASE=stage_group
+cmp_no_pool24_vs_sg analysis/04_sens_compare.R SET=no_pool24 BASE=stage_group SEEDS_SEPARATE=1,3

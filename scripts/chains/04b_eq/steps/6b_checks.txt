@@ -1,0 +1,87 @@
+# Phase 4b step 6b: 04z checks (stop on any failure)
+eqchk_qref analysis/checks/04z_eq_checks.R LAYER=qref
+eqchk_added_16 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=16
+eqchk_added_33 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=33
+eqchk_added_34 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=34
+eqchk_added_35 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=35
+eqchk_added_24 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=24
+eqchk_added_25 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=25
+eqchk_added_28 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=28
+eqchk_added_17 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=17
+eqchk_added_29 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=29
+eqchk_added_36 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=36
+eqchk_added_37 analysis/checks/04z_eq_checks.R LAYER=added SAMPLE=37
+eqchk_s1_16 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=16
+eqchk_s1_33 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=33
+eqchk_s1_34 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=34
+eqchk_s1_35 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=35
+eqchk_s1_24 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=24
+eqchk_s1_25 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=25
+eqchk_s1_28 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=28
+eqchk_s1_17 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=17
+eqchk_s1_29 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=29
+eqchk_s1_36 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=36
+eqchk_s1_37 analysis/checks/04z_eq_checks.R LAYER=eq SEED=1 SAMPLE=37
+eqchk_s2_16 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=16
+eqchk_s2_33 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=33
+eqchk_s2_34 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=34
+eqchk_s2_35 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=35
+eqchk_s2_24 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=24
+eqchk_s2_25 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=25
+eqchk_s2_28 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=28
+eqchk_s2_17 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=17
+eqchk_s2_29 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=29
+eqchk_s2_36 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=36
+eqchk_s2_37 analysis/checks/04z_eq_checks.R LAYER=eq SEED=2 SAMPLE=37
+eqchk_s3_16 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=16
+eqchk_s3_33 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=33
+eqchk_s3_34 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=34
+eqchk_s3_35 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=35
+eqchk_s3_24 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=24
+eqchk_s3_25 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=25
+eqchk_s3_28 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=28
+eqchk_s3_17 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=17
+eqchk_s3_29 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=29
+eqchk_s3_36 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=36
+eqchk_s3_37 analysis/checks/04z_eq_checks.R LAYER=eq SEED=3 SAMPLE=37
+eqchk_s4_16 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=16
+eqchk_s4_33 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=33
+eqchk_s4_34 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=34
+eqchk_s4_35 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=35
+eqchk_s4_24 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=24
+eqchk_s4_25 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=25
+eqchk_s4_28 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=28
+eqchk_s4_17 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=17
+eqchk_s4_29 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=29
+eqchk_s4_36 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=36
+eqchk_s4_37 analysis/checks/04z_eq_checks.R LAYER=eq SEED=4 SAMPLE=37
+eqchk_s5_16 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=16
+eqchk_s5_33 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=33
+eqchk_s5_34 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=34
+eqchk_s5_35 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=35
+eqchk_s5_24 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=24
+eqchk_s5_25 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=25
+eqchk_s5_28 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=28
+eqchk_s5_17 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=17
+eqchk_s5_29 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=29
+eqchk_s5_36 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=36
+eqchk_s5_37 analysis/checks/04z_eq_checks.R LAYER=eq SEED=5 SAMPLE=37
+eqchk_null_16 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=16
+eqchk_null_33 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=33
+eqchk_null_34 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=34
+eqchk_null_35 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=35
+eqchk_null_24 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=24
+eqchk_null_25 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=25
+eqchk_null_28 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=28
+eqchk_null_17 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=17
+eqchk_null_29 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=29
+eqchk_null_36 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=36
+eqchk_null_37 analysis/checks/04z_eq_checks.R LAYER=eq_null SAMPLE=37
+eqchk_repro_added_28 analysis/checks/04z_eq_checks.R LAYER=reproduce REPRO_LAYER=eq_added SAMPLE=28
+eqchk_repro_s1_16 analysis/checks/04z_eq_checks.R LAYER=reproduce REPRO_LAYER=eq_c6_f0.05 SEED=1 SAMPLE=16
+eqchk_repro_s2_16 analysis/checks/04z_eq_checks.R LAYER=reproduce REPRO_LAYER=eq_c6_f0.05 SEED=2 SAMPLE=16
+eqchk_repro_s3_28 analysis/checks/04z_eq_checks.R LAYER=reproduce REPRO_LAYER=eq_c6_f0.05 SEED=3 SAMPLE=28
+eqchk_repro_s4_37 analysis/checks/04z_eq_checks.R LAYER=reproduce REPRO_LAYER=eq_c6_f0.05 SEED=4 SAMPLE=37
+eqchk_repro_s5_28 analysis/checks/04z_eq_checks.R LAYER=reproduce REPRO_LAYER=eq_c6_f0.05 SEED=5 SAMPLE=28
+eqchk_repro_null_24 analysis/checks/04z_eq_checks.R LAYER=reproduce REPRO_LAYER=eq_null_c6_f0.05 SAMPLE=24
+eqchk_summary analysis/checks/04z_eq_checks.R LAYER=summary

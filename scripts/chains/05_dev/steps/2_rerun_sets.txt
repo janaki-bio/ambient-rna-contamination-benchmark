@@ -1,0 +1,15 @@
+# 2026-10-24: 10 c6_f0.20 units with the old sets_error (outputs quarantined first), 3 unaffected units into results/checks/05b_step2/rerun3, then the sets_rerun check
+sg_s1_c6_f0.20_28 analysis/05_signals_sample.R SEED=1 SCENARIO=c6_f0.20 SAMPLE=28 S2=1 DONE_FILE=results/05_dev/signals/seed1/c6_f0.20/sample28.csv
+sg_s2_c6_f0.20_28 analysis/05_signals_sample.R SEED=2 SCENARIO=c6_f0.20 SAMPLE=28 S2=1 DONE_FILE=results/05_dev/signals/seed2/c6_f0.20/sample28.csv
+sg_s2_c6_f0.20_29 analysis/05_signals_sample.R SEED=2 SCENARIO=c6_f0.20 SAMPLE=29 S2=1 DONE_FILE=results/05_dev/signals/seed2/c6_f0.20/sample29.csv
+sg_s2_c6_f0.20_35 analysis/05_signals_sample.R SEED=2 SCENARIO=c6_f0.20 SAMPLE=35 S2=1 DONE_FILE=results/05_dev/signals/seed2/c6_f0.20/sample35.csv
+sg_s2_c6_f0.20_36 analysis/05_signals_sample.R SEED=2 SCENARIO=c6_f0.20 SAMPLE=36 S2=1 DONE_FILE=results/05_dev/signals/seed2/c6_f0.20/sample36.csv
+sg_s3_c6_f0.20_36 analysis/05_signals_sample.R SEED=3 SCENARIO=c6_f0.20 SAMPLE=36 S2=1 DONE_FILE=results/05_dev/signals/seed3/c6_f0.20/sample36.csv
+sg_s3_c6_f0.20_37 analysis/05_signals_sample.R SEED=3 SCENARIO=c6_f0.20 SAMPLE=37 S2=1 DONE_FILE=results/05_dev/signals/seed3/c6_f0.20/sample37.csv
+sg_s4_c6_f0.20_36 analysis/05_signals_sample.R SEED=4 SCENARIO=c6_f0.20 SAMPLE=36 S2=1 DONE_FILE=results/05_dev/signals/seed4/c6_f0.20/sample36.csv
+sg_s5_c6_f0.20_28 analysis/05_signals_sample.R SEED=5 SCENARIO=c6_f0.20 SAMPLE=28 S2=1 DONE_FILE=results/05_dev/signals/seed5/c6_f0.20/sample28.csv
+sg_s5_c6_f0.20_36 analysis/05_signals_sample.R SEED=5 SCENARIO=c6_f0.20 SAMPLE=36 S2=1 DONE_FILE=results/05_dev/signals/seed5/c6_f0.20/sample36.csv
+sg_s1_c6_f0.20_17_rerun3 analysis/05_signals_sample.R SEED=1 SCENARIO=c6_f0.20 SAMPLE=17 S2=1 OUT_DIR=results/checks/05b_step2/rerun3/rds RES_DIR=results/checks/05b_step2/rerun3/csv DONE_FILE=results/checks/05b_step2/rerun3/csv/seed1/c6_f0.20/sample17.csv
+sg_s1_eq_c6_f0.05_16_rerun3 analysis/05_signals_sample.R SEED=1 SCENARIO=eq_c6_f0.05 SAMPLE=16 S2=1 OUT_DIR=results/checks/05b_step2/rerun3/rds RES_DIR=results/checks/05b_step2/rerun3/csv DONE_FILE=results/checks/05b_step2/rerun3/csv/seed1/eq_c6_f0.05/sample16.csv
+sg_s1_mm_w1.00_c6_f0.10_34_rerun3 analysis/05_signals_sample.R SEED=1 SCENARIO=mm_w1.00_c6_f0.10 SAMPLE=34 S2=0 OUT_DIR=results/checks/05b_step2/rerun3/rds RES_DIR=results/checks/05b_step2/rerun3/csv DONE_FILE=results/checks/05b_step2/rerun3/csv/seed1/mm_w1.00_c6_f0.10/sample34.csv
+c2_chk_sets analysis/checks/05b_step2_checks.R MODE=sets_rerun

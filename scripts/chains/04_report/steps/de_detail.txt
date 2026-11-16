@@ -1,0 +1,5 @@
+rde_s1 analysis/04_report_de_detail.R SEED=1
+rde_s2 analysis/04_report_de_detail.R SEED=2
+rde_s3 analysis/04_report_de_detail.R SEED=3
+rde_s4 analysis/04_report_de_detail.R SEED=4
+rde_s5 analysis/04_report_de_detail.R SEED=5

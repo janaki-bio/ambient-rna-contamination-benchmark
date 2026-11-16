@@ -1,0 +1,5 @@
+c2_chk_reg_s2 analysis/checks/05b_step2_checks.R MODE=regress_s2
+c2_det1 analysis/05_signals_sample.R SEED=1 SCENARIO=f0 SAMPLE=29 S2=1 OUT_DIR=results/checks/05b_step2/det1/rds RES_DIR=results/checks/05b_step2/det1/csv
+c2_det2 analysis/05_signals_sample.R SEED=1 SCENARIO=f0 SAMPLE=29 S2=1 OUT_DIR=results/checks/05b_step2/det2/rds RES_DIR=results/checks/05b_step2/det2/csv
+c2_chk_det analysis/checks/05b_step2_checks.R MODE=signals_det
+c2_chk_05a analysis/checks/05b_step2_checks.R MODE=signals_05a

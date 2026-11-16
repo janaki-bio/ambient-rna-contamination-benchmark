@@ -1,0 +1,3 @@
+# Phase 4 report data pack (results/04_report/): reads existing outputs only, including the
+# per-gene DE detail (scripts/chains/04_report/steps/de_detail.txt); run on its own originally.
+report_pack analysis/04_report_pack.R

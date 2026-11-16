@@ -1,0 +1,8 @@
+# Phase 4b step 2 (2026-10-11): save_atomic identity units (one per script type) + 0.4 DE check
+sg_gen analysis/04_sim_generate.R SEED=1 LAYER=c6_f0.10 SAMPLE=37 OUT_FILE=results/checks/safeguards/gen_c6_f0.10_sample37.rds
+sg_04k analysis/checks/04k_sim_checks.R SEED=1 LAYER=c6_f0.10 SAMPLE=37
+sg_meth analysis/04_methods_sample.R SEED=1 SCENARIO=c6_f0.10 SAMPLE=37
+sg_fastcar analysis/checks/04u_fastcar_feasibility.R SEED=1 SCENARIO=c6_f0.10 SAMPLE=34 VARIANT=fixed CUTOFF=150 CC=0.005
+sg_de analysis/04_methods_de.R SEED=1 SET=safeguard_de04 SCENARIOS=f0,c6_f0.10
+sg_summary analysis/04_grid_summary.R SET=regress_default
+sg_compare analysis/04_sens_compare.R SET=legacy

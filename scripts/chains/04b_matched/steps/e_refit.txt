@@ -1,0 +1,26 @@
+# E matched-error refits: one R process per set x seed (docs/decision_log.md, 2026-10-17). mm seed 1 done (check).
+refit_phase4_s1 analysis/04b_matched_error.R MODE=refit SET=phase4 SEED=1 DONE_FILE=data/intermediate/04b_matched/phase4_seed1.rds
+refit_phase4_s2 analysis/04b_matched_error.R MODE=refit SET=phase4 SEED=2 DONE_FILE=data/intermediate/04b_matched/phase4_seed2.rds
+refit_phase4_s3 analysis/04b_matched_error.R MODE=refit SET=phase4 SEED=3 DONE_FILE=data/intermediate/04b_matched/phase4_seed3.rds
+refit_phase4_s4 analysis/04b_matched_error.R MODE=refit SET=phase4 SEED=4 DONE_FILE=data/intermediate/04b_matched/phase4_seed4.rds
+refit_phase4_s5 analysis/04b_matched_error.R MODE=refit SET=phase4 SEED=5 DONE_FILE=data/intermediate/04b_matched/phase4_seed5.rds
+refit_fastcar_s1 analysis/04b_matched_error.R MODE=refit SET=fastcar SEED=1 DONE_FILE=data/intermediate/04b_matched/fastcar_seed1.rds
+refit_fastcar_s2 analysis/04b_matched_error.R MODE=refit SET=fastcar SEED=2 DONE_FILE=data/intermediate/04b_matched/fastcar_seed2.rds
+refit_fastcar_s3 analysis/04b_matched_error.R MODE=refit SET=fastcar SEED=3 DONE_FILE=data/intermediate/04b_matched/fastcar_seed3.rds
+refit_fastcar_s4 analysis/04b_matched_error.R MODE=refit SET=fastcar SEED=4 DONE_FILE=data/intermediate/04b_matched/fastcar_seed4.rds
+refit_fastcar_s5 analysis/04b_matched_error.R MODE=refit SET=fastcar SEED=5 DONE_FILE=data/intermediate/04b_matched/fastcar_seed5.rds
+refit_datacl_s1 analysis/04b_matched_error.R MODE=refit SET=datacl SEED=1 DONE_FILE=data/intermediate/04b_matched/datacl_seed1.rds
+refit_datacl_s2 analysis/04b_matched_error.R MODE=refit SET=datacl SEED=2 DONE_FILE=data/intermediate/04b_matched/datacl_seed2.rds
+refit_datacl_s3 analysis/04b_matched_error.R MODE=refit SET=datacl SEED=3 DONE_FILE=data/intermediate/04b_matched/datacl_seed3.rds
+refit_datacl_s4 analysis/04b_matched_error.R MODE=refit SET=datacl SEED=4 DONE_FILE=data/intermediate/04b_matched/datacl_seed4.rds
+refit_datacl_s5 analysis/04b_matched_error.R MODE=refit SET=datacl SEED=5 DONE_FILE=data/intermediate/04b_matched/datacl_seed5.rds
+refit_eq_s1 analysis/04b_matched_error.R MODE=refit SET=eq SEED=1 DONE_FILE=data/intermediate/04b_matched/eq_seed1.rds
+refit_eq_s2 analysis/04b_matched_error.R MODE=refit SET=eq SEED=2 DONE_FILE=data/intermediate/04b_matched/eq_seed2.rds
+refit_eq_s3 analysis/04b_matched_error.R MODE=refit SET=eq SEED=3 DONE_FILE=data/intermediate/04b_matched/eq_seed3.rds
+refit_eq_s4 analysis/04b_matched_error.R MODE=refit SET=eq SEED=4 DONE_FILE=data/intermediate/04b_matched/eq_seed4.rds
+refit_eq_s5 analysis/04b_matched_error.R MODE=refit SET=eq SEED=5 DONE_FILE=data/intermediate/04b_matched/eq_seed5.rds
+refit_mm_s1 analysis/04b_matched_error.R MODE=refit SET=mm SEED=1 DONE_FILE=data/intermediate/04b_matched/mm_seed1.rds
+refit_mm_s2 analysis/04b_matched_error.R MODE=refit SET=mm SEED=2 DONE_FILE=data/intermediate/04b_matched/mm_seed2.rds
+refit_mm_s3 analysis/04b_matched_error.R MODE=refit SET=mm SEED=3 DONE_FILE=data/intermediate/04b_matched/mm_seed3.rds
+refit_mm_s4 analysis/04b_matched_error.R MODE=refit SET=mm SEED=4 DONE_FILE=data/intermediate/04b_matched/mm_seed4.rds
+refit_mm_s5 analysis/04b_matched_error.R MODE=refit SET=mm SEED=5 DONE_FILE=data/intermediate/04b_matched/mm_seed5.rds

@@ -1,0 +1,7 @@
+# Phase 4b step 8.0 regression: default 04_methods_de.R per seed into a separate folder; null_f0 none vs stored 04_null
+reg_s1 analysis/04_methods_de.R SEED=1 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20 RES_DIR=results/04b_de/regression/seed1
+reg_s2 analysis/04_methods_de.R SEED=2 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20 RES_DIR=results/04b_de/regression/seed2
+reg_s3 analysis/04_methods_de.R SEED=3 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20 RES_DIR=results/04b_de/regression/seed3
+reg_s4 analysis/04_methods_de.R SEED=4 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20 RES_DIR=results/04b_de/regression/seed4
+reg_s5 analysis/04_methods_de.R SEED=5 SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20 RES_DIR=results/04b_de/regression/seed5
+reg_null analysis/04b_null_de.R SCENARIO=null_f0 METHODS=none RES_DIR=results/04b_de/regression/null_f0

@@ -1,0 +1,22 @@
+# Step 4.6 DE-only sensitivity sets (design section 4: set 2 legacy, set 1 one_per_pool, set 4 no_pool24), 2026-10-06
+de_legacy_s1 analysis/04_methods_de.R SEED=1 SET=legacy LEGACY=TRUE SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_legacy_s2 analysis/04_methods_de.R SEED=2 SET=legacy LEGACY=TRUE SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_legacy_s3 analysis/04_methods_de.R SEED=3 SET=legacy LEGACY=TRUE SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_legacy_s4 analysis/04_methods_de.R SEED=4 SET=legacy LEGACY=TRUE SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_legacy_s5 analysis/04_methods_de.R SEED=5 SET=legacy LEGACY=TRUE SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+sum_legacy analysis/04_grid_summary.R SET=legacy
+cmp_legacy analysis/04_sens_compare.R SET=legacy
+de_one_per_pool_s1 analysis/04_methods_de.R SEED=1 SET=one_per_pool SAMPLES=16,34,25,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_one_per_pool_s2 analysis/04_methods_de.R SEED=2 SET=one_per_pool SAMPLES=16,34,25,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_one_per_pool_s3 analysis/04_methods_de.R SEED=3 SET=one_per_pool SAMPLES=16,33,24,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_one_per_pool_s4 analysis/04_methods_de.R SEED=4 SET=one_per_pool SAMPLES=16,33,24,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_one_per_pool_s5 analysis/04_methods_de.R SEED=5 SET=one_per_pool SAMPLES=16,35,24,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+sum_one_per_pool analysis/04_grid_summary.R SET=one_per_pool
+cmp_one_per_pool analysis/04_sens_compare.R SET=one_per_pool
+de_no_pool24_s1 analysis/04_methods_de.R SEED=1 SET=no_pool24 SAMPLES=16,24,25,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_no_pool24_s2 analysis/04_methods_de.R SEED=2 SET=no_pool24 SAMPLES=16,24,25,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_no_pool24_s3 analysis/04_methods_de.R SEED=3 SET=no_pool24 SAMPLES=16,24,25,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_no_pool24_s4 analysis/04_methods_de.R SEED=4 SET=no_pool24 SAMPLES=16,24,25,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+de_no_pool24_s5 analysis/04_methods_de.R SEED=5 SET=no_pool24 SAMPLES=16,24,25,28,17,29,36,37 FORMULA=stage_group SCENARIOS=f0,c1_f0.02,c1_f0.05,c1_f0.10,c6_f0.02,c6_f0.05,c6_f0.10,c6_f0.20
+sum_no_pool24 analysis/04_grid_summary.R SET=no_pool24
+cmp_no_pool24 analysis/04_sens_compare.R SET=no_pool24 SEEDS_SEPARATE=1,3

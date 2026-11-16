@@ -1,0 +1,3 @@
+# Phase 4 cross-seed tables and figures (all five seeds' DE outputs). In the original run this
+# step was the last line of scripts/chains/04_grid/steps/de_grid.txt (after the per-seed DE).
+grid_summary analysis/04_grid_summary.R

@@ -33,7 +33,7 @@ K=analysis/checks/04zb_mm_checks.R
 
 declare -A GB
 while read -r seed b; do GB[$seed]="$b"; done < <(docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  -v "$PWD":/home/rstudio/project -w /home/rstudio/project ambient-r:0.4 \
+  -v "$PWD":/home/rstudio/project -w /home/rstudio/project "${IMAGE:-ambient-r:0.5}" \
   Rscript -e "source('analysis/sim_helpers.R'); for (k in 1:5) cat(k, paste(readRDS(plan_file(k))\$group_B, collapse = ' '), '\n')")
 for seed in 1 2 3 4 5; do
   [[ -n "${GB[$seed]:-}" ]] || { echo "No group B for seed $seed"; exit 1; }

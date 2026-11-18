@@ -49,7 +49,7 @@
 # Re-running after an interruption resumes: steps whose final output exists
 # are skipped (DONE_FILE in run_steps.sh). The 04k checks always rerun.
 #
-# Image: $IMAGE if set, else ambient-r:0.4 (build it first; see README.md).
+# Image: $IMAGE if set, else ambient-r:0.5 (build it first; see docs/REPRODUCE.md).
 # Outputs: data/intermediate/ and results/ as for the original runs; the
 # step lists and per-step logs (exit code, peak memory, seconds) go to
 # results/reproduce/seed<seed>/.
@@ -59,7 +59,7 @@ SEED="${1:-}"
 [[ "$SEED" =~ ^[1-5]$ ]] || { echo "Usage: bash scripts/reproduce_seed.sh <seed 1-5>"; exit 2; }
 cd "$(dirname "$0")/.."
 [[ -f .project-root ]] || { echo "Not the project root: $PWD"; exit 2; }
-export IMAGE="${IMAGE:-ambient-r:0.4}"
+export IMAGE="${IMAGE:-ambient-r:0.5}"
 docker image inspect "$IMAGE" > /dev/null 2>&1 || { echo "Docker image $IMAGE not found (build it first; see README.md)"; exit 2; }
 
 OUT="results/reproduce/seed$SEED"

@@ -5,7 +5,7 @@
 # Log in as user "rstudio". Stop with: docker stop ambient-rstudio
 set -euo pipefail
 
-IMAGE="${IMAGE:-ambient-r:0.4}"
+IMAGE="${IMAGE:-ambient-r:0.5}"
 NAME="ambient-rstudio"
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 

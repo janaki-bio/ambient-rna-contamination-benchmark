@@ -17,7 +17,7 @@
 # to <log-dir>/steps_summary.txt: exit code, peak anon (R's own memory,
 # column 4 of the poller log; column 5 is file cache) and seconds.
 #
-# Image: $IMAGE if set, else ambient-r:0.4 (the current image).
+# Image: $IMAGE if set, else ambient-r:0.5 (the current image).
 # Container name: $RUN_NAME if set, else ambient-run.
 #
 # Stops only on a non-zero exit. Checks that record pass = FALSE in a CSV
@@ -39,7 +39,7 @@ cd "$(dirname "$0")/.."
 mkdir -p "$LOGD"
 SUM="$LOGD/steps_summary.txt"
 NAME="${RUN_NAME:-ambient-run}"   # RUN_NAME lets two step lists run side by side
-IMAGE="${IMAGE:-ambient-r:0.4}"
+IMAGE="${IMAGE:-ambient-r:0.5}"
 
 while read -r tag script envs; do
   [[ -z "$tag" || "$tag" == \#* ]] && continue

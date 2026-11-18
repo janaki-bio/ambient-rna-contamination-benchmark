@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1349" width="960" height="1349" font-family="Helvetica, Arial, sans-serif">
+<title>What f, c, r and w_cell mean, and how scenario names combine them</title>
+<rect x="0" y="0" width="960" height="1349" rx="14" fill="#FFFFFF"/>
+<text x="30" y="40" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">f: How much extra soup group B gets</text>
+<text x="30" y="64" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">The share of a typical group B cell's counts that comes from added soup. Group A gets none.</text>
+<text x="166" y="105" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">f = 0</text>
+<rect x="180" y="90" width="560" height="20" rx="0" fill="#3B6FB6"/>
+<text x="752" y="105" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">no extra soup (baseline)</text>
+<text x="166" y="135" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">f = 0.02</text>
+<rect x="180" y="120" width="548.8" height="20" rx="0" fill="#3B6FB6"/>
+<rect x="728.8" y="120" width="11.200000000000001" height="20" rx="0" fill="#D1495B"/>
+<text x="752" y="135" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">2% added soup</text>
+<text x="166" y="165" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">f = 0.05</text>
+<rect x="180" y="150" width="532.0" height="20" rx="0" fill="#3B6FB6"/>
+<rect x="712.0" y="150" width="28.0" height="20" rx="0" fill="#D1495B"/>
+<text x="752" y="165" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">5%</text>
+<text x="166" y="195" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">f = 0.10</text>
+<rect x="180" y="180" width="504.0" height="20" rx="0" fill="#3B6FB6"/>
+<rect x="684.0" y="180" width="56.0" height="20" rx="0" fill="#D1495B"/>
+<text x="752" y="195" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">10%</text>
+<text x="166" y="225" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">f = 0.20</text>
+<rect x="180" y="210" width="448.0" height="20" rx="0" fill="#3B6FB6"/>
+<rect x="628.0" y="210" width="112.0" height="20" rx="0" fill="#D1495B"/>
+<text x="752" y="225" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">20%</text>
+<text x="180" y="254" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">cell's own RNA</text>
+<circle cx="170" cy="249" r="6" fill="#3B6FB6"/>
+<text x="330" y="254" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">added soup</text>
+<circle cx="320" cy="249" r="6" fill="#D1495B"/>
+<text x="450" y="254" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">2-5% is typical of real group differences; 10-20% is severe.</text>
+<line x1="30" y1="280" x2="930" y2="280" stroke="#D0D7DE" stroke-width="1.5"/>
+<text x="30" y="320" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">c: How much soup reaches a cell compared with an empty droplet</text>
+<text x="30" y="344" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">Nobody can measure this in real data, so two values were tested.</text>
+<circle cx="140" cy="425" r="40" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+<circle cx="140.0" cy="396.0" r="4.5" fill="#D1495B"/>
+<text x="140" y="487" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Empty droplet</text>
+<text x="140" y="505" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">1 unit of soup</text>
+<circle cx="400" cy="425" r="40" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+<circle cx="400" cy="425" r="17" fill="#3B6FB6"/>
+<circle cx="400.0" cy="396.0" r="4.5" fill="#D1495B"/>
+<text x="400" y="487" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Cell, c = 1</text>
+<text x="400" y="505" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">same soup as an empty droplet</text>
+<text x="400" y="523" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(lower bound)</text>
+<circle cx="690" cy="425" r="40" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+<circle cx="690" cy="425" r="17" fill="#3B6FB6"/>
+<circle cx="690.0" cy="396.0" r="4.5" fill="#D1495B"/>
+<circle cx="715.1147367097487" cy="410.5" r="4.5" fill="#D1495B"/>
+<circle cx="715.1147367097487" cy="439.5" r="4.5" fill="#D1495B"/>
+<circle cx="690.0" cy="454.0" r="4.5" fill="#D1495B"/>
+<circle cx="664.8852632902513" cy="439.5" r="4.5" fill="#D1495B"/>
+<circle cx="664.8852632902513" cy="410.5" r="4.5" fill="#D1495B"/>
+<text x="690" y="487" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Cell, c = 6</text>
+<text x="690" y="505" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">6 times the soup of an empty droplet</text>
+<text x="690" y="523" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(SoupX's estimate on another dataset)</text>
+<line x1="30" y1="550" x2="930" y2="550" stroke="#D0D7DE" stroke-width="1.5"/>
+<text x="30" y="590" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">r: How soup-like a gene is, which decides its class</text>
+<text x="30" y="614" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">r = gene's share in the added soup ÷ gene's share in the cell type. r = 10: ten times commoner in the soup.</text>
+<rect x="90" y="651" width="171.60000000000002" height="34" rx="0" fill="#DCE8F7"/>
+<text x="175.8" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Class A</text>
+<text x="175.8" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">Real change,</text>
+<text x="175.8" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">not ambient</text>
+<rect x="261.6" y="651" width="155.99999999999994" height="34" rx="0" fill="#EEEEEE"/>
+<text x="339.6" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Not planted</text>
+<text x="339.6" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle"></text>
+<text x="339.6" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(ordinary genes)</text>
+<rect x="417.59999999999997" y="651" width="187.2000000000001" height="34" rx="0" fill="#E3DAF5"/>
+<text x="511.20000000000005" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Class C</text>
+<text x="511.20000000000005" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">Real change, ambient</text>
+<text x="511.20000000000005" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(moderately): hardest case</text>
+<rect x="604.8000000000001" y="651" width="265.19999999999993" height="34" rx="0" fill="#F7D9DD"/>
+<text x="737.4000000000001" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Class B</text>
+<text x="737.4000000000001" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">No change, ambient</text>
+<text x="737.4000000000001" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(strongly)</text>
+<line x1="90" y1="685" x2="870" y2="685" stroke="#555B66" stroke-width="2"/>
+<line x1="90" y1="685" x2="90" y2="693" stroke="#555B66" stroke-width="2"/>
+<text x="90" y="711" font-size="13" font-weight="normal" fill="#1F2328" text-anchor="middle">0</text>
+<line x1="261.6" y1="685" x2="261.6" y2="693" stroke="#555B66" stroke-width="2"/>
+<text x="261.6" y="711" font-size="13" font-weight="normal" fill="#1F2328" text-anchor="middle">1</text>
+<line x1="417.59999999999997" y1="685" x2="417.59999999999997" y2="693" stroke="#555B66" stroke-width="2"/>
+<text x="417.59999999999997" y="711" font-size="13" font-weight="normal" fill="#1F2328" text-anchor="middle">3</text>
+<line x1="604.8000000000001" y1="685" x2="604.8000000000001" y2="693" stroke="#555B66" stroke-width="2"/>
+<text x="604.8000000000001" y="711" font-size="13" font-weight="normal" fill="#1F2328" text-anchor="middle">10</text>
+<text x="870" y="711" font-size="13" font-weight="normal" fill="#1F2328" text-anchor="end">r →</text>
+<text x="862" y="639" font-size="12" font-weight="normal" fill="#555B66" text-anchor="end">e.g. hemoglobin in non-blood cells</text>
+<line x1="30" y1="785" x2="930" y2="785" stroke="#D0D7DE" stroke-width="1.5"/>
+<text x="30" y="825" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">w_cell: Stress test: what if the soup in cells differs from the soup in empty droplets?</text>
+<text x="30" y="849" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">Share of red-blood-cell RNA in the soup given to cells. The soup in empty droplets always had 50%.</text>
+<text x="246" y="890" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="end">Empty droplets</text>
+<rect x="260" y="875" width="210.0" height="20" rx="0" fill="#8E1B2B"/>
+<rect x="470.0" y="875" width="210.0" height="20" rx="0" fill="#F2A7B0"/>
+<text x="692" y="890" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">always 50%</text>
+<text x="246" y="932" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">w_cell = 0</text>
+<rect x="260.0" y="917" width="420.0" height="20" rx="0" fill="#F2A7B0"/>
+<text x="692" y="932" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">cells got none: strong mismatch</text>
+<text x="246" y="962" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">w_cell = 0.25</text>
+<rect x="260" y="947" width="105.0" height="20" rx="0" fill="#8E1B2B"/>
+<rect x="365.0" y="947" width="315.0" height="20" rx="0" fill="#F2A7B0"/>
+<text x="692" y="962" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">moderate mismatch</text>
+<text x="246" y="992" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">w_cell = 0.50</text>
+<rect x="260" y="977" width="210.0" height="20" rx="0" fill="#8E1B2B"/>
+<rect x="470.0" y="977" width="210.0" height="20" rx="0" fill="#F2A7B0"/>
+<text x="692" y="992" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">match (the main benchmark)</text>
+<text x="246" y="1022" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">w_cell = 0.75</text>
+<rect x="260" y="1007" width="315.0" height="20" rx="0" fill="#8E1B2B"/>
+<rect x="575.0" y="1007" width="105.0" height="20" rx="0" fill="#F2A7B0"/>
+<text x="692" y="1022" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">moderate mismatch</text>
+<text x="246" y="1052" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="end">w_cell = 1</text>
+<rect x="260" y="1037" width="420.0" height="20" rx="0" fill="#8E1B2B"/>
+<text x="692" y="1052" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">cells got only red-cell soup: strong</text>
+<circle cx="256" cy="1078" r="6" fill="#8E1B2B"/>
+<text x="268" y="1083" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">red-blood-cell RNA</text>
+<circle cx="430" cy="1078" r="6" fill="#F2A7B0"/>
+<text x="442" y="1083" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">the sample's own soup</text>
+<line x1="30" y1="1111" x2="930" y2="1111" stroke="#D0D7DE" stroke-width="1.5"/>
+<text x="30" y="1151" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">Scenario names: how they combine f, c and w_cell</text>
+<text x="30" y="1175" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">Used in file names, logs and some report tables.</text>
+<rect x="60" y="1191" width="190" height="26" rx="4" fill="#F3F5F8"/>
+<text x="70" y="1209" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1F2328">f0</text>
+<text x="268" y="1209" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start">no extra soup (the baseline for each seed)</text>
+<rect x="60" y="1221" width="190" height="26" rx="4" fill="#F3F5F8"/>
+<text x="70" y="1239" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1F2328">c6_f0.10</text>
+<text x="268" y="1239" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start">c = 6, f = 0.10: cells get 6× the empty-droplet soup; 10% extra soup in group B</text>
+<rect x="60" y="1251" width="190" height="26" rx="4" fill="#F3F5F8"/>
+<text x="70" y="1269" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1F2328">c1_f0.02</text>
+<text x="268" y="1269" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start">c = 1, f = 0.02</text>
+<rect x="60" y="1281" width="190" height="26" rx="4" fill="#F3F5F8"/>
+<text x="70" y="1299" font-size="14" font-family="Menlo, Consolas, monospace" fill="#1F2328">mm_w0.25_c6_f0.10</text>
+<text x="268" y="1299" font-size="14" font-weight="normal" fill="#1F2328" text-anchor="start">mismatch test: w_cell = 0.25, c = 6, f = 0.10</text>
+</svg>

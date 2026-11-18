@@ -1,169 +1,143 @@
-# Ambient RNA and condition-level differential expression: a ground-truth benchmark
+# Does ambient-RNA correction protect group comparisons in single-cell data?
 
-When ambient RNA differs between conditions, single-cell differential expression (DE) can report genes that did not change. This repository contains a benchmark that measures, against planted truth, what ambient-RNA correction tools and filters do to pseudobulk DE when one group carries more ambient RNA than the other.
+**Reliably when the ambient RNA in empty droplets matches the ambient RNA in cells; not reliably when the two differ.**
 
-> **Manuscript:** Janaki Balasubramanian, *Ambient RNA correction protects condition-level differential expression only when the soup is representative: a ground-truth benchmark* (in preparation). Preprint link to follow.
+In this benchmark, four correction configurations (SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction) cut excess false differences from 43–155 to 5 or fewer, at 2–5% added ambient RNA with matching profiles. In a separate test at 10% added ambient RNA, where the ambient RNA reaching the cells strongly differed from the empty-droplet profile, the same four left 160–182 excess false differences, against 205 without correction. The same correction can nearly remove false differences in one setting and leave most of them in another.
 
-## Main findings
+At 2–5% added ambient RNA in group B, with matching profiles:
 
-- **Uncorrected DE is not safe.** With extra ambient RNA in one group, uncorrected pseudobulk DE called up to 99% of strongly ambient genes, plus many genes the ambient pool lacks (through dilution).
-- **Corrections remove the ambient false positives.** OSCA subtraction, SoupX and DecontX kept them at five genes or fewer, with calibrated false discovery.
-- **Filters remove the genes instead.** OSCA-style filters reached zero ambient false positives by discarding nearly all real changes in ambient-enriched genes, and did not catch dilution.
-- **Corrections differ in what they keep.** They bias fold changes in method-specific directions, and their ranking changed with the sample set.
-- **Correction depends on a representative empty-droplet profile.** When the ambient RNA entering cells differed in composition from that in empty droplets, every correction failed at strong mismatch. A pre-registered diagnostic for this situation did not reach its pre-set bar.
+| Approach | Excess false differences among no-change ambient genes (class B; 351–382 gene–cell-type pairs per split) | Real-change ambient genes (class C) still found |
+| --- | --- | --- |
+| No correction | 43–155 | 70–75%\* |
+| Correction (SoupX automatic, SoupX marker-guided, DecontX, OSCA subtraction) | 5 or fewer | 47–73% |
+| OSCA gene filters | 0 | 0–6% (the genes are removed) |
 
-## Design
+\*Higher overall recovery does not mean a more reliable comparison. At 2% added ambient RNA, no correction found 86% of genes made higher in group B but only 63% of those made lower, and it also reported 43–155 excess false differences. The corrections were more even between the two directions ([details](docs/FINDINGS.md#5-corrections-keep-only-some-real-changes-in-ambient-genes-and-differ-in-which)).
 
-```
-11 wild-type mouse embryo samples (E8.0-E8.5, with empty droplets)
-  -> 36 balanced 5 vs 6 fake-group splits, 5 seeds
-  -> planted changes by binomial thinning in 4 cell types
-  -> extra ambient RNA added to group B (fraction f, native capture c)
-  -> ambient handling: none, 3 OSCA methods, SoupX (2 modes), DecontX, FastCAR
-  -> one pseudobulk edgeR test for every method
-  -> scoring against the planted truth, by gene class
-```
+- **Excess false differences:** a method's false calls with added ambient RNA minus its own false calls without it, averaged over 5 splits. Zero excess does not mean zero false calls. Counts add up four cell types, so a gene can count once per cell type. Hemoglobin genes are excluded from scoring, because two configurations are given them as markers.
+- **The two columns score different genes.** Class B genes have no real change but are strongly common in the added ambient RNA, such as hemoglobin. Class C genes carry a real planted change and are moderately common in ambient RNA. See [gene classes](#gene-classes).
+- **2–5%** is the share of a typical group B cell's total counts, after the addition, that comes from added ambient RNA. This is the same kind of measure as a tool's contamination estimate, and similar to the between-group gaps estimated in the Phase 2–3 dataset.
 
-Genes are classed by how ambient they are: **A** (real change, not ambient), **B** (no change, strongly ambient: calling it is a false positive) and **C** (real change, moderately ambient: the hardest case).
+**What was tested.** When one group of samples carries more ambient RNA than the other, genes common in that RNA can look higher in that group even though the cells have not changed. Hemoglobin RNA from broken red blood cells is the classic example. The benchmark starts from 11 healthy mouse embryo samples, splits them into two groups, plants known gene-expression changes, and adds ambient RNA to one group only. Every method then feeds the same sample-level (pseudobulk) comparison, which is scored against the planted answer. The known answer covers the planted changes and the added ambient RNA, not the ambient RNA already present in the original samples.
 
-Stress tests vary the composition of the ambient RNA reaching cells (mismatch), contaminate both groups equally, and replace true cell types with data-derived clusters. Every judged statement and verdict rule was fixed before the runs it governs; the dated record is in the [decision log](docs/decision_log.md), and the phase reports are in [docs/reports](docs/reports/).
+> **Manuscript:** Janaki Balasubramanian, *Ambient RNA correction can leave false group differences when empty droplets misrepresent contamination: a ground-truth benchmark* (in preparation).
+>
+> New to the terms? See the [glossary](docs/GLOSSARY.md).
 
-## Repository layout
+---
 
-| Path | Contents |
+## The problem
+
+<p align="center">
+  <img src="docs/figures/ambient_problem.svg" alt="Diagram. Top: droplets from group B hold more ambient RNA than droplets from group A, so an ambient gene such as hemoglobin looks higher in group B although the cells never changed. Bottom: correction tools estimate the ambient RNA from empty droplets and subtract it; this works when the ambient RNA in empty droplets matches the ambient RNA in cells, and fails when it differs strongly." width="820">
+</p>
+
+In droplet-based single-cell RNA sequencing, each droplet also captures RNA released by cells that broke open during sample preparation. This ambient RNA, or "soup", is counted as if the cell had made it, and when one group carries more of it, false differences follow; this has been reported in studies of mouse embryos, asthma, COVID-19 and dengue (see the [literature review](docs/reports/phase0_report.md)). Tools such as SoupX, DecontX, CellBender and FastCAR remove soup and are often run by default. **But removing soup does not guarantee a correct comparison:** a tool can leave a little soup behind, or remove some real signal. In the studies reviewed ([literature review](docs/reports/phase0_report.md), a targeted search), none combined planted, known changes; sample-level group comparisons; deliberately uneven contamination between groups; and correction tools and gene filters tested side by side.
+
+## Aim and approach
+
+**Aim.** To measure, against a known answer, whether ambient-RNA correction tools and gene filters protect comparisons between groups when one group carries more ambient RNA than the other.
+
+**Objectives.** Measure how many false differences uneven ambient RNA creates without correction; test whether gene filters and correction tools remove them while keeping real changes, and whether correction itself creates new ones; find when correction stops working; and test whether a user could detect that from real data.
+
+<details>
+<summary><b>Approach, step by step</b></summary>
+
+1. **Real data as the starting point.** 11 healthy mouse embryo samples from a public atlas (Pijuan-Sala et al. 2019), at embryonic days 8.0 to 8.5, including their empty droplets.
+2. **Fake groups.** The samples were split into a group A and a group B (5 and 6 samples), balanced for embryo age and sequencing batch. Five different random splits ("seeds") were used.
+3. **A known answer.** Known changes were planted in four cell types: 540 genes per split, 140 of them in genes that are fairly common in ambient RNA. Half of the planted genes were made higher in group B than in group A, and half were made lower. Genes are scored by class (below).
+4. **Extra soup in group B only.** Amounts ranged from 0% to 20% of a typical cell's RNA. Half of the added soup came from red blood cells.
+5. **Every method, one shared test.** Methods: no correction, the three approaches from the OSCA book, SoupX (two modes), DecontX and FastCAR. Every method fed the same pseudobulk test (edgeR).
+6. **Scoring** of every result against the known answer. The known answer covers the planted changes and the added soup only. The ambient RNA already in the original samples is not known, so each method is scored against its own run with no added soup.
+7. **Stress tests:** equal contamination in both groups; soup in cells that differs from soup in empty droplets; cell clusters found from the data instead of given.
+8. **A diagnostic attempt:** a check for unrepresentative soup, built only from signals available in real data.
+
+</details>
+
+### Gene classes
+
+Groups A and B are the samples being compared. Classes A, B and C are kinds of genes; the letters are unrelated.
+
+| Class | How it was set up | In short | What a good method should report |
+| --- | --- | --- | --- |
+| **A: real change, not ambient** | Planted change, in a gene not common in ambient RNA (r ≤ 1) | Should be found (no ambient interference) | Different between groups (a real change) |
+| **B: no change, ambient** | No real change, in a gene strongly common in the extra ambient RNA added to group B (r ≥ 10). Example: hemoglobin in non-blood cells | Should *not* be found (soup makes it look changed) | Not different between groups. Reporting it as different is a false positive |
+| **C: real change, ambient** | Planted change, in a gene moderately common in ambient RNA (3 ≤ r < 10) | Should be found despite the ambient RNA | Different between groups (a real change). The hardest case, since filters may discard it |
+
+Classes are set per cell type and per split, before any method runs. Genes outside these classes are also checked for false results. r is how much commoner a gene is in the added soup than in the cell type; see the figure below.
+
+The figure below explains the settings the reports refer to: f (how much extra soup), c (how much soup a cell picks up), r (how soup-like a gene is) and w_cell (soup mismatch).
+
+<details>
+<summary><b>Show the settings explained (f, c, r, w_cell, scenario names)</b></summary>
+<p align="center"><img src="docs/figures/parameters_explained.svg" alt="Explainer of f, c, r, w_cell and scenario names" width="820"></p>
+</details>
+
+Every judged statement and pass/fail rule was written down before the runs it governs. The dated record is in the [decision log](docs/decision_log.md).
+
+## Key findings
+
+A **false difference** below means a gene falsely reported as different between groups; counts are excess counts, as defined under the opening table. A **real change** means a change planted on purpose, which a good method should find. The **false-discovery proportion** is the share of all genes a method reported as different that were in fact false; the test itself is set to allow 5%.
+
+| Finding | Benchmark result | Why it matters |
+| --- | --- | --- |
+| 1. When the empty-droplet soup strongly misrepresented the soup in cells, correction left most false differences in place. | At 10% added soup, with cells receiving none of the red-blood-cell RNA in the empty-droplet soup: 160–182 excess false differences after the four correction configurations, against 205 without (mean of 5 splits). At moderate mismatch, results depended on the method. | Main contribution: tests directly what happens when the empty-droplet soup does not represent the soup in cells. |
+| 2. Without correction, extra soup made unchanged genes look higher, and others look lower. | At 2% added soup, 43 of 351–382 no-change ambient gene–cell-type pairs (class B) were excess false differences; at 20%, 99%. At 20%, another 150–190 genes per split falsely looked lower (post hoc). | Measures a known risk against a known answer. The false decreases were not reported in the studies reviewed. |
+| 3. With a representative soup, four of five correction configurations removed nearly all false differences. | SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction: 5 or fewer excess false differences among class B genes at every level; observed false-discovery proportion 2–4%, with the test set to 5%. FastCAR left more than half at every level (54–67% of no correction's excess). | Tests correction on the outcome that matters: differences reported between groups, not just ambient RNA removed. |
+| 4. Gene filters removed false differences in ambient genes, but discarded real changes and missed false decreases. | 0 excess false differences among class B genes. Kept 6% of real changes in class C genes at 2% extra soup, almost none from 5%. False-discovery proportion 4–8% at 2–5% extra soup, 74–80% at 20%. | Measures the cost of filtering, and shows how zero false differences in one gene class can coexist with a high overall false-discovery proportion. |
+| 5. Corrections kept only some real changes in ambient genes, and no tool was a clear winner. | 47–73% of class C real changes kept at 2–5% extra soup. At 20% without correction: 100% of genes made higher in group B found, 0% of those made lower. SoupX automatic kept the most, but that ranking changed with the sample set. | Measures what survives correction in group comparisons, and shows why genes made higher and lower should be reported separately. |
+| 6. Equal amounts of contamination did not guarantee a fair comparison. | Both groups got the same amount of sample-specific soup and no real changes: false differences in 6 of 40 runs with marker-guided SoupX and 7 of 40 with DecontX, against 1 and 0 without added soup. | Separates the amount of contamination from its make-up: groups can carry the same amount but different soups. |
+| 7. The warning check tested here did not reliably detect a mismatched soup. | Per sample: flagged 66% of mismatched samples while passing 92% of matched ones, below the pre-set bar of 70% at 90% or better. Separately, per comparison: flagged 57% of comparisons where correction had met the benchmark criterion. | A negative result for this check, not evidence that a reliable check is impossible. |
+
+"Studies reviewed" means the [literature review](docs/reports/phase0_report.md) and section 7.5 of the [main report](docs/reports/phase4_report.md).
+
+### Finding 1 in one figure
+
+<p align="center"><img src="docs/figures/fig_mismatch.svg" alt="Small multiples: no-change ambient genes (class B) falsely reported as different between groups, for each method across four levels of soup mismatch. Corrections fail at strong mismatch; OSCA filters stay at 0-2." width="820"></p>
+
+The amount of added ambient RNA is fixed at 10% in every bar; only its make-up changes. The share of red-blood-cell RNA in the soup that reached the cells runs from 0% to 100%, while the soup in empty droplets always had 50%. The matched 50% setting is the main benchmark run with the same genes and amounts, where all four correction configurations kept excess false differences at 5 or fewer.
+
+The scorecard behind this figure, how to read it, and a worked example of what happens when a method subtracts the wrong profile are under [finding 1](docs/FINDINGS.md#1-when-the-empty-droplet-soup-misrepresents-the-soup-in-cells-correction-can-fail) in the full findings.
+
+**All seven findings in full, with their figures:** [docs/FINDINGS.md](docs/FINDINGS.md).
+
+## What this means if you compare groups in single-cell data
+
+This guidance comes from one dataset under favourable conditions, so treat it as things to check, not rules.
+
+- **When ambient RNA may differ between groups, don't treat the uncorrected comparison as definitive.** Even 2% added ambient RNA made about 1 in 8 strongly ambient genes look different.
+- **Examine apparent decreases as well as increases.** In this benchmark, added ambient RNA made some unchanged genes look lower, and gene filters did not flag them. This does not mean any particular decrease in real data is false.
+- **Treat ambient-gene filters as a warning flag, not a substitute for correction.** They avoid false differences in ambient genes by discarding those genes, including real changes.
+- **If the conclusion depends on ambient genes, compare correction methods as a sensitivity check, not as validation.** Disagreement shows the conclusion depends on the method. Agreement does not prove the ambient profile was representative: in the strongest mismatch tested, all four corrections failed together.
+- **Ask whether the empty droplets represent the ambient RNA in the cells.** If a fragile cell population breaks open unevenly, or samples were prepared differently, corrected results can still be wrong. None of the tools tested checks this, and the diagnostic tested here could not reliably detect it.
+- **For marker-guided SoupX, check the marker genes in every sample's ambient RNA.** Treat disagreement between its automatic and marker-guided estimates as a warning, not as proof of a mismatch.
+
+## Limitations
+
+- **One dataset:** 11 mouse embryo samples. The 5 random splits all reuse those same samples.
+- **Simulated contamination:** extra soup was added to real data, not produced in a lab.
+- **Partial ground truth:** the known answer covers the planted changes and the added soup, not the ambient RNA already in the original samples.
+- **Best-case tool settings:** the tools were given the true cell types and true marker genes. Giving them clusters found from the data instead did not make the results worse.
+- **Real changes in genes most common in ambient RNA (r ≥ 10) were never planted,** so the benchmark says nothing about those.
+- **Unknown capture rate:** how much soup a cell picks up compared with an empty droplet (c) is unknown, so two values were tested.
+- **CellBender was not tested,** because it needs a GPU at this data size.
+
+## Where to go next
+
+| If you want to… | Start here |
 | --- | --- |
-| `analysis/` | R scripts: simulation, methods, DE, scoring, summaries |
-| `analysis/checks/` | Verification scripts behind every design decision, plus two tracked reference inputs (known exceptions; the 36 balanced splits) |
-| `scripts/` | Step runner, memory logger, step-list generators, `reproduce_seed.sh` |
-| `scripts/chains/` | The step lists and chain scripts used for the original runs, kept as a record |
-| `scripts/full/` | Step lists for the full benchmark where no original list exists (single steps; null and recovery lists rebuilt from their logs) |
-| `containers/r-env/` | Dockerfile for the analysis image |
-| `docs/` | Design documents and the decision log |
-| `docs/reports/` | Phase reports (literature review, OSCA reproduction, benchmark, diagnostic) |
-| `reference/seed1/` | Reference seed-1 summary and md5 sums of its deterministic outputs, for checking a rerun |
-| `data/`, `results/` | Created when you run the pipeline (not tracked) |
-| `.project-root` | Marks the project root; scripts check for it before running |
+| See all seven findings with their figures | [Key findings in full](docs/FINDINGS.md) |
+| Look up a term | [Glossary](docs/GLOSSARY.md) |
+| Read the reports, starting with the most important sections | [Reading guide](docs/reports/README.md) |
+| Inspect the benchmark design, scoring and stress tests | [Main benchmark report](docs/reports/phase4_report.md) |
+| Inspect the analysis code, and see how script names map to the reports | [Analysis scripts](analysis/) and the [reading guide](docs/reports/README.md#repository-layout) |
+| Rerun the benchmark or check the seed-1 outputs | [Reproduction guide](docs/REPRODUCE.md) |
 
-`analysis/checks/04c_splits_primary.csv` is a tracked copy of the output of check 04c, the 36 batch-balanced 5-vs-6 sample splits. It can be regenerated with checks 04a and 04c, which need about 145 MB of extra downloads.
-
-## Requirements
-
-- Linux or WSL2, with about 14 GB of RAM available to Docker (each step runs under a 10 GiB cap)
-- Docker
-- Disk: about 10 GB for one seed; about 100 GB for the full benchmark
-- Internet access for the first run (Bioconductor data download, about 1.3 GB)
-
-Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, SoupX 1.6.2, celda 1.28.0 (DecontX), FastCAR 0.1.0.
-
-## Quick start: reproduce one seed
-
-```bash
-git clone https://github.com/janaki-bio/ambient-rna-contamination-benchmark.git
-cd ambient-rna-contamination-benchmark
-
-# 1. Build the analysis image
-docker build -t ambient-r:0.4 containers/r-env
-
-# 2. Run seed 1 end to end: data download and checks, base data, plan,
-#    simulation, simulation checks, all methods, DE and scoring
-IMAGE=ambient-r:0.4 bash scripts/reproduce_seed.sh 1
-```
-
-Seed 1 takes about 5 hours from an empty cache on a 6-core machine, with a peak of about 8 GiB per step. If the run is interrupted, run the same command again: finished steps are skipped.
-
-Logs are written to `results/reproduce/seed1/`, and the seed's summary to `results/04_methods/seed1/summary.txt`. The last step, `verify_base_checks`, confirms that the base data passed its checks against the 04e and 04c references; it should report 11 of 11 samples and 36 of 36 splits.
-
-To check the run against the published results, compare `results/04_methods/seed1/summary.txt` with `reference/seed1/summary.txt`. Every value should match exactly, because all random draws are seeded from the recorded plan; only the run time on the first line and the seconds on the last differ. To check the key seed-1 output files byte for byte, run `md5sum -c reference/seed1/md5.txt` from the project root.
-
-## Running the full benchmark
-
-Every run goes through `scripts/run_steps.sh <step list> <log folder>`: one container per step under the 10 GiB cap, stopping at the first failure; steps whose output exists are skipped on a rerun. Step lists come from the generators in `scripts/`, from `scripts/chains/` (the original hand-written lists) or from `scripts/full/` (lists for steps that were run on their own, and two lists rebuilt from logs). Run from the project root, in this order. The original runs took about 120 hours of compute in total (times per part from their logs).
-
-Only the primary grid's seed 1, the null scenario and the recovery pseudobulks have been rerun from a clean clone; the other commands reproduce the original runs, but their timings come from the original logs.
-
-```bash
-R=scripts/run_steps.sh; C=scripts/chains; F=scripts/full
-
-# Primary grid, seeds 1-5 (about 21 h; data downloaded once)
-for k in 1 2 3 4 5; do bash scripts/reproduce_seed.sh $k || break; done
-bash $R $F/grid_summary.txt results/04_grid/logs/summary                   # cross-seed tables and figures (1 min)
-bash $R $F/null.txt results/04_null/logs                                   # null scenario, 40 DE runs (5 min; list rebuilt from the log)
-bash $R $F/recovery.txt results/04_recovery/logs                           # uncontaminated recovery (5 min; list rebuilt from the log)
-
-# Sensitivity analyses (about 13 h)
-bash $R $C/04_sens/steps/sets.txt results/04_sens/logs/sets                # sample sets (1 min)
-bash $R $C/04_sens/steps/sets_123.txt results/04_sens/logs/sets_123        # legacy edgeR, one per pool, no pool 24 (2 h)
-bash $R $C/04_sens/steps/stage_group.txt results/04_sens/logs/stage_group  # ~ stage + group model (1 h)
-bash $R $C/04_sens/steps/check_04r.txt results/04_sens/logs/check_04r      # soup windows for the SoupX ranges (1 min)
-mkdir -p results/04_sens/steps
-bash scripts/make_soupx_range_steps.sh > results/04_sens/steps/soupx_range.txt
-bash $R results/04_sens/steps/soupx_range.txt results/04_sens/logs/soupx_range       # SoupX soup ranges: methods and DE (9 h)
-bash $R $C/04_sens/steps/soupx_range_de.txt results/04_sens/logs/soupx_range_de      # repeats that DE, then summaries (1.5 h)
-
-# FastCAR (about 19 h)
-bash scripts/make_fastcar_steps.sh
-for l in 3a_seed1 3b_seeds2to5 3c_oracle; do ALLOW_EXIT=137 bash $R results/04b_fastcar/steps/$l.txt results/04b_fastcar/logs/${l%%_*} || break; done
-
-# Stress test: data-derived clusters (about 25 h)
-bash scripts/make_datacl_steps.sh
-for l in 4_checks 4a_seed1 4b_seeds2to5; do bash $R results/04b_datacl/steps/$l.txt results/04b_datacl/logs/${l%%_*} || break; done
-
-# Stress test: equal contamination in both groups (about 10 h)
-bash scripts/make_eq_steps.sh
-bash $R $C/04b_eq/steps/6a_generate.txt results/04b_eq/logs/6a
-bash $R $C/04b_eq/steps/6b_checks.txt results/04b_eq/logs/6b
-bash $R results/04b_eq/steps/6c_methods.txt results/04b_eq/logs/6c
-ALLOW_EXIT=137 bash $R results/04b_eq/steps/6d_fastcar.txt results/04b_eq/logs/6d
-
-# Stress test: composition mismatch (about 22 h)
-bash scripts/make_mm_steps.sh
-bash $R results/04b_mm/steps/7a_generate.txt results/04b_mm/logs/7a
-bash $C/04b_mm/diag/run_each.sh results/04b_mm/steps/7b_checks.txt results/04b_mm/logs/7b   # one step per call: a listed known exception fails its own step only
-bash $R results/04b_mm/steps/7c_methods.txt results/04b_mm/logs/7c
-ALLOW_EXIT=137 bash $R results/04b_mm/steps/7d_fastcar.txt results/04b_mm/logs/7d
-
-# Stress-test DE, judged statements, common-profile control, matched-error analysis (about 10 h)
-bash $R $C/04b_de/steps/8_1_de.txt results/04b_de/logs/8_1
-bash $R $F/statements.txt results/04b_de/logs/statements                   # judged statements (1 min)
-# The next two loops do what $C/04b_eqcp/run_chain.sh and $C/04b_matched/run_chain.sh did; those
-# scripts find the project root from their own path and only run from results/04b_eqcp/ and results/04b_matched/.
-bash scripts/make_eqcp_steps.sh
-for l in cp_a_generate cp_b_checks cp_c_methods cp_d_fastcar cp_e_null; do ALLOW_EXIT=137 bash $R results/04b_eqcp/steps/$l.txt results/04b_eqcp/logs/$l || break; done
-for l in e_refit e_analyse; do bash $R $C/04b_matched/steps/$l.txt results/04b_matched/logs/$l || break; done
-
-# Phase 4 report data (40 min): per-gene DE detail, then the data pack
-bash $R $C/04_report/steps/de_detail.txt results/04_report/logs
-bash $R $F/report_pack.txt results/04_report/logs_pack
-```
-
-Report tables only: `analysis/04_false_calls_by_class.R` (false calls by class at chosen scenarios, from the per-gene DE detail; post hoc, not used by the data pack).
-
-### Optional: Phase 5 diagnostic (about 20 h)
-
-Needs everything above.
-
-```bash
-bash scripts/make_05_step2_steps.sh
-for l in 2_checks 2_main; do bash $R results/05_dev/steps/$l.txt results/05_dev/logs/$l || break; done   # signals and checks (16 h)
-for l in 3_eq_datacl 3a_depth 3a_tables 3b_single 3c_candidates; do bash $R $C/05_dev/steps/$l.txt results/05_dev/logs/$l || break; done   # (4 h)
-```
-
-The other lists in `scripts/chains/05_dev/` (`*_resume`, `2_rerun_sets`) record resumed and repeated runs of the original; a fresh run does not need them.
-
-## Reproducibility notes
-
-- Every step runs in its own R process inside the container, under a 10 GiB memory cap.
-- All random draws are seeded by seed, scenario and sample, so any file can be regenerated exactly.
-- Outputs are written atomically; check scripts compare regenerated files byte for byte with stored ones.
-- Three simulation checks failed in single files across the study. They are listed, with the policy that governs them, in `analysis/checks/*_known_exceptions.csv`, and every main result is also reported without them.
-
-## Use of AI tools
-
-Analysis code was written with the assistance of Claude Code (Anthropic), and planning, checking and drafting were assisted by Claude (Anthropic). The author designed the study, made and recorded every analytical decision, and reviewed all code and results.
+An optional one-split rerun checks the pipeline against the seed-1 reference outputs (about 5 hours on a 6-core machine). It confirms that the computation reproduces exactly; it does not test whether the conclusions hold for other data. The reproduction guide has the commands, requirements and expected outputs, and the full benchmark instructions.
 
 ## Citation
 
-If you use this benchmark, please cite the preprint (link to follow) and the archived release: [Zenodo DOI].
+A manuscript is in preparation, and an archived release with a DOI will follow. Until then, please cite this repository.
 
 ## License
 

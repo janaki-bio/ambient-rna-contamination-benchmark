@@ -35,8 +35,11 @@ It is optional because the benchmark's findings do not depend on it: it is a sep
 - Docker
 - Disk: about 10 GB for one seed; about 100 GB for the full benchmark
 - Internet access for the first run (Bioconductor data download, about 1.3 GB)
+- Python 3, standard library only, on the host machine: six summary and check scripts in `analysis/checks/` (`*.py`) are run outside the container
 
-Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, SoupX 1.6.2, celda 1.28.0 (DecontX), FastCAR 0.1.0.
+Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, DropletUtils 1.32.0, scran 1.40.0, scuttle 1.22.0, edgeR 4.10.5, MouseGastrulationData 1.26.0, muscat 1.26.0, SoupX 1.6.2, celda 1.28.0 (DecontX), qlcMatrix 0.9.9 and FastCAR 0.1.0. The image build stops if any of these versions differs.
+
+**Image tags in script headers.** Each analysis script's header shows an example `docker run` command with the image tag that was current when the script was written (`ambient-r:0.1` to `0.3`). Each tag only adds packages to the one before, so `ambient-r:0.4` runs every script; `scripts/run_steps.sh` uses it by default.
 
 `analysis/checks/04c_splits_primary.csv` is a tracked copy of the output of check 04c, the 36 batch-balanced 5-vs-6 sample splits. It can be regenerated with checks 04a and 04c, which need about 145 MB of extra downloads.
 

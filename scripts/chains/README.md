@@ -13,5 +13,13 @@ cited in the decision log. Each file keeps the path it had under
   own `scripts/run_steps.sh` call, so a failing step did not stop the
   rest.
 
-The scripts and lists refer to the `results/` locations they were run
-from; to rerun one, copy it back to that path first.
+**Rerunning.** The step lists can be run where they are: every path in
+them is relative to the project root, and `scripts/run_steps.sh` moves to
+the root before running, so
+`bash scripts/run_steps.sh scripts/chains/<path> <log folder>` works from
+any directory. `04b_mm/diag/run_each.sh` also works in place, run from the
+project root. The two `run_chain.sh` scripts are the exception: they find
+the project root from their own location, so they only work from their
+original folders, `results/04b_eqcp/` and `results/04b_matched/`. The
+reproduction guide (`docs/REPRODUCE.md`) gives equivalent commands that
+run from the project root.

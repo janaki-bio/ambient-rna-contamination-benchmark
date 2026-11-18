@@ -450,6 +450,11 @@ add(mdtab(figs[figs$version == "primary", c("set", "figure", "description", "axi
     "PNG size: F1 / F5 1800 x 1680, F2 1800 x 1300, F3 2000 x 1680, F4 2200 x 1200, F6 2000 x 1700 px (200 dpi at 9-11 in wide; report size, copied unchanged). Primary-version PNGs of the grid and the five sets are copied to results/04_report/figures/<set>_<file>.png; robust versions and PDFs stay in place (paths in csv/7_figures.csv). regress_default is the regression run of the sensitivity code (identical to the grid), not a result.", "")
 
 # ---------------------------------------------------------------- Summary check
+# Compares this pack with the Phase 4 results summary written on 2026-10-07
+# (the project's working summary, not part of this repository). The
+# "handoff" column holds that summary's values, quoted below as text; the
+# "pack" column recomputes each one from the results. Differences are
+# discussed in docs/decision_log.md, 2026-10-07.
 add("## Appendix: Phase 4 results summary (full grid) vs this pack", "")
 g <- function(mt, sc, m, w = "mean", stt = st) { r <- stt[stt$metric == mt & stt$scenario == sc & stt$method == m, ]; if (nrow(r)) r[[w]] else NA }
 hc <- data.frame(item = character(), handoff = character(), pack = character(), stringsAsFactors = FALSE)

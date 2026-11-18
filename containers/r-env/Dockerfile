@@ -56,3 +56,17 @@ RUN Rscript -e 'install.packages("qlcMatrix", Ncpus = parallel::detectCores())' 
  && Rscript -e 'if (!requireNamespace("FastCAR", quietly = TRUE)) stop("FastCAR failed to install"); \
       v <- as.character(packageVersion("FastCAR")); \
       if (v != "0.1.0") stop("Expected FastCAR 0.1.0, got ", v)'
+
+# Version check for the Phase 1 packages, which BiocManager installs at
+# whatever Bioconductor 3.23 serves. The expected versions are the ones in
+# the image used for every reported result (docs/decision_log.md,
+# 2026-09-27, environment check). The build stops if any differs, so a
+# rebuild cannot silently change edgeR's or scran's behaviour.
+# Base image: to pin it fully, replace the FROM tag with its digest, from
+#   docker inspect --format '{{index .RepoDigests 0}}' bioconductor/bioconductor_docker:RELEASE_3_23-R-4.6.1
+RUN Rscript -e 'want <- c(DropletUtils = "1.32.0", scran = "1.40.0", scuttle = "1.22.0", \
+        edgeR = "4.10.5", MouseGastrulationData = "1.26.0", muscat = "1.26.0"); \
+      got <- vapply(names(want), function(p) as.character(packageVersion(p)), ""); \
+      bad <- got != want; \
+      if (any(bad)) stop("Version differs from the recorded image: ", \
+        paste0(names(want)[bad], " ", got[bad], " (expected ", want[bad], ")", collapse = "; "))'

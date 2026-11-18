@@ -135,10 +135,6 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 
 An optional one-split rerun checks the pipeline against the seed-1 reference outputs (about 5 hours on a 6-core machine). It confirms that the computation reproduces exactly; it does not test whether the conclusions hold for other data. The reproduction guide has the commands, requirements and expected outputs, and the full benchmark instructions.
 
-## Use of AI tools
-
-The author used Claude Code (Anthropic) to help write the analysis code, and Claude (Anthropic) to assist with planning, checking and drafting. The author designed the study, made and documented all analytical decisions, and reviewed all code and results.
-
 ## Citation
 
 A manuscript is in preparation, and an archived release with a DOI will follow. Until then, please cite this repository.

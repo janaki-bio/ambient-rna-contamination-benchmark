@@ -213,7 +213,7 @@ Dates in parentheses are the dates on which a decision was logged. Where a group
 
 ### Added after Phase 4 (2026-10-10)
 
-37. **Order of work.** Phase 4b now; Phases 5 and 6 deferred (2026-10-11). Phase 5 will use freshly generated held-out data (new seeds from never-used splits, plus at least one scenario family not seen in 4b), because the 4b results will have been read; no Phase 5 constraint shapes 4b. A preprint comes later (Phase 7), not now.
+37. **Order of work.** Phase 4b now; Phases 5 and 6 deferred (2026-10-11). Phase 5 will use freshly generated held-out data (new seeds from never-used splits, plus at least one scenario family not seen in 4b), because the 4b results will have been read; no Phase 5 constraint shapes 4b.
 38. **Phase 4b design frozen** (2026-10-11; `docs/phase4b_design.md`, AGREED). Phase 4b consists of internal stress tests, not external validation. FastCAR is pinned to RUG commit `42b2d34` (0.1.0) in `ambient-r:0.4`. Grid variants: primary 150 / 0.005, secondary 100 / 0.05, recommended at 0.005; an oracle-informed cutoff is run only as a demonstration (not as a best case); FastCAR's inputs are never modified. Judged statements: F1, E1, E2, M1a, M1b, M2, D1 (each holds / fails / inconclusive).
 39. **Phase 4b known exceptions** (2026-10-15). Cap of 2 across Phase 4b. Exception 1 = seed 4, mm_w0.25_c6_f0.10, sample 24 (check 04zb); listed in `analysis/checks/04b_known_exceptions.csv` with strict matching. A robust version of every step-8 table is given without that cell.
 40. **Step-8 decisions** (2026-10-16, before any step-8 score existed).
@@ -256,7 +256,6 @@ Dates in parentheses are the dates on which a decision was logged. Where a group
     - 6.2, optional: a dengue PBMC robustness check.
     - 6.3: repository clean-up (README, license, Zenodo DOI), replacing the earlier Nextflow / CI plan.
     - Dropped: the Phase 5 diagnostic on real data.
-    - A preprint of Phases 0-5 may be prepared in parallel with 6.1.
 
 ## 2026-09-26
 
@@ -1283,7 +1282,7 @@ All five hold in the primary grid in the mean and in >= 4 of 5 seeds.
 
 - **Phase 4 complete**; Phase 4 report written. Model-change check done (06e4cb5, c959727, 6e1c72c).
 - **Nie et al. 2026 (Nature Communications), full text checked; open item closed:** no condition-level DE (cell-level Wilcoxon marker testing only), no condition-associated contamination; tests FastCAR 0.1.0 with recommend.empty.cutoff(); simulates contamination with the empty-droplet profile (the same composition-match assumption as Phase 4).
-- **Order (decided):** Phase 4b next, then Phase 5, then Phase 6; preprint later (a88df18).
+- **Order (decided):** Phase 4b next, then Phase 5, then Phase 6 (a88df18).
 
 ### Phase 4b, Step 4b.1: draft design and feasibility checks
 
@@ -2641,9 +2640,8 @@ Per method (C1): soupx_auto 22 / 25 failures, 19 / 37 false alarms; soupx_hb 10 
 
 - **6.1 Second base dataset (Tier 2), main work, first.** Goal: test whether the Phase 4 / 4b findings generalise. Criteria: >= 8 samples from one condition; raw unfiltered droplet matrices including empty droplets; several well-populated cell types in every sample; a lysable population with distinctive markers; ideally another tissue or species. Steps: (1) candidate search; (2) feasibility checks like 04a-04i; (3) design frozen before any run: the core Phase 4 grid plus the key 4b tests, same scoring and statement rules, statements pre-specified to test whether S1-S3, M1a, M2, D1 and the FastCAR result replicate; (4) runs, scoring, short report.
 - **6.2 Real data (dengue PBMC, E-MTAB-9467), optional:** re-process for empty droplets (simpleaf / kallisto|bustools), apply the corrections, robustness check (report genes whose call depends on the method). No ground truth.
-- **6.3 Repository clean-up** replaces the Nextflow / CI pipeline: README with how to rerun, license, Zenodo DOI; Nextflow / CI only if a journal or collaborator requires it.
+- **6.3 Repository clean-up** replaces the Nextflow / CI pipeline: README with how to rerun, license, Zenodo DOI; Nextflow / CI only if needed later.
 - **Dropped:** applying the Phase 5 diagnostic to real data.
-- **Preprint:** a manuscript of Phases 0-5 can be prepared in parallel with 6.1; Tier 2 results go into the journal version (or the preprint, if ready first).
 
 **Phase 5 lesson (author):** 67 of C1's 108 comparison-level false alarms were harmless mismatch (mismatch present, correction still held S2), so predicting correction failure needs different signals than detecting mismatch.
 

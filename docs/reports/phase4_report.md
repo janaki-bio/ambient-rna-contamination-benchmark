@@ -533,7 +533,7 @@ Every number in this report comes from `results/04_report/data_pack.md`, which c
 
 | Item | Detail |
 | --- | --- |
-| Container | `ambient-r:0.3` (outputs identical under `ambient-r:0.4`, the image this repository builds): Bioconductor 3.23, R 4.6.1, SoupX 1.6.2, celda 1.28.0 (DecontX), edgeR quasi-likelihood with `legacy = FALSE` |
+| Container | `ambient-r:0.3` (outputs identical under `ambient-r:0.4`; the repository now builds `ambient-r:0.5`, which reproduces seed 1 exactly, see `docs/REPRODUCE.md`): Bioconductor 3.23, R 4.6.1, SoupX 1.6.2, celda 1.28.0 (DecontX), edgeR quasi-likelihood with `legacy = FALSE` |
 | Data | MouseGastrulationData 1.26.0 (EmbryoAtlasData, 11 samples) |
 | Design | `docs/phase4_design.md` v4 and its dated additions; decision log `docs/decision_log.md`; timeline `results/04_report/timeline.md` |
 | Simulation | `analysis/sim_helpers.R`, `04_sim_prepare.R`, `04_sim_plan.R`, `04_sim_generate.R` |

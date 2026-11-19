@@ -116,4 +116,4 @@ Some labels are reused with different meanings (marked †).
 | 3 | First comparison with SoupX on the same data | [phase2-3_report.md](reports/phase2-3_report.md) |
 | 4 | Main benchmark | [phase4_report.md](reports/phase4_report.md), sections 1–8 |
 | 4b | Stress tests and FastCAR | [phase4_report.md](reports/phase4_report.md), section 9 |
-| 5 | Warning diagnostic (stopped at its pre-set bar) | [phase5_report.md](reports/phase5_report.md) |
+| 5 | Warning diagnostic (stopped in development, below its early-stop threshold) | [phase5_report.md](reports/phase5_report.md) |

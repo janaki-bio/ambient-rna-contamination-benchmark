@@ -8,7 +8,7 @@ The study was run on 5 seeds. A seed is one complete repeat of the main benchmar
 
 **Rerunning one seed (seed 1) is a spot check, not the full study.** It answers one question: does the pipeline give exactly the same numbers on your machine? Seed 1 is the one with stored reference results (`reference/seed1/`), so a rerun can be compared value by value and file by file. One seed takes about 5 hours, against about 120 hours for everything. If seed 1 matches, the code, container and data download are working, and the other seeds use the same code with different random draws. The commands are under [Reproduce one seed](#reproduce-one-seed) below.
 
-Running everything reproduces every number in the reports.
+Running everything regenerates every results file the reports draw on. Exact reproduction has been checked for seed 1 under image `ambient-r:0.5`; the other parts were run under earlier images and have not been rerun under 0.5.
 
 ## What each part reproduces
 
@@ -27,7 +27,7 @@ Section numbers refer to the [Phase 4 report](reports/phase4_report.md) (the mai
 
 ### What the Phase 5 diagnostic is, and why it is optional
 
-The stress tests showed that corrections fail when the soup in empty droplets does not represent the soup that reached the cells. Phase 5 asked whether a user could detect that from their own data. It computes signals available in real data, such as disagreement between different contamination estimates, for every simulated sample, then tests whether candidate combinations of those signals separate the "soup matches" cases from the "soup differs" cases. The bar, set in advance, was 70% sensitivity at 90% specificity. The best candidate reached 66%, so the study stopped as planned.
+The stress tests showed that corrections fail when the soup in empty droplets does not represent the soup that reached the cells. Phase 5 asked whether a user could detect that from their own data. It computes signals available in real data, such as disagreement between different contamination estimates, for every simulated sample, then tests whether candidate combinations of those signals separate the "soup matches" cases from the "soup differs" cases. Before testing on new held-out data, the best candidate had to reach 70% sensitivity at 90% specificity in development (the final target was 80%). The best candidate reached 66%, so the study stopped there.
 
 It is optional because the benchmark's findings do not depend on it: it is a separate question asked after the benchmark. Run it only to reproduce the [diagnostic report](reports/phase5_report.md). It needs every part above to have run first, because its signals are computed on the benchmark's simulated data.
 

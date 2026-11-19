@@ -65,7 +65,8 @@ RUN Rscript -e 'install.packages("qlcMatrix", Ncpus = parallel::detectCores())' 
 # rebuild cannot silently change edgeR's or scran's behaviour. Image 0.4
 # (all reported results) had DropletUtils 1.32.0 and edgeR 4.10.5
 # (docs/decision_log.md, 2026-09-27); Bioconductor now serves 1.32.1 and
-# 4.10.7, which image 0.5 expects.
+# 4.10.7, which image 0.5 expects. A seed-1 rerun with 0.5 matched the
+# reference outputs exactly (docs/decision_log.md, 2026-11-19).
 # Base image: to pin it fully, replace the FROM tag with its digest, from
 #   docker inspect --format '{{index .RepoDigests 0}}' bioconductor/bioconductor_docker:RELEASE_3_23-R-4.6.1
 RUN Rscript -e 'want <- c(DropletUtils = "1.32.1", scran = "1.40.0", scuttle = "1.22.0", \

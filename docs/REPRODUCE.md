@@ -60,7 +60,7 @@ This runs seed 1 end to end: data download and checks, base data, plan, simulati
 
 Logs are written to `results/reproduce/seed1/`, and the seed's summary to `results/04_methods/seed1/summary.txt`. The last step, `verify_base_checks`, confirms that the base data passed its checks against the 04e and 04c references; it should report 11 of 11 samples and 36 of 36 splits.
 
-To check the run against the published results, compare `results/04_methods/seed1/summary.txt` with `reference/seed1/summary.txt`. Every value should match exactly, because all random draws are seeded from the recorded plan; only the run time on the first line and the seconds on the last differ. To check the key seed-1 output files byte for byte, run `md5sum -c reference/seed1/md5.txt` from the project root.
+To check the run against the published results, compare `results/04_methods/seed1/summary.txt` with `reference/seed1/summary.txt`. Every value should match exactly, because all random draws are seeded from the recorded plan; only the date and time on the first line and the elapsed seconds on the line before the final `Done.` differ. To compare everything else: `diff <(sed '1d' results/04_methods/seed1/summary.txt | head -n -2) <(sed '1d' reference/seed1/summary.txt | head -n -2)`, which should print nothing. To check the key seed-1 output files byte for byte, run `md5sum -c reference/seed1/md5.txt` from the project root.
 
 ## Running the full benchmark
 

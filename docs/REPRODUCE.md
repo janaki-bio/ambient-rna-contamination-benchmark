@@ -12,16 +12,18 @@ Running everything reproduces every number in the reports.
 
 ## What each part reproduces
 
-| Part | What it is | Report section | Time |
+Section numbers refer to the [Phase 4 report](reports/phase4_report.md) (the main benchmark and stress tests) unless stated.
+
+| Part | What it is | Results it reproduces | Time |
 | --- | --- | --- | --- |
-| Primary grid, seeds 1–5 | The main benchmark: every method at every contamination level, on all 5 splits. Includes the cross-seed tables and figures. | Main report, sections 3–5 | about 21 h |
-| Null and recovery | Checks that the test behaves correctly before any soup is added: almost no calls when nothing differs (null), and planted changes found (recovery) | Main report, sections 3.3–3.4 | about 10 min |
-| Sensitivity analyses | Reruns with one thing changed (older edgeR test, fewer samples, without pool 24, different soup ranges for SoupX) to see which conclusions hold | Main report, section 6 | about 13 h |
-| FastCAR | The tool designed for group comparisons, at three settings | Main report, section 9.5 | about 19 h |
-| Stress tests | Clusters found from the data; equal contamination in both groups; soup mismatch between cells and empty droplets | Main report, sections 9.3–9.6 | about 57 h |
-| Stress-test scoring | Judging the stress-test statements, the common-profile control, and recovery at equal error rates | Main report, sections 9.2, 9.4, 9.7 | about 10 h |
-| Report data | Per-gene results and the data pack the main report's tables come from | Main report, all tables | about 40 min |
-| Phase 5 diagnostic (optional) | See below | Diagnostic report | about 20 h |
+| Primary grid, seeds 1–5 | The main benchmark: every method at every contamination level, on all 5 splits. Includes the cross-seed tables and figures. | Phase 4 report, sections [3](reports/phase4_report.md#3-validation)–[5](reports/phase4_report.md#5-secondary-results), including the primary results in [section 4](reports/phase4_report.md#4-primary-results-c--6) | about 21 h |
+| Null and recovery | Checks that the test behaves correctly before any soup is added: almost no calls when nothing differs (null), and planted changes found (recovery) | Phase 4 report, sections [3.3](reports/phase4_report.md#33-null-scenario) and [3.4](reports/phase4_report.md#34-recovery-without-contamination) | about 10 min |
+| Sensitivity analyses | Reruns with one thing changed (older edgeR test, fewer samples, without pool 24, different soup ranges for SoupX) to see which conclusions hold | Phase 4 report, [section 6](reports/phase4_report.md#6-sensitivity-sets) | about 13 h |
+| FastCAR | The tool designed for group comparisons, at three settings | Phase 4 report, [section 9.5](reports/phase4_report.md#95-fastcar) | about 19 h |
+| Stress tests | Clusters found from the data; equal contamination in both groups; soup mismatch between cells and empty droplets | Phase 4 report, sections [9.3](reports/phase4_report.md#93-composition-mismatch-breaks-correction), [9.4](reports/phase4_report.md#94-equal-contamination-and-the-common-profile-control) and [9.6](reports/phase4_report.md#96-data-derived-clusters) | about 57 h |
+| Stress-test scoring | Judging the stress-test statements, the common-profile control, and recovery at equal error rates | Phase 4 report, sections [9.2](reports/phase4_report.md#92-verdicts), [9.4](reports/phase4_report.md#94-equal-contamination-and-the-common-profile-control) and [9.7](reports/phase4_report.md#97-recovery-at-matched-error-exploratory) | about 10 h |
+| Report data | Per-gene results and the data pack the Phase 4 report's tables come from | Every table in the [Phase 4 report](reports/phase4_report.md) | about 40 min |
+| Phase 5 diagnostic (optional) | See below | The [Phase 5 diagnostic report](reports/phase5_report.md) | about 20 h |
 
 ### What the Phase 5 diagnostic is, and why it is optional
 

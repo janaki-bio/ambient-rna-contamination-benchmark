@@ -6,6 +6,22 @@
 
 *Updated 2026-10-21: section 6.5 (model-change check, 10 Oct), section 9 (Phase 4b addendum), and corrections after an external review.*
 
+> **Reading this report.** A plain-language summary of all findings, with figures, is in [Key findings in full](../FINDINGS.md); terms are defined in the [glossary](../GLOSSARY.md). Labels used here:
+>
+> | Label | Meaning |
+> | --- | --- |
+> | Class A / B / C | Genes with a real change, not ambient (A); no change, strongly ambient (B); a real change, moderately ambient (C) |
+> | f, c | Extra ambient RNA added to group B, as a share of a typical group B cell's counts (f); how much ambient RNA a cell picks up compared with an empty droplet (c) |
+> | c6_f0.10 | A scenario: c = 6, f = 0.10. f0 means no added ambient RNA |
+> | Hb | Hemoglobin genes |
+> | Excess | False calls with added ambient RNA minus the same method's false calls without it |
+> | T1, T2 | The two primary results, at c = 6: excess class B false positives (T1) and class C recovery (T2) |
+> | S1–S5 | Statements tested in the sensitivity sets (section 6, Table 12) |
+> | F1, E1, E2, M1a, M1b, M2, D1 | Phase 4b statements (section 9.2, Table 18) |
+> | w_cell | In the mismatch test, the share of red-blood-cell RNA in the ambient RNA reaching cells; in empty droplets it is always 0.5. `mm_w0.25_c6_f0.10` is the mismatch scenario with w_cell = 0.25, c = 6, f = 0.10 |
+> | Anchor set, scenario-truth set | The two ways of scoring the mismatch test: gene classes as in the main benchmark (anchor), or recomputed from the ambient RNA that actually reached the cells (scenario truth) |
+> | Robust version | Every result recomputed without the known-exception files (section 3.2) |
+
 ## Abstract
 
 When one group of samples carries more ambient RNA than the other, uncorrected group comparisons report many false differences. When the ambient RNA in empty droplets has the same composition as the ambient RNA entering the cells, every correction method we tested prevents most of them, and the methods differ mainly in which real changes they keep. When the composition differs strongly, most corrections fail (section 9).
@@ -137,7 +153,7 @@ Everything else is secondary. Seeds are summarised as mean \[min, max\]. A gene 
 
 ### 2.7 What was decided when
 
-The design was fixed on 3 October; 39 later decisions are logged with what had been seen at the time (`results/04_report/timeline.md`). The ones that bear on how far the results can be trusted:
+The design was fixed on 3 October; 39 later decisions are logged with what had been seen at the time. The ones that bear on how far the results can be trusted:
 
 **Table 4. Key decisions relative to the data.**
 
@@ -209,7 +225,9 @@ Uneven contamination makes uncorrected DE call nearly every class B gene, and ev
 
 ### 4.1 T1: class B false positives
 
-*The chart showed the excess class B false positives (without Hb) for each method against f at c = 6, mean over seeds 1-5. `analysis/04_grid_summary.R` regenerates the values (`results/04_grid/summary/primary/stats.csv`, metric `B_FP_noHb_excess`) and the figure (`results/04_grid/figures/primary/F1_classB_FP_excess.png`).*
+<p align="center"><img src="../figures/fig_false_positives.svg" alt="Excess class B false positives against f at c = 6: no correction rises to about 364, FastCAR to about 240, the four corrections stay at 5 or fewer, and the OSCA filters at 0." width="700"></p>
+
+*Excess class B false positives (without Hb) against f at c = 6, mean over seeds 1-5. The four corrections are drawn as one band; FastCAR, tested later (section 9), is included for comparison. Section 8 lists the script behind the full chart (F1).*
 
 Without correction, 43 of about 364 class B genes are called at f = 0.02, and essentially all of them at f = 0.20. Every correction stays at 5 or fewer at every level; the highest is SoupX automatic at f = 0.20 (4.6, one seed reaching 11). The OSCA filters score 0 by construction, because they remove these genes before they can be called.
 
@@ -217,7 +235,7 @@ The false positives follow ambient enrichment, as expected. At f = 0.10, uncorre
 
 ### 4.2 T2: class C recovery
 
-*The chart showed class C recovery for each method against f at c = 6, mean over seeds 1-5. `analysis/04_grid_summary.R` regenerates the values (`results/04_grid/summary/primary/stats.csv`, metric `C_recovery`) and the figure (`results/04_grid/figures/primary/F2_recovery.png`, which also shows class A).*
+*The full chart of class C recovery against f (F2, which also shows class A) is not reproduced here; section 8 lists the script that draws it. Table 7 below gives the values by direction.*
 
 Some methods lose class C before any contamination is added. At f = 0, DecontX keeps 0.52 against the uncorrected 0.77, OSCA subtraction keeps 0.64, and the OSCA 10% and control-gene filters keep 0.21 and 0.12. These genes look ambient in the native data, so the filters remove them.
 
@@ -525,6 +543,21 @@ Every number in this report comes from `results/04_report/data_pack.md`, which c
 | Summaries | `analysis/04_grid_summary.R` (tables T1-T8, figures F1-F6, primary and robust) |
 | Sensitivity sets | `analysis/04_sens_sets.R`, `04_sens_compare.R`, `04_soupx_range_sample.R` |
 | Report pack | `analysis/04_report_pack.R`, `04_report_de_detail.R` (per-gene refit, identical to the saved scores in all 5 seeds) |
+
+**Table 16b. Results and the scripts that make them.** Every script reads the outputs of the method runs above; `analysis/04_report_pack.R` collects the numbers used in this report.
+
+| Result | Made by |
+| --- | --- |
+| Null scenario and recovery (sections 3.3, 3.4) | `analysis/04_null.R`, `analysis/04_recovery.R` |
+| Simulation checks and known exceptions (section 3.2) | `analysis/checks/04k_sim_checks.R` |
+| Primary results, most secondary results and figures F1-F6 (sections 4, 5) | `analysis/04_grid_summary.R` |
+| Per-gene detail behind the post hoc analyses (section 5) | `analysis/04_report_de_detail.R` |
+| False calls by kind (Table 9, post hoc) | `analysis/04_false_calls_by_class.R` |
+| Sensitivity verdicts (section 6) | `analysis/04_sens_sets.R`, `analysis/04_sens_compare.R` |
+| Phase 4b verdicts and stress-test tables (sections 9.2-9.6) | `analysis/04b_statements.R` |
+| Equal-contamination null runs (section 9.4) | `analysis/04b_null_de.R` |
+| Common-profile control (section 9.4) | `analysis/04b_e1_control.R` |
+| Recovery at matched error (section 9.7) | `analysis/04b_matched_error.R` |
 
 Commits: full grid scored `2b1bf98`; sensitivity sets from `df699e0`; report data pack `08d4423`; model-change check plan 06e4cb5 (committed before any run), regression fix c959727, results 6e1c72c (analysis/04\_false\_calls\_by\_class.R for the post hoc false-call tables).
 

@@ -4,7 +4,22 @@
 
 *Commit identifiers refer to the development repository, which is archived privately and available on request.*
 
-*Status: results frozen 24 October 2026 (commit `22d43d3`); source `results/05_report/phase5_pack.md`. Earlier reports: [Phase 0](phase0_report.md), [Phases 2-3](phase2-3_report.md), [Phase 4](phase4_report.md).*
+*Status: results frozen 24 October 2026. Earlier reports: [Phase 0](phase0_report.md), [Phases 2-3](phase2-3_report.md), [Phase 4](phase4_report.md).*
+
+> **Reading this report.** The plain-language version of this result is finding 7 in [Key findings in full](../FINDINGS.md); terms are defined in the [glossary](../GLOSSARY.md). Labels used here:
+>
+> | Label | Meaning |
+> | --- | --- |
+> | S1–S5 | The five candidate signals (section 2). These are not the Phase 4 statements S1–S5 |
+> | "Fails S2" | Used in sections 3 and 6 for the Phase 4 statement S2: a correction fails when it leaves more than 5 excess class B false positives and more than 10% of no correction's |
+> | C1–C4 | The four candidate diagnostics (section 5); unrelated to gene class C |
+> | M2, E1, D1 | Phase 4b statements (Phase 4 report, section 9.2) |
+> | w_cell | In the mismatch test, the share of red-blood-cell RNA in the ambient RNA reaching cells; in empty droplets it is always 0.5 |
+> | JSD, τ_j | Jensen–Shannon divergence between the ambient RNA reaching a sample's cells and that in its empty droplets; τ_j is the sample's divergence at w_cell 0.25, the threshold for counting it as mismatched |
+> | Sensitivity, specificity | The share of mismatched samples flagged; the share of matched samples passed |
+> | Out-of-fold | Measured on samples not used to choose the thresholds |
+> | Step 2; 3a, 3b, 3c | Stages of the work: development inputs (step 2); units and labels (3a); single signals (3b); candidates (3c) |
+> | Tier 1 | Held-out test data, never generated because the work stopped |
 
 ## Abstract
 
@@ -20,11 +35,7 @@ The diagnostic caught strong mismatch in either direction, caught about half of 
 
 The original Phase 5 plan was a gene-level score to flag ambient-driven DE genes, judged against the OSCA filters. Phase 4b made that question less useful and pointed to a harder one, so the phase was redesigned on 21 October 2026, before any Phase 5 code was written.
 
-**What Phase 4b showed.**
-
-- **Corrections work when the soup matches.** Every correction except FastCAR removed nearly all excess false positives across the primary grid (S2). SoupX automatic and DecontX still did with data-derived clusters (D1).
-- **They fail when the soup does not match.** When the ambient RNA entering cells differed in composition from the empty-droplet soup, subtraction, both SoupX runs and DecontX all failed S2 (M2). The OSCA filters held, but only because they discard ambient-looking genes, real changes included.
-- **Between-sample soup differences also caused calls.** Under equal contamination, SoupX marker-guided and DecontX exceeded their null call rate (E1), with every call down in the group holding two pool 24 samples. With one soup profile shared by all samples (a descriptive control), every method came back within the rule.
+**What Phase 4b showed** (Phase 4 report, section 9): corrections removed nearly all excess false positives when the empty-droplet soup matched the ambient RNA in the cells (S2, D1), but not when its composition differed (M2). Under equal contamination, two corrections also produced calls when the samples' own soups differed (E1).
 
 **The redesigned question.** From data a user has, can a corrected group comparison be trusted? Concretely: does a sample's empty-droplet soup misrepresent the ambient RNA in its cells, and will correction leave inflated false positives in this comparison?
 
@@ -153,9 +164,9 @@ No single signal came close to the bar. The best, S1 bimodality, reached 0.516, 
 
 Combining the two complementary signals helped, but not enough: C1 reached 0.659 against the 0.70 early-stop bar, so Phase 5 stopped before any Tier 1 data was generated.
 
-*The chart showed out-of-fold sensitivity with cluster-bootstrap intervals for the two best single signals (S1 bimodality; SoupX automatic minus Hb disagreement) and the four candidates, with each one's specificity alongside, against reference lines at 0.70 (early stop) and 0.80 (go/no-go). The values are in `results/05_dev/3b/overall.csv` (`analysis/05c_single_signals.R`) and `results/05_dev/3c/overall.csv` (`analysis/05c_candidates.R`).*
+*The chart showed out-of-fold sensitivity with cluster-bootstrap intervals for the two best single signals (S1 bimodality; SoupX automatic minus Hb disagreement) and the four candidates, with each one's specificity alongside, against reference lines at 0.70 (early stop) and 0.80 (go/no-go). It is not reproduced here; section 9 lists the scripts behind its values.*
 
-**Method (3c).** Four candidates were fixed and logged before computing (commit `1456f79`). C1-C3 are OR rules over the signals, with thresholds chosen jointly on each training fold for the highest sensitivity at OR-specificity >= 0.90. C4 is a ridge logistic regression on five signals plus two state indicators, with its penalty chosen by inner leave-one-sample-out log-loss. Cross-validation and bootstrap were the same as for the single signals.
+**Method (3c).** Four candidates were fixed and logged before computing (section 9, decision timeline). C1-C3 are OR rules over the signals, with thresholds chosen jointly on each training fold for the highest sensitivity at OR-specificity >= 0.90. C4 is a ridge logistic regression on five signals plus two state indicators, with its penalty chosen by inner leave-one-sample-out log-loss. Cross-validation and bootstrap were the same as for the single signals.
 
 **What C1 catches.** C1 combines the two sides: it catches cells with too little erythroid soup through bimodality, and too much through the tools' disagreement.
 
@@ -260,12 +271,15 @@ Every decision is dated in `docs/decision_log.md` and every rule was committed b
 
 Tier 1 (\~33 h of method runs and \~8 h of generation) was not spent.
 
-### Files
+### Results and the scripts that make them
 
-| Path | Contents |
+| Result | Made by |
 | --- | --- |
-| `docs/phase5_design.md` | Frozen design with dated amendments |
-| `results/05_report/phase5_pack.md` | Source for this report; numbers copied from result files by script |
-| `results/05_dev/3a/`, `3b/`, `3c/` | Units and labels, single signals, candidates (per fold, per sample, per level, comparison flags) |
-| `analysis/05_signal*.R`, `analysis/05c_*.R` | Signals, feature tables, candidates |
-| `analysis/checks/05a_*`, `05b_*`, `05c_*` | Feasibility, step-2 and equal-contamination checks |
+| Signals for every development sample (step 2) | `analysis/05_signals_sample.R`, `analysis/05_signal_helpers.R` |
+| Units, truth labels and feature tables (3a) | `analysis/05c_tables.R`, `analysis/05c_unit_depth.R` |
+| Single-signal results (3b, section 4) | `analysis/05c_single_signals.R` |
+| Candidates and the stop (3c, sections 5 and 6) | `analysis/05c_candidates.R` |
+| Feasibility, step-2 and equal-contamination checks | `analysis/checks/05a_*`, `05b_*`, `05c_*` |
+| The frozen design, with dated amendments | `docs/phase5_design.md` |
+
+The numbers in this report were collected from these scripts' outputs by a one-off script that was not kept; each value can be traced to its source file (decision log, 2026-10-24).

@@ -4,6 +4,22 @@ This is a dated record of the project's design decisions: the rules fixed before
 
 Commit identifiers refer to the development repository, which is archived privately and available on request.
 
+**Contents.** On GitHub, the outline button at the top right of this file also lists every heading.
+
+| Part | What it covers |
+| --- | --- |
+| [Summary](#summary) | Purpose of this log and how it is organised |
+| [Where results/ files come from](#where-results-files-come-from) | Which script or step wrote each results folder |
+| [Numbered decisions](#numbered-decisions) | The 46 decisions in force, cited elsewhere as "decision N" |
+| [26](#2026-09-26)–[27 Sep](#2026-09-27) | Phases 1–3: environment and image, OSCA reproduction, first SoupX comparison |
+| [28 Sep](#2026-09-28)–[3 Oct](#2026-10-03) | Phase 4 design: dataset checks 04a–04i and three design reviews |
+| [4](#2026-10-04)–[7 Oct](#2026-10-07) | Phase 4 runs: simulation checks, full grid, sensitivity sets, report data pack |
+| [10 Oct](#2026-10-10) | Phase 4 addendum: the model-change check |
+| 10/11 Oct–[21 Oct](#2026-10-21) | Phase 4b: FastCAR, data-derived clusters, code refactor, equal contamination, composition mismatch, verdicts, matched-error recovery |
+| [21 Oct](#2026-10-21) | Phase 5 redesign; follow-ups to the external review of the Phase 4 report |
+| [23](#2026-10-23)–[24 Oct](#2026-10-24) | Phase 5: design, development runs and the stop |
+| [14](#2026-11-14)–[16 Nov](#2026-11-16) | Repository clean-up for release |
+
 ## Summary
 
 **Purpose.** The project asks whether ambient-RNA correction tools protect differential expression (DE) results when contamination differs between the conditions being compared. This log records how that question was worked through: each decision with its reason, the rules fixed before results were read, what was run and checked, and what failed and how it was handled. It lets a reader trace any result in the reports back to the decision and the check behind it.

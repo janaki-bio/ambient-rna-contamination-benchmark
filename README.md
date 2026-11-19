@@ -143,7 +143,7 @@ A manuscript is in preparation, and an archived release with a DOI will follow. 
 
 ## Use of AI tools
 
-The author used Claude Code (Anthropic) to assist with figure-generation scripts and repository documentation. The author designed the benchmark, wrote the analysis code, made and documented the analytical decisions in the decision log, and checked the code and results.
+Claude Code (Anthropic) was used to assist with figure-generation scripts, code review and repository documentation. The author designed the benchmark, wrote the analysis code, made and documented the analytical decisions in the decision log, and checked the code and results.
 
 ## License
 

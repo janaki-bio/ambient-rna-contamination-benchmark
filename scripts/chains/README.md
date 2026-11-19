@@ -1,28 +1,10 @@
-# Hand-written step lists and chain scripts
+# Original step lists and chain scripts
 
-Records of the step lists and chain scripts that were written by hand
-(not by a `scripts/make_*_steps.sh` generator) and used for the runs
-cited in the decision log. Each file keeps the path it had under
-`results/`: `scripts/chains/<path>` was `results/<path>`.
+The step lists and chain scripts written by hand for the original runs, kept unchanged. How they fit into a rerun is in [`scripts/README.md`](../README.md).
 
-- Step lists are inputs to `scripts/run_steps.sh`
-  (`<tag> <script> KEY=VAL ...`, one step per line).
-- `04b_eqcp/run_chain.sh` and `04b_matched/run_chain.sh` ran their step
-  lists in order with `scripts/run_steps.sh`, stopping at the first list
-  that failed; `04b_mm/diag/run_each.sh` ran each line of a list as its
-  own `scripts/run_steps.sh` call, so a failing step did not stop the
-  rest.
+**Paths.** Each file keeps the path it had under `results/`: `scripts/chains/<path>` was `results/<path>`. The decision log cites them by their `results/` path.
 
-**Rerunning.** The step lists can be run where they are: every path in
-them is relative to the project root, and `scripts/run_steps.sh` moves to
-the root before running, so
-`bash scripts/run_steps.sh scripts/chains/<path> <log folder>` works from
-any directory. `04b_mm/diag/run_each.sh` also works in place, run from the
-project root. The two `run_chain.sh` scripts are the exception: they find
-the project root from their own location, so they only work from their
-original folders, `results/04b_eqcp/` and `results/04b_matched/`. The
-reproduction guide (`docs/REPRODUCE.md`) gives equivalent commands that
-run from the project root.
+**Running them.** Step lists run in place with `bash scripts/run_steps.sh scripts/chains/<path> <log folder>`, from any directory, because every path in them is relative to the project root. `04b_mm/diag/run_each.sh` runs each line of a list as its own `run_steps.sh` call, so one failing step does not stop the rest; run it from the project root. The two `run_chain.sh` scripts find the project root from their own location, so they only work from their original folders (`results/04b_eqcp/`, `results/04b_matched/`); `docs/REPRODUCE.md` gives equivalent commands.
 
 ## Which files a rerun needs
 

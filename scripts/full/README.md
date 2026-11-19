@@ -12,4 +12,4 @@ full benchmark" where no original list exists:
   the parameters follow from the tags and the scripts' headers. Both need
   the plans (null) or planted layers (recovery) of seeds 1-5.
 
-Original step lists are in `scripts/chains/`.
+Original step lists are in `scripts/chains/`. How all the step lists fit together: [`scripts/README.md`](../README.md).

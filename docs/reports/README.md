@@ -54,9 +54,9 @@ Commit identifiers in the reports refer to the development repository, which is 
 
 | Path | Contents |
 | --- | --- |
-| `analysis/` | R scripts: simulation, methods, DE, scoring, summaries |
+| `analysis/` | R scripts: simulation, methods, DE, scoring, summaries ([guide](../../analysis/README.md)) |
 | `analysis/checks/` | Verification scripts behind each design decision, plus two tracked reference inputs |
-| `scripts/` | Step runner, step-list generators, `reproduce_seed.sh` |
+| `scripts/` | Step runner, step-list generators, `reproduce_seed.sh` ([guide](../../scripts/README.md)) |
 | `containers/r-env/` | Dockerfile for the analysis image |
 | `docs/` | Glossary, full findings, design documents, decision log, reproduction guide |
 | `docs/reports/` | The four reports and this reading guide |
@@ -64,15 +64,4 @@ Commit identifiers in the reports refer to the development repository, which is 
 | `reference/seed1/` | Reference results for checking a rerun of seed 1 |
 | `data/`, `results/` | Created when you run the pipeline (not tracked) |
 
-**How the script names map to the reports:**
-
-| Scripts in `analysis/` | Part of the project |
-| --- | --- |
-| `00_` | Environment check (Phase 1) |
-| `01_` | Reproducing the OSCA example (Phase 2) |
-| `02_`, `02a_` | First SoupX comparison (Phase 3) |
-| `04_`, `sim_helpers.R`, `soupx_helpers.R` | Main benchmark (Phase 4) |
-| `04b_` | Stress tests (Phase 4b) |
-| `05_`, `05c_` | Warning diagnostic (Phase 5) |
-
-In `analysis/checks/`, names work differently: the number is the phase and the letter is the order the check was written (`04a` … `04z`, then `04za` …). So `checks/04b_…` is the second Phase 4 check, not part of Phase 4b. The [decision log](../decision_log.md) records why each check was written.
+What the scripts in `analysis/` are, by phase: [`analysis/README.md`](../../analysis/README.md). How each part of the benchmark is run: [`scripts/README.md`](../../scripts/README.md).

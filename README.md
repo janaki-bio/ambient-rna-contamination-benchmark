@@ -130,8 +130,9 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 | Look up a term | [Glossary](docs/GLOSSARY.md) |
 | Read the reports, starting with the most important sections | [Reading guide](docs/reports/README.md) |
 | Inspect the benchmark design, scoring and stress tests | [Main benchmark report](docs/reports/phase4_report.md) |
-| Inspect the analysis code, and see how script names map to the reports | [Analysis scripts](analysis/) and the [reading guide](docs/reports/README.md#repository-layout) |
+| Inspect the analysis code, and see how script names map to the reports | [Analysis scripts](analysis/README.md) |
 | Rerun the benchmark or check the seed-1 outputs | [Reproduction guide](docs/REPRODUCE.md) |
+| See which step list runs each part of the benchmark | [Scripts guide](scripts/README.md) |
 
 An optional one-split rerun checks the pipeline against the seed-1 reference outputs (about 5 hours on a 6-core machine). It confirms that the computation reproduces exactly; it does not test whether the conclusions hold for other data. The reproduction guide has the commands, requirements and expected outputs, and the full benchmark instructions.
 

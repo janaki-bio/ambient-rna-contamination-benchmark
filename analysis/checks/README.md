@@ -1,6 +1,6 @@
 # Checks
 
-Scripts that tested a design choice, validated the simulation, guarded a run, or answered a question raised along the way. Most were run once, by hand. Each one's result, and the decision it supported, is recorded in [`docs/decision_log.md`](../../docs/decision_log.md); search the log for the script's name. Each script's header gives its exact question, inputs and outputs.
+Scripts that tested a design choice, validated the simulation, guarded a run, or answered a question raised along the way. Most were run once, by hand. Each one's result, and the decision it supported, is recorded in [`docs/decision_log.md`](../../docs/decision_log.md); search the log for the script's name. Each script's header gives its exact question, inputs and outputs; where each check writes is listed in the decision log's ["Where results/ files come from"](../../docs/decision_log.md#where-results-files-come-from).
 
 The number is the project phase and the letter is the order the check was written (`04a` … `04z`, then `04za` …). So `04b_…` here is the second Phase 4 check, not part of Phase 4b.
 

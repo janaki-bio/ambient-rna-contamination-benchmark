@@ -271,15 +271,6 @@ Every decision is dated in `docs/decision_log.md` and every rule was committed b
 
 Tier 1 (\~33 h of method runs and \~8 h of generation) was not spent.
 
-### Results and the scripts that make them
+### Files
 
-| Result | Made by |
-| --- | --- |
-| Signals for every development sample (step 2) | `analysis/05_signals_sample.R`, `analysis/05_signal_helpers.R` |
-| Units, truth labels and feature tables (3a) | `analysis/05c_tables.R`, `analysis/05c_unit_depth.R` |
-| Single-signal results (3b, section 4) | `analysis/05c_single_signals.R` |
-| Candidates and the stop (3c, sections 5 and 6) | `analysis/05c_candidates.R` |
-| Feasibility, step-2 and equal-contamination checks | `analysis/checks/05a_*`, `05b_*`, `05c_*` |
-| The frozen design, with dated amendments | `docs/phase5_design.md` |
-
-The numbers in this report were collected from these scripts' outputs by a one-off script that was not kept; each value can be traced to its source file (decision log, 2026-10-24).
+The frozen design, with dated amendments: [`docs/phase5_design.md`](../phase5_design.md). The scripts are `analysis/05_*.R` and `analysis/05c_*.R`, with checks `analysis/checks/05a_*`, `05b_*` and `05c_*`. Which script writes each results file: [decision log, "Where results/ files come from"](../decision_log.md#where-results-files-come-from).

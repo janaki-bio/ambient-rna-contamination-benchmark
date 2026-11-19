@@ -527,7 +527,7 @@ Phase 5 will test whether a diagnostic score can flag ambient-driven DE genes be
 
 ## 8. Reproducibility
 
-Every number in this report comes from `results/04_report/data_pack.md`, which cites the output file behind each value and is built by `analysis/04_report_pack.R` from existing outputs only (commit `08d4423`). The simulation is deterministic given the recorded seeds, so the 40 GB of stored scenarios can be rebuilt.
+Every number in sections 1–8 comes from the data pack built by `analysis/04_report_pack.R` from existing outputs only (commit `08d4423`), which cites the output file behind each value. A copy edited for publication is [numbers/phase4_benchmark_numbers.md](numbers/phase4_benchmark_numbers.md). The simulation is deterministic given the recorded seeds, so the 40 GB of stored scenarios can be rebuilt.
 
 **Table 16. Software and code.**
 
@@ -535,7 +535,7 @@ Every number in this report comes from `results/04_report/data_pack.md`, which c
 | --- | --- |
 | Container | `ambient-r:0.3` (outputs identical under `ambient-r:0.4`; the repository now builds `ambient-r:0.5`, which reproduces seed 1 exactly, see `docs/REPRODUCE.md`): Bioconductor 3.23, R 4.6.1, SoupX 1.6.2, celda 1.28.0 (DecontX), edgeR quasi-likelihood with `legacy = FALSE` |
 | Data | MouseGastrulationData 1.26.0 (EmbryoAtlasData, 11 samples) |
-| Design | `docs/phase4_design.md` v4 and its dated additions; decision log `docs/decision_log.md`; timeline `results/04_report/timeline.md` |
+| Design | `docs/phase4_design.md` v4 and its dated additions; decision log `docs/decision_log.md`; decision timeline in section 2 of [numbers/phase4_benchmark_numbers.md](numbers/phase4_benchmark_numbers.md) |
 | Simulation | `analysis/sim_helpers.R`, `04_sim_prepare.R`, `04_sim_plan.R`, `04_sim_generate.R` |
 | Checks | `analysis/checks/04a`-`04r`; known exceptions in `04k_known_exceptions.csv` |
 | Methods and DE | `analysis/04_method_helpers.R`, `04_methods_sample.R`, `04_methods_de.R`, `04_de_helpers.R` |
@@ -652,7 +652,7 @@ The positive, growing bias means it under-corrects. A likely reason, supported b
 
 ### 9.6 Data-derived clusters
 
-Giving SoupX and DecontX clusters computed from the data instead of the true cell types did not hurt. Class B excess stayed at most 2 genes (D1 holds), and class C recovery rose slightly: +0.01 to +0.05 for SoupX automatic and DecontX, -0.003 to +0.02 for marker-guided (D2, descriptive). The "true cell types" best case was not propping up the Phase 4 results.
+Giving SoupX and DecontX clusters computed from the data instead of the true cell types did not hurt. Class B excess stayed at most 2 genes (D1 holds), and class C recovery rose slightly: +0.01 to +0.06 for SoupX automatic and DecontX, -0.003 to +0.02 for marker-guided (D2, descriptive). The "true cell types" best case was not propping up the Phase 4 results.
 
 ### 9.7 Recovery at matched error (exploratory)
 
@@ -698,4 +698,4 @@ The Phase 4 recommendations (section 7.6) stand, with three additions:
 
 ### 9.11 Reproducibility
 
-Phase 4b used image `ambient-r:0.4` (adds FastCAR 0.1.0, RUG commit `42b2d34`). Key commits: design frozen `b87c669`; verdicts recorded `e7361aa`; matched-error results `05f6124`; Phase 4b computation complete `e342a69` (`docs/decision_log.md`, 2026-10-21). All tables in this section come from `results/04b_report/addendum_pack.md`, which names the source file of every value.
+Phase 4b used image `ambient-r:0.4` (adds FastCAR 0.1.0, RUG commit `42b2d34`). Key commits: design frozen `b87c669`; verdicts recorded `e7361aa`; matched-error results `05f6124`; Phase 4b computation complete `e342a69` (`docs/decision_log.md`, 2026-10-21). All tables in this section come from [numbers/phase4b_stress_test_numbers.md](numbers/phase4b_stress_test_numbers.md), which names the source file of every value.

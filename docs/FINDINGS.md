@@ -88,7 +88,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 - **Corrections.** They were more balanced but found only 32–70%, depending on the tool and on whether the gene was made higher or lower. At lower levels (2–5%) they kept 47–73% overall. At 2% added soup, the share of genes made higher vs made lower that each found was: SoupX automatic 74% vs 73%, DecontX 55% vs 49%, OSCA subtraction 47% vs 47%, marker-guided SoupX 47% vs 48%; no correction 86% vs 63%.
 - **They differ.** DecontX leaves some soup behind (under-correction); OSCA subtraction and marker-guided SoupX remove some real signal (over-correction). SoupX automatic kept the most, but that lead disappeared when the sample set changed, so no tool is a clear winner.
 
-<p align="center"><img src="figures/fig_real_changes.svg" alt="Bar chart: share of real changes found at 20% extra soup. No correction finds all genes made higher in group B and none of the genes made lower; corrections find 48-70% of genes made higher and 32-46% of genes made lower; OSCA filters find 0-8%." width="700"></p>
+<p align="center"><img src="figures/fig_real_changes.svg" alt="Bar chart: share of real changes found at 20% extra soup. No correction finds all genes made higher in group B and none of the genes made lower; corrections find 48-70% of genes made higher and 32-46% of genes made lower; OSCA filters find none." width="700"></p>
 
 ## 6. Equal contamination in both groups is not automatically safe
 

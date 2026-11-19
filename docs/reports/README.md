@@ -60,6 +60,7 @@ Commit identifiers in the reports refer to the development repository, which is 
 | `containers/r-env/` | Dockerfile for the analysis image |
 | `docs/` | Glossary, full findings, design documents, decision log, reproduction guide |
 | `docs/reports/` | The four reports and this reading guide |
+| `docs/reports/numbers/` | The source numbers behind every table in the Phase 4 report: [main benchmark](numbers/phase4_benchmark_numbers.md) and [stress tests](numbers/phase4b_stress_test_numbers.md) |
 | `docs/figures/` | Figures used in the README and the findings page, with the scripts that draw them |
 | `reference/seed1/` | Reference results for checking a rerun of seed 1 |
 | `data/`, `results/` | Created when you run the pipeline (not tracked) |

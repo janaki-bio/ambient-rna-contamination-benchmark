@@ -8,14 +8,14 @@ A **false difference** means a gene falsely reported as different between groups
 
 - **The assumption.** All four correction configurations tested here estimate the soup's make-up from empty droplets, so they assume the soup inside cells is the same.
 - **The test.** The soup reaching cells was made to differ from the empty-droplet soup, in four steps.
-- **The result.** Every correction failed at some level, and when cells got none of the red-blood-cell RNA (0%), all of them did. Example: with 10% added soup and cells receiving none of the red-blood-cell RNA that made up half of the empty-droplet soup, SoupX automatic still reported 182 excess false differences, against 205 with no correction (mean of 5 splits).
+- **The result.** Every correction failed at some level, and when cells got none of the red-blood-cell RNA (0%), all of them did. Example: with 10% added soup and cells receiving none of the red-blood-cell RNA that made up half of the empty-droplet soup, SoupX automatic still reported 182 excess false differences, against 205 with no correction (mean of 5 splits). A milder mismatch could be enough: at 5% added soup with 75% red-cell RNA in cells, SoupX automatic left 28 against 146.
 - **Why it matters.** In real data the soup inside cells is not observed directly, and the diagnostic tested here (finding 7) did not reliably detect a mismatch.
 
-<p align="center"><img src="figures/fig_mismatch.svg" alt="Small multiples: no-change ambient genes (class B) falsely reported as different between groups, for each method across four levels of soup mismatch. Corrections fail at strong mismatch; OSCA filters stay at 0-2." width="820"></p>
+<p align="center"><img src="figures/fig_mismatch.svg" alt="Bar chart in six panels, one per method: excess no-change ambient genes (class B) falsely reported as different between groups, at 10% added soup, when the red-blood-cell share of the soup reaching the cells is 0%, 25%, 75% or 100% (the soup in empty droplets is always 50%). No correction: 195-285. All four corrections fail at 0% and differ at the other levels; marker-guided SoupX did not complete at 100%; OSCA filters stay at 0-2." width="820"></p>
 
 **How to read the figure.**
 - **Panels and bars.** Each panel is one method. Each bar is one level of mismatch: the share of red-blood-cell RNA in the soup that reached the cells, while the soup in empty droplets was always 50%. The amount of soup is fixed at 10%; only its make-up changes.
-- **The 50% level is not shown.** At 50% the two soups match, which is the main benchmark, where every correction kept this count at 5 or fewer.
+- **The 50% level is not shown.** At 50% the two soups match, which is the main benchmark, where every correction kept this count at 5 or fewer on average.
 - **The yardstick.** The "No correction" bars (195–285) show how many false results the extra soup creates.
 - **The y-axis.** No-change ambient genes (class B) falsely reported as different between groups, as excess counts: the same 351–382 gene–cell-type pairs per split as in the main benchmark, hemoglobin genes excluded. These genes have no real change but are common in the extra ambient RNA. Counted above each method's own count with no added soup; mean of 5 splits.
 - **How to judge a correction.** Compare its bar with No correction at the same level. Near the dashed line means it worked; near No correction's height means it barely helped.
@@ -68,8 +68,8 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 
 ## 3. With a representative soup, correction tools remove almost all false differences
 
-- **Four configurations pass.** OSCA subtraction, both SoupX modes and DecontX kept false differences among class B genes to 5 or fewer at every level of added soup.
-- **Error rate on target.** Among all genes these four reported as different, 2–4% were false (the observed false-discovery proportion), with the test set to 5%.
+- **Four configurations pass.** OSCA subtraction, both SoupX modes and DecontX kept false differences among class B genes to 5 or fewer at every level of added soup, on average over the 5 splits (one split reached 11, for SoupX automatic at 20%).
+- **Error rate on target.** Among all genes these four reported as different, 2–4% were false (the observed false-discovery proportion), against the nominal 5% used for every method.
 - **FastCAR does not.** The tool designed for group comparisons, at its documented settings, left more than half of the excess false differences at every level, 54–67% of no correction's (figure above).
 - **The condition.** All of this is with the soup in empty droplets matching the soup in cells. Finding 1 shows what happens when it does not.
 
@@ -92,13 +92,14 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 
 ## 6. Equal contamination in both groups is not automatically safe
 
-- **The test.** Both groups received the same amount of extra soup, with no real changes planted, across 40 runs.
+- **The test.** Both groups received the same amount of extra soup, with no real changes planted, across 40 runs (10 splits × 4 cell types).
 - **The result.** Samples' own soups still differed from one another. SoupX marker-guided and DecontX then reported false differences in 6 and 7 of the 40 runs, against 1 and 0 without added soup. The other tools stayed within 2 runs of their baseline.
+- **The control.** When every sample was given the same added soup, the extra false differences largely disappeared: every method stayed within 2 runs of its baseline.
 - **Why it matters.** Matching the amount of contamination between groups is not enough when samples' soups differ in make-up, which in real data they usually do.
 
 ## 7. No reliable warning for an unrepresentative soup could be built
 
 - **The aim.** A check, using only signals available in real data, that flags samples whose soup is unrepresentative.
-- **The bar, set in advance.** Per sample: flag at least 70% of mismatched samples while passing at least 90% of matched ones.
-- **The result.** The best version flagged 66% of mismatched samples while passing 92% of matched ones. It caught strong mismatch and about half of moderate mismatch. Measured separately per comparison, it flagged 57% of comparisons where correction had met the benchmark criterion.
-- **The decision.** As planned, the work stopped there rather than changing the rules after seeing the results. Details are in the [diagnostic report](reports/phase5_report.md).
+- **The bars.** The final target, on new held-out data, was to flag at least 80% of mismatched samples while passing at least 90% of matched ones. To get there, the best candidate first had to reach 70% at 90% in development; this early-stop rule was set before the candidates were computed.
+- **The result.** The best version flagged 66% of mismatched samples while passing 92% of matched ones. It caught strong mismatch and about half of moderate mismatch. Measured separately per comparison, it flagged 53 of 57 comparisons where correction failed, but also 108 of 191 where it worked (57%), including all 67 mismatched comparisons where correction still worked: a sample-level check cannot tell harmful mismatch from harmless.
+- **The decision.** It fell short of the development threshold, so the work stopped there, before any held-out data was generated, rather than changing the rules after seeing the results. Details are in the [diagnostic report](reports/phase5_report.md).

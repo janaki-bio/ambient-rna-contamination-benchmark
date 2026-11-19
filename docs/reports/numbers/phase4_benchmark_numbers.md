@@ -671,7 +671,7 @@ Source: results/04_grid/summary/primary/stats.csv (c1 scenarios); results/04_gri
 - SoupX automatic: 0 values above input summed over all 261 sample x scenario x seed rows; DecontX: 0. Rows with any value above input: SoupX automatic 0, DecontX 0.
 - SoupX marker-guided and OSCA subtraction are not in the count check (count_check.csv has columns for SoupX automatic and DecontX only).
 
-Source: results/04_grid/summary/count_check.csv; summary.txt T7.
+Source: results/04_grid/summary/count_check.csv; summary.txt T7. The 261 rows are 251 scored units (55 at f0, 196 group B rows at f > 0) plus 10 group A rows at c1_f0.10 and c6_f0.10, which reuse group A's f0 results; SoupX automatic has no value in 3 rows (failed), so it was checked in 248 units. Section 5.7 of the report gives the unit counts.
 
 ### 5h Phase 3 contrast: Hb genes (10, wide flag), logFC per correction vs None, tested types, c = 6 - **post hoc, descriptive**
 Uncorrected (None): Hb gene x type x seed rows tested, called at FDR 0.05, and called up in group B:

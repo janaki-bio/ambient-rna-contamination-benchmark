@@ -6,7 +6,7 @@ Paths under `results/` and `data/` are files that a full run writes; they are no
 
 Conventions: seed summaries are mean [min, max] n over seeds 1-5 (F: failed seeds, never averaged in), as in results/04_grid/summary/primary/stats.csv (columns metric, scenario, method, n, mean, min, max, failed_seeds). Primary = all seeds; robust = without seed 3 at c1_f0.02 and seed 5 at c1_f0.10. Values labelled "post hoc, descriptive" were computed for this pack and are not in any summary file.
 Per-gene values for sections 5b and 5h come from data/intermediate/04_report/de_detail_seed<k>.rds (analysis/04_report_de_detail.R): the grid's own DE re-fitted on the saved per-sample pseudo-bulks, verified identical to scores_by_type.csv (calls, class B / C-pool / null FPs, false calls; all 7 methods) and planted_genes.csv (logFC of every planted gene) before saving.
-The same script writes CSV versions of every table to results/04_report/csv/.
+The same script writes CSV versions of every table to results/04_report/csv/; a copy is in [phase4_tables/](phase4_tables/) (without the CSV of the removed appendix).
 
 ## 1. Design
 

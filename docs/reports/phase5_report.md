@@ -148,6 +148,8 @@ No single signal came close to the bar. The best, S1 bimodality, reached 0.516, 
 | w\_cell 1, f 0.10 | 0.32 | **0.93** | 0.79 | 0.54 |
 | **Overall** | **0.516** | 0.238 | 0.175 | 0.119 |
 
+All seven signals, with intervals, specificity and per-sample results: [source numbers, section 5](numbers/phase5_diagnostic_numbers.md#5-checkpoint-3b-single-signal-baselines-sample-level).
+
 **Reading the table.**
 
 - **Bimodality sees cells with too little erythroid soup** (w\_cell < 0.5). Our reading: when the cells' ambient RNA lacks the erythroid component the empty droplets carry, SoupX's contamination likelihood splits into two peaks.
@@ -164,7 +166,9 @@ No single signal came close to the bar. The best, S1 bimodality, reached 0.516, 
 
 Combining the two complementary signals helped, but not enough: C1 reached 0.659 against the 0.70 early-stop bar, so Phase 5 stopped before any Tier 1 data was generated.
 
-*The chart showed out-of-fold sensitivity with cluster-bootstrap intervals for the two best single signals (S1 bimodality; SoupX automatic minus Hb disagreement) and the four candidates, with each one's specificity alongside, against reference lines at 0.70 (early stop) and 0.80 (go/no-go). It is not reproduced here; section 9 lists the scripts behind its values.*
+<p align="center"><img src="../figures/fig_phase5_candidates.svg" alt="Dot-and-interval chart of out-of-fold sensitivity: S1 bimodality 0.52, tools' automatic minus hemoglobin-guided 0.24, C1 0.66, C2 0.60, C3 0.66, C4 0.58, each with a wide cluster-bootstrap interval, against dashed lines at 0.70 (early stop) and 0.80 (final target). Specificity 0.86-0.92 is listed at right." width="760"></p>
+
+*Out-of-fold sensitivity with cluster-bootstrap intervals for the two best single signals and the four candidates, with each one's specificity on contaminated matched samples. Dashed lines: 0.70 (early stop) and 0.80 (go/no-go target). Values: [source numbers, sections 5 and 6](numbers/phase5_diagnostic_numbers.md#6-checkpoint-3c-candidates-c1-c4).*
 
 **Method (3c).** Four candidates were fixed and logged before computing (section 9, decision timeline). C1-C3 are OR rules over the signals, with thresholds chosen jointly on each training fold for the highest sensitivity at OR-specificity >= 0.90. C4 is a ridge logistic regression on five signals plus two state indicators, with its penalty chosen by inner leave-one-sample-out log-loss. Cross-validation and bootstrap were the same as for the single signals.
 
@@ -198,6 +202,8 @@ At the comparison level C1 flagged 53 of 57 S2 failures (0.93), but also 108 of 
 | Matched scenarios (primary grid) | 3 / 7 | 41 / 124 |
 | Mismatch scenarios | 50 / 50 | 67 / 67 |
 | **All** | **53 / 57** | **108 / 191** |
+
+By method and for all four candidates: [source numbers, section 6](numbers/phase5_diagnostic_numbers.md#6-checkpoint-3c-candidates-c1-c4).
 
 The other candidates did no better: false alarms were 0.59 (C3), 0.69 (C2) and 0.73 (C4).
 
@@ -273,4 +279,4 @@ Tier 1 (\~33 h of method runs and \~8 h of generation) was not spent.
 
 ### Files
 
-The frozen design, with dated amendments: [`docs/phase5_design.md`](../phase5_design.md). The scripts are `analysis/05_*.R` and `analysis/05c_*.R`, with checks `analysis/checks/05a_*`, `05b_*` and `05c_*`. Which script writes each results file: [decision log, "Where results/ files come from"](../decision_log.md#where-results-files-come-from).
+Every number in this report: [numbers/phase5_diagnostic_numbers.md](numbers/phase5_diagnostic_numbers.md). The frozen design, with dated amendments: [`docs/phase5_design.md`](../phase5_design.md). The chart in section 5 is drawn by `docs/figures/src/make_phase5_fig.py`. The scripts are `analysis/05_*.R` and `analysis/05c_*.R`, with checks `analysis/checks/05a_*`, `05b_*` and `05c_*`. Which script writes each results file: [decision log, "Where results/ files come from"](../decision_log.md#where-results-files-come-from).

@@ -235,7 +235,9 @@ The false positives follow ambient enrichment, as expected. At f = 0.10, uncorre
 
 ### 4.2 T2: class C recovery
 
-*The full chart of class C recovery against f (F2, which also shows class A) is not reproduced here; section 8 lists the script that draws it. Table 7 below gives the values by direction.*
+<p align="center"><img src="../figures/report/phase4_F2_recovery.png" alt="F2: share of planted genes recovered against the extra ambient fraction f, at c = 1 and c = 6, for class A (top) and class C (bottom). Class A stays near 0.8 for every method except the two OSCA filters, which fall as f rises. In class C, SoupX automatic declines slowly, subtraction, marker-guided SoupX and DecontX sit near 0.43-0.52, and the filters keep almost nothing from f = 0.05." width="760"></p>
+
+*F2. Recovery of planted changes against f: class A (top) and class C (bottom), at c = 1 and c = 6. Lines are seed means; small points are single seeds. Table 7 below gives class C by direction.*
 
 Some methods lose class C before any contamination is added. At f = 0, DecontX keeps 0.52 against the uncorrected 0.77, OSCA subtraction keeps 0.64, and the OSCA 10% and control-gene filters keep 0.21 and 0.12. These genes look ambient in the native data, so the filters remove them.
 
@@ -281,6 +283,10 @@ Corrections keep the false discovery proportion (FDP) at nominal levels everywhe
 | SoupX marker-guided | 0.031 | 0.022 | 0.023 | 0.030 | 0.035 |
 | DecontX | 0.027 | 0.028 | 0.030 | 0.028 | 0.030 |
 
+<p align="center"><img src="../figures/fig_fdp.svg" alt="Line chart: the share of reported genes that are false rises to 75% for no correction and to 74-80% for the OSCA filters at 20% extra soup, while four corrections stay at 2-4%." width="680"></p>
+
+*Observed FDP at FDR 0.05 against f at c = 6 (the values in Table 8).*
+
 The filters' false calls at f = 0.20 are ordinary genes that are *less* common in the soup than in the cells (r < 1), mostly called down in group B (*post hoc*). They come from dilution: the added soup takes up part of each group B cell's library, so genes the soup lacks make up a smaller share. The design's own formula predicts this, since a gene's expected group B / group A ratio is (1 − f) + f × r, about 0.8 (−0.32 log2) for r = 0 at f = 0.20 before normalisation. TMM normalisation moves this by only about 0.03 log2 here: observed shifts after TMM are −0.25 to −0.28 for genes nearly absent from the soup (r < 0.1) and about −0.06 averaged over all r < 1 genes, matching the TMM-adjusted expectation within 0.007 (post hoc, seed 1). A filter that removes ambient-like genes cannot remove these, because nothing about them looks ambient.
 
 **Table 9. False calls by kind at f = 0.20** (*post hoc*; seed mean, four cell types).
@@ -319,6 +325,10 @@ Every correction biases class C fold changes, in a direction that depends on the
 
 Positive bias means ambient RNA still inflates the estimate (under-correction); negative means too much was removed (over-correction). SoupX automatic is closest to the truth. DecontX under-corrects increasingly with f, consistent with its direction pattern in Table 7. Subtraction and marker-guided over-correct, most strongly in seeds 1 and 4, the two where group B holds two pool 24 samples (seed 4: −0.37 and −0.44 at f = 0.02). Section 6 shows this over-correction follows pool 24.
 
+<p align="center"><img src="../figures/report/phase4_F5_fold_change_bias.png" alt="F5: median class C fold-change bias against f at c = 1 and c = 6. No correction rises to about +1 log2 at f = 0.20; DecontX rises to about +0.26; SoupX automatic stays near 0; subtraction and marker-guided SoupX sit below 0 at c = 6. The lower panels repeat the corrections without None on their own scale." width="760"></p>
+
+*F5. Class C fold-change bias (median estimated minus planted log2FC, kept genes) against f. Positive means under-correction, negative means over-correction. The lower panels show the corrections without None on their own scale (values in Table 10).*
+
 ### 5.4 Contamination estimates (rho)
 
 SoupX automatic recovers the planted between-group gap at both c values; DecontX does so at c = 6 but underestimates it at c = 1; SoupX marker-guided underestimates it everywhere outside pool 24.
@@ -335,6 +345,10 @@ SoupX automatic recovers the planted between-group gap at both c values; DecontX
 Marker-guided errors are against the planted gap without pool 24 (0.021-0.205 at c = 6; 0.022-0.106 at c = 1).
 
 **Pool 24 is reported separately for the marker-guided estimate.** In pool 24 group B samples, its rho change overshoots the planted value by +0.17 to +0.22 at every c = 6 level, but is within ±0.016 at c = 1. The overshoot is about 5 times pool 24's implied native rho (0.038), the extra native ambient RNA that c = 6 assigns to cells. Pool 24's native soup has almost no Hb, so at f = 0 the marker-guided estimate sees only the c = 1 level of native ambient RNA (1.0-1.4 times the implied value). Once Hb-rich soup is added, it measures the whole c = 6 level, and the jump appears as part of the change (check 04o).
+
+<p align="center"><img src="../figures/report/phase4_F6_contamination_estimates.png" alt="F6: estimated change in the between-group contamination gap against the planted gap, one point per seed and scenario, for SoupX automatic, SoupX marker-guided without pool 24, and DecontX; points lie close to the diagonal, marker-guided slightly below. Bottom: marker-guided SoupX in pool 24 group B samples overshoots the planted gap by about 0.2 at c = 6 and is close at c = 1." width="760"></p>
+
+*F6. Estimated change in the between-group contamination gap against the planted gap (dashed line: estimate equals planted). Bottom: marker-guided SoupX in pool 24 group B samples, shown separately (values in Table 11 and the text above).*
 
 **What the tools say about native contamination.** At f = 0, outside pool 24, the tools' rho is a median 7.2 (SoupX automatic), 10.9 (marker-guided) and 17.8 (DecontX) times the implied native rho, but only 1.1-3.6 times in pool 24. SoupX automatic returns 0.016-0.027 in every sample outside pool 24, although the implied native rho ranges sevenfold (0.0009-0.0069), so its native estimate barely follows the data at these low levels. Section 7.3 discusses what this means for c.
 
@@ -540,7 +554,7 @@ Every number in sections 1–8 comes from the data pack built by `analysis/04_re
 | Checks | `analysis/checks/04a`-`04r`; known exceptions in `04k_known_exceptions.csv` |
 | Methods and DE | `analysis/04_method_helpers.R`, `04_methods_sample.R`, `04_methods_de.R`, `04_de_helpers.R` |
 | Null and recovery | `analysis/04_null.R`, `04_recovery.R` |
-| Summaries | `analysis/04_grid_summary.R` (tables T1-T8, figures F1-F6, primary and robust) |
+| Summaries | `analysis/04_grid_summary.R` (tables T1-T8, figures F1-F6, primary and robust; F2, F5 and F6 are shown above unchanged) |
 | Sensitivity sets | `analysis/04_sens_sets.R`, `04_sens_compare.R`, `04_soupx_range_sample.R` |
 | Report pack | `analysis/04_report_pack.R`, `04_report_de_detail.R` (per-gene refit, identical to the saved scores in all 5 seeds) |
 
@@ -596,6 +610,10 @@ This is the most important Phase 4b result, because it marks where the Phase 4 h
 | 100%, 0.10 | 195.0 | 187.6 F | tool failed | 45.4 F | 1.6 H | 0-2 H |
 | 25%, 0.05 | 164.6 | 6.8 H | 4.6 H | 1.0 H | 3.2 H | 0 H |
 | 75%, 0.05 | 145.6 | 27.8 F | 1.4 H | 0.6 H | 0.6 H | 0 H |
+
+<p align="center"><img src="../figures/fig_mismatch.svg" alt="Bar chart in six panels, one per method: excess class B false positives at f = 0.10 when the erythroid share of the soup reaching the cells is 0%, 25%, 75% or 100% (the soup in empty droplets is always 50%). No correction: 195-285. All four corrections fail at 0% and differ at the other levels; marker-guided SoupX did not complete at 100%; OSCA filters stay at 0-2." width="780"></p>
+
+*The f = 0.10 rows of Table 19 as a chart.*
 
 **These failures are under-correction** (*post hoc*). In every failing cell, nearly all class B false calls go **up** in the contaminated group; calls going down never exceed about 2 per cell. When the empty-droplet soup misrepresents the cells' soup, the tools subtract a profile with the wrong proportions, and the genes that actually contaminate the cells are under-removed. The OSCA filters are unaffected because they drop ambient-looking genes outright, at the cost of real changes (section 9.4).
 

@@ -1,0 +1,24 @@
+"method","scenario","category","mean_false","min","max"
+"none","c6_f0.10","C-pool unplanted",25.4,14,40
+"none","c6_f0.20","C-pool unplanted",52.4,43,63
+"none","c6_f0.10","class B (not Hb)",314.6,296,339
+"none","c6_f0.20","class B (not Hb)",363.8,351,382
+"none","c6_f0.10","Hb (any class)",24.4,17,28
+"none","c6_f0.20","Hb (any class)",28.2,22,31
+"none","c6_f0.10","other null, 1 <= r < 3",19.6,11,35
+"osca_control","c6_f0.10","other null, 1 <= r < 3",0.6,0,1
+"osca_filter","c6_f0.10","other null, 1 <= r < 3",4.6,2,7
+"none","c6_f0.20","other null, 1 <= r < 3",241.8,111,406
+"osca_filter","c6_f0.20","other null, 1 <= r < 3",0.2,0,1
+"none","c6_f0.10","other null, 3 <= r < 10",37.2,31,50
+"none","c6_f0.20","other null, 3 <= r < 10",224,208,238
+"none","c6_f0.10","other null, r < 1",20.6,2,37
+"osca_control","c6_f0.10","other null, r < 1",16.4,1,29
+"osca_filter","c6_f0.10","other null, r < 1",19,2,34
+"none","c6_f0.20","other null, r < 1",190.4,78,304
+"osca_control","c6_f0.20","other null, r < 1",150.2,68,251
+"osca_filter","c6_f0.20","other null, r < 1",164.8,75,269
+"none","c6_f0.10","other null, r >= 10",8.4,4,11
+"none","c6_f0.20","other null, r >= 10",105.4,85,121
+"none","c6_f0.10","planted, wrong sign",3,1,6
+"none","c6_f0.20","planted, wrong sign",23.8,14,27

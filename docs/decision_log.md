@@ -2744,3 +2744,14 @@ Both exit 1 on any failing case.
 **Decision (author):** the development repository now carries every public file (this README, the licences, this log, the reports) and the snapshot's cleaning edits, and the public snapshot is built from its committed tree by a script instead of by hand: the tree minus a tracked exclusion list (the private working notes and rules files, the earlier offline report copies, the earlier status README, the decision-log completeness check and the snapshot tooling itself). The build fails on any wording hit (tool names, personal paths) or any reference from a public file to an excluded one, unless the hit is on a short reviewed list (the AI-use statement, three code names in `analysis/04_report_pack.R`, and the "Docs added" line of 2026-09-28 in this log).
 
 **Check:** the cleaning edits change no computation: the 33 R files have identical parse tokens apart from comments (4 files change printed strings only), the Python files identical tokens, the shell scripts identical non-comment lines, and the known-exceptions CSVs only their printed `reason` text. `scripts/run_rstudio.sh` now uses `${IMAGE:-ambient-r:0.4}`.
+
+## 2026-11-19
+
+### Image 0.5: DropletUtils 1.32.1 and edgeR 4.10.7; seed 1 reproduces exactly (author)
+
+**Finding.** A from-scratch build of the Dockerfile (`--no-cache --pull`, base image digest `sha256:821dbf9a…`, unchanged) stopped at the new Phase 1 version check: Bioconductor 3.23 now serves DropletUtils 1.32.1 (was 1.32.0) and edgeR 4.10.7 (was 4.10.5); the other four Phase 1 packages and SoupX, celda, qlcMatrix and FastCAR were unchanged. DropletUtils 1.32.1 only fixes `read10xCounts()` with `SVT_SparseMatrix`, which no script calls. Bioconductor's edgeR NEWS file lists no patch releases, so the edgeR change was tested.
+
+**Check (clean clone, image `ambient-r:0.5`, built from scratch):** `reproduce_seed.sh 1`, interrupted once when Docker stopped and resumed with the same command (the cut-off step, `meth_s1_f0_24`, had both outputs complete, written atomically; skipped on resume). All steps exit 0; `verify_base_checks` 11 of 11 samples and 36 of 36 splits. `results/04_methods/seed1/summary.txt` equals `reference/seed1/summary.txt` in all 1,052 result lines (only the timestamp line and the elapsed-seconds line differ: 614 s vs 605 s). `md5sum -c reference/seed1/md5.txt`: 67 of 67 files OK.
+
+**Decision (author):** image 0.5 (the same packages, with DropletUtils 1.32.1 and edgeR 4.10.7) becomes the default; the Dockerfile's version check expects these versions. Every reported result was produced with images up to 0.4 (DropletUtils 1.32.0, edgeR 4.10.5), and the seed-1 check shows 0.5 gives the same outputs. Other seeds and the stress tests were not rerun with 0.5.
+

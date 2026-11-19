@@ -2,7 +2,10 @@
 # Bioconductor 3.23 (current release as of 2026-09-26), R 4.6.1.
 # Image tags: 0.1 = Phase 1 packages; 0.2 = + SoupX (Phase 3);
 # 0.3 = + celda / DecontX (Phase 4, Step 4.3); 0.4 = + qlcMatrix, FastCAR
-# (Phase 4b, Step 4b.1).
+# (Phase 4b, Step 4b.1); 0.5 = the same packages, with the November 2026
+# Bioconductor 3.23 patch releases DropletUtils 1.32.1 and edgeR 4.10.7.
+# All reported results were produced with images up to 0.4 (DropletUtils 1.32.0,
+# edgeR 4.10.5).
 FROM bioconductor/bioconductor_docker:RELEASE_3_23-R-4.6.1
 
 # Phase 1 packages only. Add packages when a phase needs them.
@@ -58,14 +61,16 @@ RUN Rscript -e 'install.packages("qlcMatrix", Ncpus = parallel::detectCores())' 
       if (v != "0.1.0") stop("Expected FastCAR 0.1.0, got ", v)'
 
 # Version check for the Phase 1 packages, which BiocManager installs at
-# whatever Bioconductor 3.23 serves. The expected versions are the ones in
-# the image used for every reported result (docs/decision_log.md,
-# 2026-09-27, environment check). The build stops if any differs, so a
-# rebuild cannot silently change edgeR's or scran's behaviour.
+# whatever Bioconductor 3.23 serves. The build stops if any differs, so a
+# rebuild cannot silently change edgeR's or scran's behaviour. Image 0.4
+# (all reported results) had DropletUtils 1.32.0 and edgeR 4.10.5
+# (docs/decision_log.md, 2026-09-27); Bioconductor now serves 1.32.1 and
+# 4.10.7, which image 0.5 expects. A seed-1 rerun with 0.5 matched the
+# reference outputs exactly (docs/decision_log.md, 2026-11-19).
 # Base image: to pin it fully, replace the FROM tag with its digest, from
 #   docker inspect --format '{{index .RepoDigests 0}}' bioconductor/bioconductor_docker:RELEASE_3_23-R-4.6.1
-RUN Rscript -e 'want <- c(DropletUtils = "1.32.0", scran = "1.40.0", scuttle = "1.22.0", \
-        edgeR = "4.10.5", MouseGastrulationData = "1.26.0", muscat = "1.26.0"); \
+RUN Rscript -e 'want <- c(DropletUtils = "1.32.1", scran = "1.40.0", scuttle = "1.22.0", \
+        edgeR = "4.10.7", MouseGastrulationData = "1.26.0", muscat = "1.26.0"); \
       got <- vapply(names(want), function(p) as.character(packageVersion(p)), ""); \
       bad <- got != want; \
       if (any(bad)) stop("Version differs from the recorded image: ", \

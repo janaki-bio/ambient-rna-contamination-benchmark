@@ -37,9 +37,11 @@ It is optional because the benchmark's findings do not depend on it: it is a sep
 - Internet access for the first run (Bioconductor data download, about 1.3 GB)
 - Python 3, standard library only, on the host machine: six summary and check scripts in `analysis/checks/` (`*.py`) are run outside the container
 
-Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, DropletUtils 1.32.0, scran 1.40.0, scuttle 1.22.0, edgeR 4.10.5, MouseGastrulationData 1.26.0, muscat 1.26.0, SoupX 1.6.2, celda 1.28.0 (DecontX), qlcMatrix 0.9.9 and FastCAR 0.1.0. The image build stops if any of these versions differs.
+Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, DropletUtils 1.32.1, scran 1.40.0, scuttle 1.22.0, edgeR 4.10.7, MouseGastrulationData 1.26.0, muscat 1.26.0, SoupX 1.6.2, celda 1.28.0 (DecontX), qlcMatrix 0.9.9 and FastCAR 0.1.0. The image build stops if any of these versions differs.
 
-**Image tags in script headers.** Each analysis script's header shows an example `docker run` command with the image tag that was current when the script was written (`ambient-r:0.1` to `0.3`). Each tag only adds packages to the one before, so `ambient-r:0.4` runs every script; `scripts/run_steps.sh` uses it by default.
+**Image tags in script headers.** Each analysis script's header shows an example `docker run` command with the image tag that was current when the script was written (`ambient-r:0.1` to `0.4`). Each tag up to 0.4 only adds packages to the one before; 0.5 has the same packages, with patch releases of DropletUtils (1.32.1) and edgeR (4.10.7). `ambient-r:0.5` runs every script, and `scripts/run_steps.sh` uses it by default.
+
+**Image used for the reported results.** All results were produced with images up to `ambient-r:0.4`, which had DropletUtils 1.32.0 and edgeR 4.10.5. Bioconductor 3.23 no longer serves those versions, so a fresh build gives 0.5.
 
 `analysis/checks/04c_splits_primary.csv` is a tracked copy of the output of check 04c, the 36 batch-balanced 5-vs-6 sample splits. It can be regenerated with checks 04a and 04c, which need about 145 MB of extra downloads.
 
@@ -48,8 +50,8 @@ Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, Dropl
 ```bash
 git clone https://github.com/janaki-bio/ambient-rna-contamination-benchmark.git
 cd ambient-rna-contamination-benchmark
-docker build -t ambient-r:0.4 containers/r-env
-IMAGE=ambient-r:0.4 bash scripts/reproduce_seed.sh 1
+docker build -t ambient-r:0.5 containers/r-env
+IMAGE=ambient-r:0.5 bash scripts/reproduce_seed.sh 1
 ```
 
 This runs seed 1 end to end: data download and checks, base data, plan, simulation, simulation checks, all methods, DE and scoring. It takes about 5 hours from an empty cache on a 6-core machine, with a peak of about 8 GiB per step. If it is interrupted, run the same command again: finished steps are skipped.
@@ -58,7 +60,7 @@ This runs seed 1 end to end: data download and checks, base data, plan, simulati
 
 Logs are written to `results/reproduce/seed1/`, and the seed's summary to `results/04_methods/seed1/summary.txt`. The last step, `verify_base_checks`, confirms that the base data passed its checks against the 04e and 04c references; it should report 11 of 11 samples and 36 of 36 splits.
 
-To check the run against the published results, compare `results/04_methods/seed1/summary.txt` with `reference/seed1/summary.txt`. Every value should match exactly, because all random draws are seeded from the recorded plan; only the run time on the first line and the seconds on the last differ. To check the key seed-1 output files byte for byte, run `md5sum -c reference/seed1/md5.txt` from the project root.
+To check the run against the published results, compare `results/04_methods/seed1/summary.txt` with `reference/seed1/summary.txt`. Every value should match exactly, because all random draws are seeded from the recorded plan; only the date and time on the first line and the elapsed seconds on the line before the final `Done.` differ. To compare everything else: `diff <(sed '1d' results/04_methods/seed1/summary.txt | head -n -2) <(sed '1d' reference/seed1/summary.txt | head -n -2)`, which should print nothing. To check the key seed-1 output files byte for byte, run `md5sum -c reference/seed1/md5.txt` from the project root.
 
 ## Running the full benchmark
 

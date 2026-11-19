@@ -19,7 +19,7 @@ set -euo pipefail
 SEED="$1"
 cd "$(dirname "$0")/.."
 read -r B A < <(docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  -v "$PWD":/home/rstudio/project -w /home/rstudio/project "${IMAGE:-ambient-r:0.4}" \
+  -v "$PWD":/home/rstudio/project -w /home/rstudio/project "${IMAGE:-ambient-r:0.5}" \
   Rscript -e "source('analysis/sim_helpers.R'); p <- readRDS(plan_file($SEED)); cat(paste(p\$group_B, collapse = ','), paste(p\$group_A, collapse = ','), '\n')")
 IFS=, read -ra GB <<< "$B"
 IFS=, read -ra GA <<< "$A"

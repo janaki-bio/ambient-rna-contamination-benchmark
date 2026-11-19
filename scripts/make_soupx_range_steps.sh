@@ -27,7 +27,7 @@ R=analysis/04_soupx_range_sample.R
 echo "# Sensitivity set 3 (SoupX soup ranges), seeds: $SEEDS"
 for SEED in $SEEDS; do
   B=$(docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
-    -v "$PWD":/home/rstudio/project -w /home/rstudio/project "${IMAGE:-ambient-r:0.4}" \
+    -v "$PWD":/home/rstudio/project -w /home/rstudio/project "${IMAGE:-ambient-r:0.5}" \
     Rscript -e "source('analysis/sim_helpers.R'); cat(paste(readRDS(plan_file($SEED))\$group_B, collapse = ','))")
   IFS=, read -ra GB <<< "$B"
   echo "# Seed $SEED, group B: $B"

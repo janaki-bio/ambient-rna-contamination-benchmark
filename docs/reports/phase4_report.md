@@ -544,20 +544,7 @@ Every number in this report comes from `results/04_report/data_pack.md`, which c
 | Sensitivity sets | `analysis/04_sens_sets.R`, `04_sens_compare.R`, `04_soupx_range_sample.R` |
 | Report pack | `analysis/04_report_pack.R`, `04_report_de_detail.R` (per-gene refit, identical to the saved scores in all 5 seeds) |
 
-**Table 16b. Results and the scripts that make them.** Every script reads the outputs of the method runs above; `analysis/04_report_pack.R` collects the numbers used in this report.
-
-| Result | Made by |
-| --- | --- |
-| Null scenario and recovery (sections 3.3, 3.4) | `analysis/04_null.R`, `analysis/04_recovery.R` |
-| Simulation checks and known exceptions (section 3.2) | `analysis/checks/04k_sim_checks.R` |
-| Primary results, most secondary results and figures F1-F6 (sections 4, 5) | `analysis/04_grid_summary.R` |
-| Per-gene detail behind the post hoc analyses (section 5) | `analysis/04_report_de_detail.R` |
-| False calls by kind (Table 9, post hoc) | `analysis/04_false_calls_by_class.R` |
-| Sensitivity verdicts (section 6) | `analysis/04_sens_sets.R`, `analysis/04_sens_compare.R` |
-| Phase 4b verdicts and stress-test tables (sections 9.2-9.6) | `analysis/04b_statements.R` |
-| Equal-contamination null runs (section 9.4) | `analysis/04b_null_de.R` |
-| Common-profile control (section 9.4) | `analysis/04b_e1_control.R` |
-| Recovery at matched error (section 9.7) | `analysis/04b_matched_error.R` |
+Which script writes each results file: [decision log, "Where results/ files come from"](../decision_log.md#where-results-files-come-from).
 
 Commits: full grid scored `2b1bf98`; sensitivity sets from `df699e0`; report data pack `08d4423`; model-change check plan 06e4cb5 (committed before any run), regression fix c959727, results 6e1c72c (analysis/04\_false\_calls\_by\_class.R for the post hoc false-call tables).
 

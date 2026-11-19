@@ -40,4 +40,4 @@ Step lists come from three places:
 | Phase 4 report data | `chains/04_report/steps/de_detail.txt`, then `full/report_pack.txt` | Original, then added later |
 | Phase 5 diagnostic (optional) | `2_checks.txt`, `2_main.txt` written by `make_05_step2_steps.sh`; then `chains/05_dev/steps/3_eq_datacl.txt`, `3a_depth.txt`, `3a_tables.txt`, `3b_single.txt`, `3c_candidates.txt` | Generated, then original |
 
-The other files in `chains/` are records of how the original runs were split, resumed or tested; its README lists them.
+The other files in `chains/` are records of how the original runs were split, resumed or tested; its README lists them. Where each run writes its outputs and logs is listed in the decision log's ["Where results/ files come from"](../docs/decision_log.md#where-results-files-come-from).

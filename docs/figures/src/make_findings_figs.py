@@ -4,7 +4,7 @@ All values are copied from the report (seed means). Sources:
   fig_false_positives : Table 22 (None and FastCAR class B excess, c = 6); corrections <= 5 and
                         filters 0 from section 4.1.
   fig_fdp             : Table 8 (observed FDP at FDR 0.05).
-  fig_real_changes    : Table 7 (class C recovery by direction, c = 6); filters 0.00-0.08 (caption).
+  fig_real_changes    : Table 7 (class C recovery by direction, c = 6); filters 0.00 at f = 0.20 (phase4_benchmark_numbers.md, section 4.4).
   fig_mismatch        : Table 19 (class B excess under composition mismatch, f = 0.10).
 """
 import sys
@@ -117,7 +117,7 @@ h = 0.36
 for i, (m, u, d) in enumerate(zip(methods, up, down)):
     y = len(methods) - 1 - i
     if u is None:
-        ax.text(0.01, y, "0.00-0.08 for both (genes removed)", va="center", color=INK2, fontsize=10)
+        ax.text(0.01, y, "0.00 for both (genes removed)", va="center", color=INK2, fontsize=10)
         continue
     ax.barh(y + h / 2 + 0.01, u, height=h, color=UPC)
     ax.barh(y - h / 2 - 0.01, d, height=h, color=DNC)

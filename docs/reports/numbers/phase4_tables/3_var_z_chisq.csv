@@ -1,0 +1,4 @@
+"rows","N","sum_var_z2","p_upper","mean_z","sd_z"
+"All (pre-specified)",196,218.5,0.1294,-0.003,1.059
+"c1 (exploratory)",84,116.5,0.011,0.086,1.181
+"c6 (exploratory)",112,102,0.7403,-0.069,0.956

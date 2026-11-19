@@ -131,6 +131,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 | Look up a term | [Glossary](docs/GLOSSARY.md) |
 | Read the reports, starting with the most important sections | [Reading guide](docs/reports/README.md) |
 | Inspect the benchmark design, scoring and stress tests | [Main benchmark report](docs/reports/phase4_report.md) |
+| Check where a number in the main report comes from | [Source numbers](docs/reports/numbers/phase4_benchmark_numbers.md) |
 | Inspect the analysis code, and see how script names map to the reports | [Analysis scripts](analysis/README.md) |
 | Rerun the benchmark or check the seed-1 outputs | [Reproduction guide](docs/REPRODUCE.md) |
 | See which step list runs each part of the benchmark | [Scripts guide](scripts/README.md) |
@@ -139,7 +140,7 @@ An optional one-split rerun checks the pipeline against the seed-1 reference out
 
 ## Citation
 
-A manuscript is in preparation, and an archived release with a DOI will follow. Until then, please cite this repository.
+A manuscript is in preparation, and an archived release with a DOI will follow. Until then, please cite this repository; GitHub's "Cite this repository" button gives the details from `CITATION.cff`.
 
 ## Use of AI tools
 
@@ -147,7 +148,7 @@ Claude Code (Anthropic) was used to assist with figure-generation scripts, code 
 
 ## License
 
-Code: MIT License (see `LICENSE`). Documents in `docs/`: CC BY 4.0 (see `LICENSE-docs`).
+Code, including the figure scripts in `docs/figures/src/`: MIT License (see `LICENSE`). All other content of `docs/`: CC BY 4.0 (see `LICENSE-docs`).
 
 ## Contact
 

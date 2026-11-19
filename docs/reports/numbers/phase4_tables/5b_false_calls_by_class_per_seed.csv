@@ -1,0 +1,110 @@
+"method","scenario","seed","cat","false","calls"
+"none","c6_f0.10",1,"C-pool unplanted",17,850
+"none","c6_f0.10",1,"other null, 3 <= r < 10",37,850
+"none","c6_f0.10",1,"class B (not Hb)",317,850
+"none","c6_f0.10",1,"Hb (any class)",17,850
+"none","c6_f0.10",1,"other null, 1 <= r < 3",12,850
+"none","c6_f0.10",1,"planted, wrong sign",3,850
+"none","c6_f0.10",1,"other null, r < 1",19,850
+"none","c6_f0.10",1,"other null, r >= 10",10,850
+"none","c6_f0.10",2,"other null, 3 <= r < 10",50,885
+"none","c6_f0.10",2,"other null, r >= 10",4,885
+"none","c6_f0.10",2,"planted, wrong sign",3,885
+"none","c6_f0.10",2,"other null, r < 1",25,885
+"none","c6_f0.10",2,"Hb (any class)",24,885
+"none","c6_f0.10",2,"C-pool unplanted",31,885
+"none","c6_f0.10",2,"class B (not Hb)",314,885
+"none","c6_f0.10",2,"other null, 1 <= r < 3",20,885
+"none","c6_f0.10",3,"other null, 3 <= r < 10",31,858
+"none","c6_f0.10",3,"C-pool unplanted",25,858
+"none","c6_f0.10",3,"other null, r < 1",20,858
+"none","c6_f0.10",3,"other null, 1 <= r < 3",20,858
+"none","c6_f0.10",3,"planted, wrong sign",2,858
+"none","c6_f0.10",3,"class B (not Hb)",307,858
+"none","c6_f0.10",3,"Hb (any class)",28,858
+"none","c6_f0.10",3,"other null, r >= 10",11,858
+"none","c6_f0.10",4,"C-pool unplanted",14,804
+"none","c6_f0.10",4,"other null, 3 <= r < 10",31,804
+"none","c6_f0.10",4,"class B (not Hb)",296,804
+"none","c6_f0.10",4,"other null, r < 1",2,804
+"none","c6_f0.10",4,"Hb (any class)",25,804
+"none","c6_f0.10",4,"other null, 1 <= r < 3",11,804
+"none","c6_f0.10",4,"planted, wrong sign",1,804
+"none","c6_f0.10",4,"other null, r >= 10",6,804
+"none","c6_f0.10",5,"other null, 3 <= r < 10",37,945
+"none","c6_f0.10",5,"other null, r < 1",37,945
+"none","c6_f0.10",5,"C-pool unplanted",40,945
+"none","c6_f0.10",5,"planted, wrong sign",6,945
+"none","c6_f0.10",5,"class B (not Hb)",339,945
+"none","c6_f0.10",5,"other null, r >= 10",11,945
+"none","c6_f0.10",5,"other null, 1 <= r < 3",35,945
+"none","c6_f0.10",5,"Hb (any class)",28,945
+"none","c6_f0.20",1,"other null, r < 1",185,1575
+"none","c6_f0.20",1,"other null, 3 <= r < 10",238,1575
+"none","c6_f0.20",1,"class B (not Hb)",363,1575
+"none","c6_f0.20",1,"other null, r >= 10",119,1575
+"none","c6_f0.20",1,"C-pool unplanted",52,1575
+"none","c6_f0.20",1,"planted, wrong sign",27,1575
+"none","c6_f0.20",1,"Hb (any class)",22,1575
+"none","c6_f0.20",1,"other null, 1 <= r < 3",166,1575
+"none","c6_f0.20",2,"class B (not Hb)",382,1913
+"none","c6_f0.20",2,"C-pool unplanted",50,1913
+"none","c6_f0.20",2,"other null, 3 <= r < 10",225,1913
+"none","c6_f0.20",2,"other null, r < 1",304,1913
+"none","c6_f0.20",2,"Hb (any class)",30,1913
+"none","c6_f0.20",2,"other null, r >= 10",93,1913
+"none","c6_f0.20",2,"other null, 1 <= r < 3",406,1913
+"none","c6_f0.20",2,"planted, wrong sign",25,1913
+"none","c6_f0.20",3,"class B (not Hb)",351,1520
+"none","c6_f0.20",3,"other null, r < 1",128,1520
+"none","c6_f0.20",3,"other null, r >= 10",109,1520
+"none","c6_f0.20",3,"C-pool unplanted",54,1520
+"none","c6_f0.20",3,"other null, 3 <= r < 10",213,1520
+"none","c6_f0.20",3,"Hb (any class)",30,1520
+"none","c6_f0.20",3,"planted, wrong sign",26,1520
+"none","c6_f0.20",3,"other null, 1 <= r < 3",210,1520
+"none","c6_f0.20",4,"other null, 3 <= r < 10",208,1321
+"none","c6_f0.20",4,"other null, r >= 10",85,1321
+"none","c6_f0.20",4,"planted, wrong sign",14,1321
+"none","c6_f0.20",4,"other null, r < 1",78,1321
+"none","c6_f0.20",4,"Hb (any class)",28,1321
+"none","c6_f0.20",4,"C-pool unplanted",43,1321
+"none","c6_f0.20",4,"class B (not Hb)",354,1321
+"none","c6_f0.20",4,"other null, 1 <= r < 3",111,1321
+"none","c6_f0.20",5,"class B (not Hb)",369,1830
+"none","c6_f0.20",5,"Hb (any class)",31,1830
+"none","c6_f0.20",5,"C-pool unplanted",63,1830
+"none","c6_f0.20",5,"other null, 3 <= r < 10",236,1830
+"none","c6_f0.20",5,"other null, r < 1",257,1830
+"none","c6_f0.20",5,"other null, r >= 10",121,1830
+"none","c6_f0.20",5,"other null, 1 <= r < 3",316,1830
+"none","c6_f0.20",5,"planted, wrong sign",27,1830
+"osca_control","c6_f0.10",1,"other null, 1 <= r < 3",1,64
+"osca_control","c6_f0.10",1,"other null, r < 1",14,64
+"osca_control","c6_f0.10",2,"other null, r < 1",22,115
+"osca_control","c6_f0.10",3,"other null, 1 <= r < 3",1,144
+"osca_control","c6_f0.10",3,"other null, r < 1",16,144
+"osca_control","c6_f0.10",4,"other null, r < 1",1,69
+"osca_control","c6_f0.10",5,"other null, 1 <= r < 3",1,140
+"osca_control","c6_f0.10",5,"other null, r < 1",29,140
+"osca_control","c6_f0.20",1,"other null, r < 1",136,162
+"osca_control","c6_f0.20",2,"other null, r < 1",251,278
+"osca_control","c6_f0.20",3,"other null, r < 1",110,155
+"osca_control","c6_f0.20",4,"other null, r < 1",68,98
+"osca_control","c6_f0.20",5,"other null, r < 1",186,216
+"osca_filter","c6_f0.10",1,"other null, 1 <= r < 3",7,206
+"osca_filter","c6_f0.10",1,"other null, r < 1",18,206
+"osca_filter","c6_f0.10",2,"other null, 1 <= r < 3",2,168
+"osca_filter","c6_f0.10",2,"other null, r < 1",22,168
+"osca_filter","c6_f0.10",3,"other null, r < 1",19,220
+"osca_filter","c6_f0.10",3,"other null, 1 <= r < 3",6,220
+"osca_filter","c6_f0.10",4,"other null, r < 1",2,193
+"osca_filter","c6_f0.10",4,"other null, 1 <= r < 3",4,193
+"osca_filter","c6_f0.10",5,"other null, 1 <= r < 3",4,193
+"osca_filter","c6_f0.10",5,"other null, r < 1",34,193
+"osca_filter","c6_f0.20",1,"other null, r < 1",163,207
+"osca_filter","c6_f0.20",2,"other null, r < 1",269,305
+"osca_filter","c6_f0.20",3,"other null, 1 <= r < 3",1,180
+"osca_filter","c6_f0.20",3,"other null, r < 1",118,180
+"osca_filter","c6_f0.20",4,"other null, r < 1",75,138
+"osca_filter","c6_f0.20",5,"other null, r < 1",199,239

@@ -1,0 +1,24 @@
+"family","check","tests","failures"
+"group B scenario rows","dims / dimnames identical to base",196,0
+"group B scenario rows","own k equals plan k",196,0
+"group B scenario rows","added counts >= 0 (non-cell, cells)",196,0
+"group B scenario rows","non-cell added totals == round(k n)",196,0
+"group B scenario rows","cell added mean / mu within 4 SE",196,0
+"group B scenario rows","cell added variance / mean within 4 SE",196,1
+"group B scenario rows","non-cell composition max |z| <= threshold",196,0
+"group B scenario rows","cell composition max |z| <= threshold",196,1
+"group B scenario rows","non-cell added / native = k (rounding bound)",196,0
+"group B scenario rows","cell added / (c t) = k within 4 SE",196,0
+"group B scenario rows","expected median clean-cell f = f (1e-3)",196,0
+"group B scenario rows","realised median f within 4 SE",196,0
+"group B scenario rows","planted rho gap = generator record",196,0
+"group B scenario rows","soup-range counts and flag = record",196,0
+"group B scenario rows","loader output = scenario file",196,0
+"group B scenario rows","row pass (all of the above)",196,2
+"group A scenario rows","no scenario file; loader = planted cells + base non-cell",189,0
+"planted layer (all samples)","thinning max |z| <= threshold",55,0
+"planted layer (all samples)","only planted genes change, never up, right direction",55,0
+"planted layer (all samples)","row pass",55,0
+"f0 layer (all samples)","no f0 files; loader = planted + base",55,0
+"reproduce (planted + c6_f0.10 per seed, plus both exception layers)","regenerated file identical",12,0
+"loader guard (1 A + 1 B per seed)","loader stops on missing / unexpected file",10,0

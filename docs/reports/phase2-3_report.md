@@ -1,6 +1,6 @@
 # Phases 2–3: Reproducing the OSCA Ambient RNA Analysis and a First Comparison with SoupX
 
-*27 September 2026. Figures are described in text.*
+*27 September 2026. Figures 1 and 2 are described in text; Figure 3 is a plot from the Phase 3 run.*
 
 ## Abstract
 
@@ -155,6 +155,10 @@ The most striking result is that SoupX automatic made the false positive worse. 
 > **Figure 2. How uneven correction widened the hemoglobin false positive.** Left (KO): KO cells hold 10x less hemoglobin than the soup predicts → automatic SoupX subtracts about 4.8% of an ambient profile low in hemoglobin → hemoglobin counts pushed to near zero. Right (WT): WT cells carry hemoglobin from ambient RNA → automatic SoupX subtracts about 3.7% (the hemoglobin-guided estimate is about 4.7%) → some ambient hemoglobin stays behind. Both lead to: the false gap widens (Hbb-bh1 log fold change −8.1 to −13.4). This is our interpretation of the estimates in Table 5, not a separate test.
 
 The automatic method subtracts a larger share from KO cells, using an ambient profile low in hemoglobin, so KO cells' small hemoglobin counts drop to near zero. It subtracts less from WT cells than the hemoglobin-guided estimate suggests, so some ambient hemoglobin remains. KO values pushed down while WT values stay partly in place widens the gap, and fold changes involving near-zero counts become extreme.
+
+<p align="center"><img src="../figures/report/phase3_hemoglobin_ranks.png" alt="Figure 3: rank by p-value (log scale, 1 = top) of each hemoglobin gene in the neural crest KO versus WT comparison, for no correction, OSCA 10% filter, OSCA subtraction, SoupX automatic and SoupX hemoglobin-guided. Without correction and with SoupX automatic, hemoglobin genes rank at or near the top; the 10% filter removes them all; subtraction and hemoglobin-guided SoupX leave Hba-a1 and Hba-a2 in the top 10." width="700"></p>
+
+***Figure 3. Where each hemoglobin gene ranks in the neural crest comparison, by approach** (rank by p-value, 1 = top; crosses at the bottom = removed or not tested). Table 7 summarises the same results.*
 
 ## 6. Discussion
 

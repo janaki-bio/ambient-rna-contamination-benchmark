@@ -1,6 +1,6 @@
 # Does Ambient RNA Correction Protect Differential Expression Results? A Phase 0 Review and Study Design
 
-*26 September 2026. Figures are described in text.*
+*26 September 2026. Figure 1 is drawn; Figures 2 and 3 are described in text.*
 
 ## Abstract
 
@@ -18,7 +18,9 @@ The method has a known weakness. During sample preparation some cells break open
 
 Ambient RNA becomes a serious problem when the two groups being compared are contaminated unequally (Figure 1). Diseased tissue is often more fragile, so it can release more RNA. A gene can then look higher in the disease group simply because there was more stray RNA in those samples. This has been seen in real studies: hemoglobin genes appeared as the strongest changes in mouse cells that do not make hemoglobin [1], ambient genes appeared as disease-related changes in asthma and COVID-19 data [2], and antibody genes appeared among the top changes in T cells from dengue patients [3].
 
-> **Figure 1. How uneven ambient RNA creates a false difference.** Two parallel flows: a healthy sample (few broken cells) gives droplets with a little stray RNA; a disease sample (many broken cells) gives droplets with a lot of stray RNA. Both feed into a comparison of one cell type across groups, which reports a false difference: a gene the cells never made (e.g. hemoglobin in T cells) looks higher in disease.
+<p align="center"><img src="../figures/ambient_problem.svg" alt="Diagram. Top: droplets from group B hold more ambient RNA than droplets from group A, so an ambient gene such as hemoglobin looks higher in group B although the cells never changed. Bottom: correction tools estimate the ambient RNA from empty droplets and subtract it; this works when the ambient RNA in empty droplets matches the ambient RNA in cells, and fails when it differs strongly." width="760"></p>
+
+***Figure 1. How uneven ambient RNA creates a false difference** (top). Group B stands for the more contaminated group, such as disease samples with more broken cells. The bottom half, how correction tools work and when they fail, anticipates later phases; the figure was drawn for this repository.*
 
 In the healthy sample, few cells break, so droplets pick up little stray RNA. In the disease sample, many break, so the same gene appears higher in disease even though the cells themselves have not changed.
 

@@ -34,6 +34,8 @@ A **false difference** means a gene falsely reported as different between groups
 
 A correction **fails** when it leaves more than 5 genes *and* more than 10% of the No-correction count at that level. So DecontX's 19 at 25% still holds: 19 is under 10% of 285.
 
+**Which genes are scored.** Class B here is the same gene set as in the main benchmark, defined from the planned soup (the composition of the soup in empty droplets). Scoring instead on the soup that actually reached the cells gives the same picture, with higher counts at 0% and 100% ([source numbers, section 6](reports/numbers/phase4b_stress_test_numbers.md#6-m2-direction-post-hoc-descriptive)).
+
 FastCAR was also run in this test but is not scored here. As decided before scoring ([decision log](decision_log.md), 16 October 2026), its only judged test was the matched one, which it failed (finding 3).
 
 **What it shows.**
@@ -69,7 +71,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 ## 3. With a representative soup, correction tools remove almost all false differences
 
 - **Four configurations pass.** OSCA subtraction, both SoupX modes and DecontX kept false differences among class B genes to 5 or fewer at every level of added soup, on average over the 5 splits (one split reached 11, for SoupX automatic at 20%).
-- **Error rate on target.** Among all genes these four reported as different, 2–4% were false (the observed false-discovery proportion), against the nominal 5% used for every method.
+- **Error rate on target.** Among all genes these four reported as different, 2–4% were false at every level of added soup, and 2–3% at 2–5% (the observed false-discovery proportion), against the nominal 5% used for every method.
 - **FastCAR does not.** The tool designed for group comparisons, at its documented settings, left more than half of the excess false differences at every level, 54–67% of no correction's (figure above).
 - **The condition.** All of this is with the soup in empty droplets matching the soup in cells. Finding 1 shows what happens when it does not.
 
@@ -95,11 +97,11 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 - **The test.** Both groups received the same amount of extra soup, with no real changes planted, across 40 runs (10 splits × 4 cell types).
 - **The result.** Samples' own soups still differed from one another. SoupX marker-guided and DecontX then reported false differences in 6 and 7 of the 40 runs, against 1 and 0 without added soup. The other tools stayed within 2 runs of their baseline.
 - **The control.** When every sample was given the same added soup, the extra false differences largely disappeared: every method stayed within 2 runs of its baseline.
-- **Why it matters.** Matching the amount of contamination between groups is not enough when samples' soups differ in make-up, which in real data they usually do.
+- **Why it matters.** The counts are small, so this is a warning rather than a measured rate: matching the amount of contamination between groups may not be enough when samples' soups differ in make-up, which in real data they usually do.
 
 ## 7. No reliable warning for an unrepresentative soup could be built
 
 - **The aim.** A check, using only signals available in real data, that flags samples whose soup is unrepresentative.
 - **The bars.** The final target, on new held-out data, was to flag at least 80% of mismatched samples while passing at least 90% of matched ones. To get there, the best candidate first had to reach 70% at 90% in development; this early-stop rule was set before the candidates were computed.
-- **The result.** The best version flagged 66% of mismatched samples while passing 92% of matched ones. It caught strong mismatch and about half of moderate mismatch. Measured separately per comparison, it flagged 53 of 57 comparisons where correction failed, but also 108 of 191 where it worked (57%), including all 67 mismatched comparisons where correction still worked: a sample-level check cannot tell harmful mismatch from harmless.
+- **The result.** The best version reached 66% sensitivity at 92% specificity: it flagged 66% of mismatched samples while passing 92% of matched ones. It caught strong mismatch and about half of moderate mismatch. Measured separately per comparison, it flagged 53 of 57 comparisons where correction failed, but also 108 of 191 where it worked (57%), including all 67 mismatched comparisons where correction still worked: a sample-level check cannot tell harmful mismatch from harmless.
 - **The decision.** It fell short of the development threshold, so the work stopped there, before any held-out data was generated, rather than changing the rules after seeing the results. Details are in the [diagnostic report](reports/phase5_report.md).

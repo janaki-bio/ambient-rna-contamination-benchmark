@@ -41,7 +41,7 @@ Commit identifiers refer to the development repository, which is archived privat
 | 2026-09-28 to 10-03 | 4. Design | Dataset checks (04a-04i), base dataset and DE model (2026-09-29), design reviews, design v4 agreed (2026-10-03). |
 | 2026-10-03 to 10-10 | 4. Simulation benchmark | Simulation and its checks (04j, 04k), seven methods on 5 seeds x 8 scenarios, scoring, sensitivity sets; Phase 4 complete (2026-10-10). |
 | 2026-10-10 to 10-21 | 4b. Stress tests | Design frozen (2026-10-11); FastCAR, data-derived clusters, equal contamination, composition mismatch, null runs, verdict table (2026-10-16), matched-error recovery; all computation complete (2026-10-21). |
-| 2026-10-21 to 10-24 | 5. Diagnostic | Question revised (2026-10-21); design frozen (2026-10-23); development inputs and candidate signals; stopped by the pre-set early-stop rule (2026-10-24). |
+| 2026-10-21 to 10-24 | 5. Diagnostic | Question revised (2026-10-21); design frozen (2026-10-23); development inputs and candidate signals; stopped by the early-stop rule (2026-10-24). |
 | 2026-10-24 | 6. Plan revised | Second base dataset first; dengue check optional; repository clean-up (decision 46). |
 | 2026-11-14 | 6.3. Repository clean-up | Public snapshot; project-root marker; end-to-end reproduction script for one seed. |
 

@@ -25,9 +25,9 @@
 
 Phase 4b showed that ambient-RNA corrections work when the soup in empty droplets matches the ambient RNA that entered the cells, and fail when it does not. Phase 5 asked whether a user could tell, from data they actually have, which of those situations they are in.
 
-We designed a sample-level "trust diagnostic" from signals computable on real data, froze the design and its go/no-go rules before any development work, and set an early-stop rule: if no candidate reached 0.70 sensitivity at 0.90 specificity in development, the work would stop before any held-out test data was generated.
+We designed a sample-level "trust diagnostic" from signals computable on real data, froze the design and its go/no-go rules before any development work, and, after the single-signal results but before the candidates were computed, set an early-stop rule: if no candidate reached 0.70 sensitivity at 0.90 specificity in development, the work would stop before any held-out test data was generated.
 
-The best candidate, C1, combined two signals: bimodality in the full-range contamination posterior (S1), and disagreement between SoupX's automatic and hemoglobin-guided estimates. It reached an out-of-fold sensitivity of **0.659** (cluster bootstrap 0.477-0.892) at 0.923 specificity, below the 0.70 bar. **Phase 5 stopped as pre-specified.** No held-out data was generated and no rescue was attempted.
+The best candidate, C1, combined two signals: bimodality in the full-range contamination posterior (S1), and disagreement between SoupX's automatic and hemoglobin-guided estimates. It reached an out-of-fold sensitivity of **0.659** (cluster bootstrap 0.477-0.892) at 0.923 specificity, below the 0.70 bar. **Phase 5 stopped under that rule.** No held-out data was generated and no rescue was attempted.
 
 The diagnostic caught strong mismatch in either direction, caught about half of moderate mismatch, and missed every positive at w\_cell 0.75. At the comparison level it flagged most failing comparisons but also raised false alarms on 57% of comparisons where correction worked. The practical conclusion is negative: we found no reliable way, from real-data signals, to tell a user whether their correction can be trusted when the soup may be unrepresentative.
 

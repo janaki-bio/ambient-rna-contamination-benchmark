@@ -1,6 +1,6 @@
 # Does Ambient RNA Correction Protect Differential Expression Results? A Phase 0 Review and Study Design
 
-*26 September 2026. Figure 1 is drawn; Figures 2 and 3 are described in text.*
+*26 September 2026. Figures 1 and 2 are drawn; Figure 3 is described in text.*
 
 ## Abstract
 
@@ -107,7 +107,9 @@ The expectations in the last column are predictions to test, not established fin
 
 The core idea is to build test data where we already know the right answer, add ambient RNA unevenly, and check which methods still find the right answer (Figure 2).
 
-> **Figure 2. Proposed benchmark pipeline.** Top row: real data with several samples → split into two look-alike groups → plant known real changes → add more stray RNA to group B (repeated at several contamination gaps and random seeds). Middle row: the same data goes to three kinds of method: no correction (baseline), correction tools (SoupX, DecontX, CellBender), and OSCA-style filters. Bottom row: compare groups sample by sample, then score against the known answer.
+<p align="center"><img src="../figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, 540 planted real changes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer. A dashed box notes the stress tests and the Phase 5 diagnostic." width="760"></p>
+
+***Figure 2. The benchmark pipeline**, as later built (drawn for this repository). The proposal here also included CellBender, which was not tested because it needs a GPU at this data size; FastCAR was added in the stress tests.*
 
 The top row builds the test data. The middle row applies each method to the same data. The bottom row compares groups the recommended way and scores the result against what was planted.
 

@@ -43,7 +43,7 @@ The four simulation settings (f, c, r, w_cell) and the scenario names are also d
 | **TMM** | edgeR's normalisation, which adjusts for differences in sequencing depth between samples. |
 | **log2 fold change (log2FC)** | The size of a difference on a doubling scale: 1 = twice as high, −1 = half, 0 = no change. |
 | **False positive** | A gene falsely reported as different between groups: the test says the groups differ, but the cells do not. In this project the main example is a **no-change ambient gene** (class B) that looks higher in group B only because group B's droplets carry more soup. |
-| **FDR** | False discovery rate: the share of reported genes that are false positives, which the test aims to keep at or below a target (here 5%). |
+| **FDR** | False discovery rate: the share of false positives that the test allows on average among the genes it reports (here 5%). Compare FDP, the share actually observed in one run. |
 | **FDP** | False discovery proportion: the share that actually were false in a given run. A well-behaved method has FDP close to its FDR target. |
 | **Recovery** | The share of the planted (real) changes that a method still finds. |
 | **Sensitivity / specificity** | For the Phase 5 diagnostic: the share of truly problematic cases it flagged / the share of fine cases it correctly left alone. |

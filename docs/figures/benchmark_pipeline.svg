@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" width="960" height="530" font-family="Helvetica, Arial, sans-serif">
+  <title>How the benchmark works: build test data with a known answer, then test every method the same way</title>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555B66"/></marker></defs>
+  <rect x="0" y="0" width="960" height="530" rx="14" fill="#FFFFFF"/>
+  <text x="35" y="40" font-size="20" font-weight="bold" fill="#1F2328">Build test data with a known answer</text>
+  <rect x="35" y="58" width="200" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <circle cx="57" cy="82" r="12" fill="#3B6FB6"/>
+  <text x="57" y="87" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="77" y="87" font-size="15" font-weight="bold" fill="#1F2328">Real data</text>
+  <text x="49" y="116" font-size="13" fill="#555B66">11 healthy mouse embryo</text>
+  <text x="49" y="135" font-size="13" fill="#555B66">samples (E8.0–E8.5),</text>
+  <text x="49" y="154" font-size="13" fill="#555B66">empty droplets included</text>
+  <rect x="265" y="58" width="200" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <circle cx="287" cy="82" r="12" fill="#3B6FB6"/>
+  <text x="287" y="87" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="307" y="87" font-size="15" font-weight="bold" fill="#1F2328">Two fake groups</text>
+  <text x="279" y="116" font-size="13" fill="#555B66">A and B (5 and 6 samples),</text>
+  <text x="279" y="135" font-size="13" fill="#555B66">balanced for age and batch;</text>
+  <text x="279" y="154" font-size="13" fill="#555B66">5 random splits</text>
+  <line x1="237" y1="120.0" x2="262" y2="120.0" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="495" y="58" width="200" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <circle cx="517" cy="82" r="12" fill="#3B6FB6"/>
+  <text x="517" y="87" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="537" y="87" font-size="15" font-weight="bold" fill="#1F2328">Plant real changes</text>
+  <text x="509" y="116" font-size="13" fill="#555B66">540 genes in 4 cell types:</text>
+  <text x="509" y="135" font-size="13" fill="#555B66">half made higher in B,</text>
+  <text x="509" y="154" font-size="13" fill="#555B66">half made lower</text>
+  <line x1="467" y1="120.0" x2="492" y2="120.0" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="725" y="58" width="200" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <circle cx="747" cy="82" r="12" fill="#D1495B"/>
+  <text x="747" y="87" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="767" y="87" font-size="15" font-weight="bold" fill="#1F2328">Add extra soup to B</text>
+  <text x="739" y="116" font-size="13" fill="#555B66">0–20% of a typical cell's</text>
+  <text x="739" y="135" font-size="13" fill="#555B66">counts; half of it from</text>
+  <text x="739" y="154" font-size="13" fill="#555B66">red blood cells</text>
+  <line x1="697" y1="120.0" x2="722" y2="120.0" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="35" y="226" font-size="20" font-weight="bold" fill="#1F2328">Test every method the same way</text>
+  <path d="M825.0,182 V240 H160 V279" fill="none" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="35" y="282" width="260" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <circle cx="57" cy="306" r="12" fill="#3B6FB6"/>
+  <text x="57" y="311" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="77" y="311" font-size="15" font-weight="bold" fill="#1F2328">Handle the soup</text>
+  <text x="49" y="340" font-size="13" fill="#555B66">No correction · OSCA filters (2)</text>
+  <text x="49" y="359" font-size="13" fill="#555B66">OSCA subtraction · SoupX (2 modes)</text>
+  <text x="49" y="378" font-size="13" fill="#555B66">DecontX · FastCAR (stress tests)</text>
+  <line x1="297" y1="344.0" x2="332" y2="344.0" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="335" y="282" width="260" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <circle cx="357" cy="306" r="12" fill="#3B6FB6"/>
+  <text x="357" y="311" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="377" y="311" font-size="15" font-weight="bold" fill="#1F2328">One shared comparison</text>
+  <text x="349" y="340" font-size="13" fill="#555B66">The same pseudobulk test (edgeR)</text>
+  <text x="349" y="359" font-size="13" fill="#555B66">for every method, at a 5%</text>
+  <text x="349" y="378" font-size="13" fill="#555B66">false-discovery rate</text>
+  <line x1="597" y1="344.0" x2="632" y2="344.0" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="635" y="282" width="290" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <circle cx="657" cy="306" r="12" fill="#3B6FB6"/>
+  <text x="657" y="311" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="677" y="311" font-size="15" font-weight="bold" fill="#1F2328">Score against the known answer</text>
+  <text x="649" y="340" font-size="13" fill="#555B66">False differences in no-change</text>
+  <text x="649" y="359" font-size="13" fill="#555B66">ambient genes (class B); real</text>
+  <text x="649" y="378" font-size="13" fill="#555B66">changes kept (class C); error rate</text>
+  <rect x="35" y="430" width="890" height="76" rx="10" fill="#FFFFFF" stroke="#8A8F98" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="51" y="458" font-size="14" font-weight="bold" fill="#1F2328">Stress tests rerun steps 4–7 with:</text>
+  <text x="290" y="458" font-size="13" fill="#555B66">soup in cells that differs from soup in empty droplets · the same amount of extra soup</text>
+  <text x="51" y="482" font-size="13" fill="#555B66">in both groups · cell clusters found from the data · FastCAR. A diagnostic (Phase 5) then tried to detect a mismatched soup from real-data signals.</text>
+</svg>

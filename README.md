@@ -42,7 +42,7 @@ In droplet-based single-cell RNA sequencing, each droplet also captures RNA rele
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, 540 planted real changes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer. A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
-The samples come from a public mouse embryo atlas (Pijuan-Sala et al. 2019); the 5 random splits are called seeds in the reports. Of the 540 planted changes per split, 140 are in genes fairly common in ambient RNA (class C below). The known answer covers the planted changes and the added soup only, so false differences in class B genes are counted as the excess over each method's own run without added soup, while real changes in class C genes are scored directly: found in the right direction, or not.
+The samples come from a public mouse embryo atlas (Pijuan-Sala et al. 2019); the 5 random splits are called seeds in the reports. Of the 540 planted changes per split, 140 are in genes fairly common in ambient RNA (class C below). False differences in class B genes are counted as the excess defined under the opening table; real changes in class C genes are scored directly: found in the right direction, or not.
 
 ### Gene classes
 
@@ -54,9 +54,7 @@ Groups A and B are the samples being compared. Classes A, B and C are kinds of g
 | **B: no change, ambient** | No real change, in a gene strongly common in the extra ambient RNA added to group B (r ≥ 10), with enough added counts to matter. Example: hemoglobin in non-blood cells | Should *not* be found (soup makes it look changed) | Not different between groups. Reporting it as different is a false positive |
 | **C: real change, ambient** | Planted change, in a gene moderately common in ambient RNA (3 ≤ r < 10) | Should be found despite the ambient RNA | Different between groups (a real change). The hardest case, since filters may discard it |
 
-Classes are set per cell type and per split, before any method runs. Genes outside these classes are also checked for false results. r is how much commoner a gene is in the added soup than in the cell type; see the figure below.
-
-The figure below explains the settings the reports refer to: f (how much extra soup), c (how much soup a cell picks up), r (how soup-like a gene is) and w_cell (soup mismatch).
+Classes are set per cell type and per split, before any method runs. Genes outside these classes are also checked for false results. r is how much commoner a gene is in the added soup than in the cell type; the figure below explains r and the other settings the reports use: f (how much extra soup), c (how much soup a cell picks up) and w_cell (soup mismatch).
 
 <details>
 <summary><b>Show the settings explained (f, c, r, w_cell, scenario names)</b></summary>

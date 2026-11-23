@@ -124,7 +124,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 | Rerun the benchmark or check the seed-1 outputs | [Reproduction guide](docs/REPRODUCE.md) |
 | See which step list runs each part of the benchmark | [Scripts guide](scripts/README.md) |
 
-An optional one-split rerun checks the pipeline against the seed-1 reference outputs (about 5 hours on a 6-core machine). It confirms that the computation reproduces exactly; it does not test whether the conclusions hold for other data. The reproduction guide has the commands, requirements and expected outputs, and the full benchmark instructions.
+An optional one-split rerun checks the pipeline against the seed-1 reference outputs (about 5 hours on a 6-core machine). A second optional rerun checks the soup-mismatch stress test on the same split (about 6.5 hours more). It confirms that the computation reproduces exactly; it does not test whether the conclusions hold for other data. The reproduction guide has the commands, requirements and expected outputs, and the full benchmark instructions.
 
 ## Citation
 

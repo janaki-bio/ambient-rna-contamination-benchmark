@@ -8,7 +8,7 @@ The study was run on 5 seeds. A seed is one complete repeat of the main benchmar
 
 **Rerunning one seed (seed 1) is a spot check, not the full study.** It answers one question: does the pipeline give exactly the same numbers on your machine? Seed 1 is the one with stored reference results (`reference/seed1/`), so a rerun can be compared value by value and file by file. One seed takes about 5 hours, against about 120 hours for everything. If seed 1 matches, the code, container and data download are working, and the other seeds use the same code with different random draws. The commands are under [Reproduce one seed](#reproduce-one-seed) below.
 
-Running everything regenerates every results file the reports draw on. Exact reproduction has been checked for seed 1 under image `ambient-r:0.5`; the other parts were run under earlier images and have not been rerun under 0.5.
+Running everything regenerates every results file the reports draw on. Exact reproduction has been checked under image `ambient-r:0.5` for seed 1 of the main benchmark and seed 1 of the soup-mismatch stress test; the other parts were run under earlier images and have not been rerun under 0.5.
 
 ## What each part reproduces
 
@@ -43,7 +43,7 @@ Software versions are pinned in the container: R 4.6.1, Bioconductor 3.23, Dropl
 
 **Image tags in script headers.** Each analysis script's header shows an example `docker run` command with the image tag that was current when the script was written (`ambient-r:0.1` to `0.4`). Each tag up to 0.4 only adds packages to the one before. Image 0.5 is a fresh build of the same Dockerfile, so it installed the versions served at build time: 24 packages changed version, including DropletUtils (1.32.0 to 1.32.1), edgeR (4.10.5 to 4.10.7) and Seurat (5.5.1 to 6.0.0); 19 dependencies of Seurat 5 are no longer installed, and 3 packages are new (compare the two lists in `containers/r-env/packages/`). `ambient-r:0.5` runs every script, and `scripts/run_steps.sh` uses it by default.
 
-**Image used for the reported results.** All results were produced with images up to `ambient-r:0.4`, which had DropletUtils 1.32.0, edgeR 4.10.5 and Seurat 5.5.1. Bioconductor 3.23 no longer serves those versions, so a fresh build gives 0.5. Seed 1 of the main benchmark reproduces exactly under 0.5. The stress test with clusters found from the data uses Seurat for clustering and has not been rerun under 0.5, so its clusters may differ.
+**Image used for the reported results.** All results were produced with images up to `ambient-r:0.4`, which had DropletUtils 1.32.0, edgeR 4.10.5 and Seurat 5.5.1. Bioconductor 3.23 no longer serves those versions, so a fresh build gives 0.5. Seed 1 of the main benchmark and seed 1 of the soup-mismatch stress test reproduce exactly under 0.5. The stress test with clusters found from the data uses Seurat for clustering and has not been rerun under 0.5, so its clusters may differ.
 
 `analysis/checks/04c_splits_primary.csv` is a tracked copy of the output of check 04c, the 36 batch-balanced 5-vs-6 sample splits. It can be regenerated with checks 04a and 04c, which need about 145 MB of extra downloads.
 
@@ -64,11 +64,25 @@ Logs are written to `results/reproduce/seed1/`, and the seed's summary to `resul
 
 To check the run against the published results, compare `results/04_methods/seed1/summary.txt` with `reference/seed1/summary.txt`. Every value should match exactly, because all random draws are seeded from the recorded plan; only the date and time on the first line and the elapsed seconds on the line before the final `Done.` differ. To compare everything else: `diff <(sed '1d' results/04_methods/seed1/summary.txt | head -n -2) <(sed '1d' reference/seed1/summary.txt | head -n -2)`, which should print nothing. To check the key seed-1 output files byte for byte, run `md5sum -c reference/seed1/md5.txt` from the project root.
 
+## Optional: the soup-mismatch test on seed 1
+
+The soup-mismatch stress test is the test behind "often not" in the main result. After seed 1 of the main benchmark, its seed 1 can be rerun and checked the same way:
+
+```bash
+IMAGE=ambient-r:0.5 bash scripts/reproduce_mm_seed1.sh
+```
+
+This runs FastCAR on the scenarios the test is compared with, generates the six mismatch scenarios for the seed's group B samples and checks them, runs the seven atlas methods and the three FastCAR settings on them, then DE and scoring. It takes about 6.5 hours on a 6-core machine and about 4.5 GB of disk beyond the seed-1 run. Every step line is the seed-1 line of the full-benchmark step lists; the script header lists where each comes from.
+
+Some tools fail on some samples, as in the original run: FastCAR's recommended setting stops with "range too small" on sample 28 in 8 scenarios, and SoupX with hemoglobin genes stops on samples 33 and 34 at full mismatch (estimated contamination 0.61 and 0.57). These failures are recorded in `failures.csv`, the run continues, and they are part of the reference.
+
+To check the run, run `md5sum -c reference/mm_seed1/md5.txt` from the project root: 16 files (scores, scores by cell type, planted genes, contamination estimates and failures, for both scoring sets) should report OK. The two `summary.txt` files are not in the list, because they record the date and run time. Their line 7 counts the group A sample-scenarios that reuse the no-contamination results: a clean run reports 40, and the original run reported 35, because its project still held group A method files for 10% contamination from an earlier check that this reuse gives identical results. The scores are identical either way.
+
 ## Running the full benchmark
 
 Every run goes through `scripts/run_steps.sh <step list> <log folder>`: one container per step under the 10 GiB cap, stopping at the first failure; steps whose output exists are skipped on a rerun. Step lists come from the generators in `scripts/`, from `scripts/chains/` (the original hand-written lists) or from `scripts/full/` (lists for steps that were run on their own, and two lists rebuilt from logs). Run from the project root, in this order. The original runs took about 120 hours of compute in total (times per part from their logs).
 
-Only the primary grid's seed 1, the null scenario and the recovery pseudobulks have been rerun from a clean clone; the other commands reproduce the original runs, but their timings come from the original logs.
+Only the primary grid's seed 1, the soup-mismatch test's seed 1, the null scenario and the recovery pseudobulks have been rerun from a clean clone; the other commands reproduce the original runs, but their timings come from the original logs.
 
 ```bash
 R=scripts/run_steps.sh; C=scripts/chains; F=scripts/full

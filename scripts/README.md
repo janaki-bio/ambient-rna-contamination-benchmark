@@ -8,6 +8,7 @@ Everything here runs the analysis in `analysis/` inside the `ambient-r` containe
 | --- | --- |
 | `run_steps.sh` | Runs a **step list** (one analysis step per line), one container per step under a 10 GiB memory cap, stopping at the first failure; finished steps are skipped on a rerun |
 | `reproduce_seed.sh` | Runs one seed of the primary grid end to end, writing its own step lists |
+| `reproduce_mm_seed1.sh` | Runs seed 1 of the soup-mismatch stress test after `reproduce_seed.sh 1`, writing its own step lists (the seed-1 lines of the full lists) |
 | `make_*_steps.sh` | Generators: each writes the step lists for one part of the benchmark into `results/…` |
 | `poll_container_memory.sh` | Logs each step's memory use (called by `run_steps.sh`) |
 | `verify_base_checks.R` | Last step of `reproduce_seed.sh`: confirms the base data passed its checks |

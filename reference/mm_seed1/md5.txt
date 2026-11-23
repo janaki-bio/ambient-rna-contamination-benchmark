@@ -1,0 +1,16 @@
+236bb0816b19b813dfec438bc1af50f8  results/04b_de/mm_anchor/seed1/failures.csv
+45c8faa4cd145f34aa753bec1af9976c  results/04b_de/mm_anchor/seed1/planted_genes.csv
+5f95f59d07e0500744a8d9f5ec3bfc29  results/04b_de/mm_anchor/seed1/rho.csv
+a70296854a975a9158a9fd5cdc5bf8aa  results/04b_de/mm_anchor/seed1/rho_f0_vs_implied.csv
+7de294606c2db5062fecd5903f8a2fa7  results/04b_de/mm_anchor/seed1/rho_no_pool24.csv
+670bcd6af3d85963b64fcae14aa3c5f3  results/04b_de/mm_anchor/seed1/rho_per_sample.csv
+d092644088b53a6b95cc7e00bb58d078  results/04b_de/mm_anchor/seed1/scores.csv
+519319fd91657dfdab48c6b9a72b0549  results/04b_de/mm_anchor/seed1/scores_by_type.csv
+236bb0816b19b813dfec438bc1af50f8  results/04b_de/mm_truth/seed1/failures.csv
+7926ff845fa211494238f97f77504679  results/04b_de/mm_truth/seed1/planted_genes.csv
+5f95f59d07e0500744a8d9f5ec3bfc29  results/04b_de/mm_truth/seed1/rho.csv
+a70296854a975a9158a9fd5cdc5bf8aa  results/04b_de/mm_truth/seed1/rho_f0_vs_implied.csv
+7de294606c2db5062fecd5903f8a2fa7  results/04b_de/mm_truth/seed1/rho_no_pool24.csv
+670bcd6af3d85963b64fcae14aa3c5f3  results/04b_de/mm_truth/seed1/rho_per_sample.csv
+54b2fa32b0fa32ee57a7653e3516200e  results/04b_de/mm_truth/seed1/scores.csv
+e4d0fbbb309232eab52b2fde0b3296dd  results/04b_de/mm_truth/seed1/scores_by_type.csv

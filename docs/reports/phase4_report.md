@@ -514,7 +514,7 @@ These points come from one dataset under best-case conditions, so they are guida
 2. **Distrust "down" calls in the contaminated group too.** Dilution creates false decreases in genes the soup lacks, which no ambient-share filter flags.
 3. **Treat the OSCA filters as a flag, not a fix.** They remove ambient-driven calls along with nearly all real changes in ambient-like genes, and leave dilution calls in.
 4. **If the biology lies in ambient-like genes, run more than one correction.** All corrections controlled false positives here; they differed in which real changes they kept, and the ranking was not robust.
-5. **Check where the empty-droplet peak sits.** SoupX and OSCA use droplets under about 100 UMIs; pool 24's peak was at 516-588 natively, so their soup profiles came from a low-count tail that is only about half soup-like (check 04g).
+5. **Check where the empty-droplet peak sits.** SoupX and OSCA use droplets under about 100 UMIs; pool 24's peak was at 516-588 natively, so their soup profiles came from a low-count tail that is only about half soup-like (check 04g). This checks the soup profile, not mismatch: in Phase 5 the peak lay outside the default range in 24% of matched contaminated units (signal S5), so it cannot flag a mismatched soup.
 6. **For marker-guided correction, check the marker in every sample's soup**, and inspect large fold changes in the marker genes after correction. If the automatic and marker-guided estimates disagree about which group is more contaminated, treat that as a warning.
 
 ### 7.7 Limitations

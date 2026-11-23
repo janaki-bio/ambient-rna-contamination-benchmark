@@ -11,6 +11,7 @@ Everything here runs the analysis in `analysis/` inside the `ambient-r` containe
 | `make_*_steps.sh` | Generators: each writes the step lists for one part of the benchmark into `results/…` |
 | `poll_container_memory.sh` | Logs each step's memory use (called by `run_steps.sh`) |
 | `verify_base_checks.R` | Last step of `reproduce_seed.sh`: confirms the base data passed its checks |
+| `check_links.py` | Checks every link, image and section link in the markdown files; also run automatically on GitHub (`.github/workflows/checks.yml`), together with a parse check of every R, Python and shell script |
 | `run_rstudio.sh` | Optional: starts RStudio in the container |
 
 ## Which step list runs each part

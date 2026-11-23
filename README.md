@@ -42,19 +42,7 @@ In droplet-based single-cell RNA sequencing, each droplet also captures RNA rele
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, 540 planted real changes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer. A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
-<details>
-<summary><b>Approach, step by step</b></summary>
-
-1. **Real data as the starting point.** 11 healthy mouse embryo samples from a public atlas (Pijuan-Sala et al. 2019), at embryonic days 8.0 to 8.5, including their empty droplets.
-2. **Fake groups.** The samples were split into a group A and a group B (5 and 6 samples), balanced for embryo age and sequencing batch. Five different random splits ("seeds") were used.
-3. **A known answer.** Known changes were planted in four cell types: 540 genes per split, 140 of them in genes that are fairly common in ambient RNA. Half of the planted genes were made higher in group B than in group A, and half were made lower. Genes are scored by class (below).
-4. **Extra soup in group B only.** Amounts ranged from 0% to 20% of a typical cell's RNA. Half of the added soup came from red blood cells.
-5. **Every method, one shared test.** Methods in the main benchmark: no correction, the three approaches from the OSCA book, SoupX (two modes) and DecontX. FastCAR was added later, in the stress tests. Every method fed the same pseudobulk test (edgeR).
-6. **Scoring** of every result against the known answer, which covers the planted changes and the added soup only. False differences in class B genes are counted as the excess over each method's own run with no added soup, because the ambient RNA already in the original samples is not known. Real changes in class C genes are scored directly: found, in the right direction, or not.
-7. **Stress tests:** equal contamination in both groups; soup in cells that differs from soup in empty droplets; cell clusters found from the data instead of given.
-8. **A diagnostic attempt:** a check for unrepresentative soup, built only from signals available in real data.
-
-</details>
+The samples come from a public mouse embryo atlas (Pijuan-Sala et al. 2019); the 5 random splits are called seeds in the reports. Of the 540 planted changes per split, 140 are in genes fairly common in ambient RNA (class C below). The known answer covers the planted changes and the added soup only, so false differences in class B genes are counted as the excess over each method's own run without added soup, while real changes in class C genes are scored directly: found in the right direction, or not.
 
 ### Gene classes
 

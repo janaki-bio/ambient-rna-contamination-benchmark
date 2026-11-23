@@ -13,6 +13,7 @@
 #     -e HOME=/tmp -e EXPERIMENT_HUB_CACHE=/home/rstudio/project/data/cache \
 #     -v "$PWD":/home/rstudio/project:ro -w /home/rstudio/project \
 #     ambient-r:0.4 Rscript analysis/checks/04zh_step8_null_rownames_diag.R
+if (!file.exists(".project-root")) stop("Run this script from the project root.")
 src <- readLines("analysis/04b_null_de.R")
 i0 <- which(src == "source(\"analysis/sim_helpers.R\")")
 i1 <- which(startsWith(src, "rband <- "))

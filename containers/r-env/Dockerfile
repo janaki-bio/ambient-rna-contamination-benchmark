@@ -67,10 +67,15 @@ RUN Rscript -e 'install.packages("qlcMatrix", Ncpus = parallel::detectCores())' 
 # (docs/decision_log.md, 2026-09-27); Bioconductor now serves 1.32.1 and
 # 4.10.7, which image 0.5 expects. A seed-1 rerun with 0.5 matched the
 # reference outputs exactly (docs/decision_log.md, 2026-11-19).
+# Seurat comes in as a dependency of SoupX and FastCAR and is checked here
+# too: image 0.4 had Seurat 5.5.1, image 0.5 has 6.0.0 (full package lists of
+# both images in containers/r-env/packages/). The data-derived-cluster stress
+# test used Seurat 5.5.1 and has not been rerun under 0.5.
 # Base image: to pin it fully, replace the FROM tag with its digest, from
 #   docker inspect --format '{{index .RepoDigests 0}}' bioconductor/bioconductor_docker:RELEASE_3_23-R-4.6.1
 RUN Rscript -e 'want <- c(DropletUtils = "1.32.1", scran = "1.40.0", scuttle = "1.22.0", \
-        edgeR = "4.10.7", MouseGastrulationData = "1.26.0", muscat = "1.26.0"); \
+        edgeR = "4.10.7", MouseGastrulationData = "1.26.0", muscat = "1.26.0", \
+        Seurat = "6.0.0", SeuratObject = "5.4.0"); \
       got <- vapply(names(want), function(p) as.character(packageVersion(p)), ""); \
       bad <- got != want; \
       if (any(bad)) stop("Version differs from the recorded image: ", \

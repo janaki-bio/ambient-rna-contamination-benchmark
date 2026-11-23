@@ -60,7 +60,7 @@ SEED="${1:-}"
 cd "$(dirname "$0")/.."
 [[ -f .project-root ]] || { echo "Not the project root: $PWD"; exit 2; }
 export IMAGE="${IMAGE:-ambient-r:0.5}"
-docker image inspect "$IMAGE" > /dev/null 2>&1 || { echo "Docker image $IMAGE not found (build it first; see README.md)"; exit 2; }
+docker image inspect "$IMAGE" > /dev/null 2>&1 || { echo "Docker image $IMAGE not found (build it first; see docs/REPRODUCE.md)"; exit 2; }
 
 OUT="results/reproduce/seed$SEED"
 LOGD="$OUT/logs"

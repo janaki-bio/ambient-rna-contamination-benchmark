@@ -7,6 +7,7 @@
 #   docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
 #     -v "$PWD":/home/rstudio/project:ro -w /home/rstudio/project \
 #     ambient-r:0.4 Rscript analysis/checks/04zi_step8_null_guard_controls.R
+if (!file.exists(".project-root")) stop("Run this script from the project root.")
 src <- readLines("analysis/04b_null_de.R")
 i0 <- grep("^# Guard before any output", src); i1 <- grep("^runs <- do.call\\(rbind, runs\\)", src) - 1
 guard <- parse(text = src[i0:i1])

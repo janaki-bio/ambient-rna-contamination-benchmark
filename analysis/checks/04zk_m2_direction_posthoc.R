@@ -11,6 +11,7 @@
 #     -e HOME=/tmp -e SEED=1 -e OUTD=/scratch/m2 -v "$PWD":/home/rstudio/project:ro \
 #     -v <scratch>:/scratch -w /home/rstudio/project ambient-r:0.4 \
 #     Rscript analysis/checks/04zk_m2_direction_posthoc.R
+if (!file.exists(".project-root")) stop("Run this script from the project root.")
 SEED <- as.integer(Sys.getenv("SEED"))
 OUTD <- Sys.getenv("OUTD")
 Sys.setenv(RES_DIR = file.path(OUTD, sprintf("de_seed%d", SEED)), CLASSES = "anchor",

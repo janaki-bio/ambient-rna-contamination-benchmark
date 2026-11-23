@@ -18,7 +18,7 @@ Commit identifiers refer to the development repository, which is archived privat
 | 10/11 Oct–[21 Oct](#2026-10-21) | Phase 4b: FastCAR, data-derived clusters, code refactor, equal contamination, composition mismatch, verdicts, matched-error recovery |
 | [21 Oct](#2026-10-21) | Phase 5 redesign; follow-ups to the external review of the Phase 4 report |
 | [23](#2026-10-23)–[24 Oct](#2026-10-24) | Phase 5: design, development runs and the stop |
-| [14](#2026-11-14)–[16 Nov](#2026-11-16) | Repository clean-up for release |
+| [14](#2026-11-14)–[23 Nov](#2026-11-23) | Repository clean-up for release; image 0.5 |
 
 ## Summary
 
@@ -2751,5 +2751,12 @@ Both exit 1 on any failing case.
 
 **Check (clean clone, image `ambient-r:0.5`, built from scratch):** `reproduce_seed.sh 1`, interrupted once when Docker stopped and resumed with the same command (the cut-off step, `meth_s1_f0_24`, had both outputs complete, written atomically; skipped on resume). All steps exit 0; `verify_base_checks` 11 of 11 samples and 36 of 36 splits. `results/04_methods/seed1/summary.txt` equals `reference/seed1/summary.txt` in all 1,052 result lines (only the timestamp line and the elapsed-seconds line differ: 614 s vs 605 s). `md5sum -c reference/seed1/md5.txt`: 67 of 67 files OK.
 
-**Decision (author):** image 0.5 (the same packages, with DropletUtils 1.32.1 and edgeR 4.10.7) becomes the default; the Dockerfile's version check expects these versions. Every reported result was produced with images up to 0.4 (DropletUtils 1.32.0, edgeR 4.10.5), and the seed-1 check shows 0.5 gives the same outputs. Other seeds and the stress tests were not rerun with 0.5.
+**Decision (author):** image 0.5 (the same packages, with DropletUtils 1.32.1 and edgeR 4.10.7) [Later: the full package lists show 22 further version changes, including Seurat 6.0.0, and 19 dependencies no longer installed (2026-11-23).] becomes the default; the Dockerfile's version check expects these versions. Every reported result was produced with images up to 0.4 (DropletUtils 1.32.0, edgeR 4.10.5), and the seed-1 check shows 0.5 gives the same outputs. Other seeds and the stress tests were not rerun with 0.5.
 
+## 2026-11-23
+
+### Image package lists; Seurat added to the version check (author)
+
+**Finding.** The full installed-package lists of `ambient-r:0.4` (341 packages) and `ambient-r:0.5` (325), both R 4.6.1 and Bioconductor 3.23, differ more than the 2026-11-19 entry recorded: 24 packages changed version (among them DropletUtils 1.32.0 to 1.32.1, edgeR 4.10.5 to 4.10.7, Seurat 5.5.1 to 6.0.0, rsvd 1.0.5 to 2.0.0), 19 packages are only in 0.4 (dependencies of Seurat 5, such as the spatstat packages, plotly and reticulate) and 3 only in 0.5. The other version-checked packages (scran, scuttle, MouseGastrulationData, muscat, SoupX, celda, qlcMatrix, FastCAR) and SeuratObject are unchanged. Seurat was not version-checked because it is installed only as a dependency of SoupX and FastCAR.
+
+**Decision (author):** the lists are committed as `containers/r-env/packages/installed_0.4.txt` and `installed_0.5.txt`; the Dockerfile's final check now also expects Seurat 6.0.0 and SeuratObject 5.4.0, so a rebuild that installs other versions stops. Seed 1 of the main benchmark reproduces exactly under 0.5 (2026-11-19). The data-derived-cluster stress test clusters with Seurat (5.5.1 in image 0.4) and has not been rerun under 0.5; `docs/REPRODUCE.md` says so.

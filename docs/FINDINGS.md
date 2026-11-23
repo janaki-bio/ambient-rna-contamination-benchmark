@@ -2,7 +2,7 @@
 
 The seven findings summarised in the [README](../README.md#key-findings), each with its evidence and figure. Unfamiliar terms are explained in the [glossary](GLOSSARY.md); gene classes A, B and C are defined in the [README](../README.md#gene-classes).
 
-A **false difference** means a gene falsely reported as different between groups. A **real change** means a change planted on purpose, which a good method should find. False-difference counts are the excess over each method's own run with no added ambient RNA, averaged over 5 splits.
+A **false difference** means a gene falsely reported as different between groups. A **real change** means a change planted on purpose, which a good method should find. False-difference counts are the excess over each method's own run with no added ambient RNA, averaged over 5 splits. The splits share samples, so the ranges over splits are not confidence intervals.
 
 ## Methods at a glance
 

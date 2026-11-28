@@ -56,7 +56,7 @@ A correction **fails** when it leaves more than 5 genes *and* more than 10% of t
 
 **Which genes are scored.** Class B here is the same gene set as in the main benchmark, defined from the planned soup (the composition of the soup in empty droplets). Scoring instead on the soup that actually reached the cells gives the same picture, with higher counts at 0% and 100% ([source numbers, section 6](reports/numbers/phase4b_stress_test_numbers.md#6-m2-direction-post-hoc-descriptive)).
 
-FastCAR was also run in this test but is not scored here. As decided before scoring ([decision log](decision_log.md), 16 October 2026), its only judged test was the matched one, which it failed (finding 3).
+FastCAR was also run in this test but is not scored here. As decided before scoring ([decision log](decision_log.md), 16 October 2026), its only judged test was the one with matching soup, which it failed (finding 3).
 
 **What it shows.**
 - **Every correction fails somewhere.** No tool is safe at every level of mismatch.
@@ -132,8 +132,8 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 ## 7. No reliable warning for an unrepresentative soup could be built
 
 - **The aim.** A check, using only signals available in real data, that flags samples whose soup is unrepresentative.
-- **The bars.** In development, the best candidate had to flag at least 70% of mismatched samples while passing at least 90% of matched ones, or the work would stop; this early-stop rule was set before the candidates were computed. The final target, on new held-out data, was 80% at 90%.
-- **The result.** The best version reached 66% sensitivity at 92% specificity: it flagged 66% of mismatched samples while passing 92% of matched ones. It caught strong mismatch and about half of moderate mismatch. Measured separately per comparison, it flagged 53 of 57 comparisons where correction failed, but also 108 of 191 where it worked (57%), including all 67 mismatched comparisons where correction still worked: a sample-level check cannot tell harmful mismatch from harmless.
+- **The bars.** In development, the best candidate had to flag at least 70% of mismatched samples while passing at least 90% of samples with matching soup, or the work would stop; this early-stop rule was set before the candidates were computed. The final target, on new held-out data, was 80% at 90%.
+- **The result.** The best version reached 66% sensitivity at 92% specificity: it flagged 66% of mismatched samples while passing 92% of samples with matching soup. It caught strong mismatch and about half of moderate mismatch. Measured separately per comparison, it flagged 53 of 57 comparisons where correction failed, but also 108 of 191 where it worked (57%), including all 67 mismatched comparisons where correction still worked: a sample-level check cannot tell harmful mismatch from harmless.
 <p align="center"><img src="figures/fig_phase5_candidates.svg" alt="Dot-and-interval chart of out-of-fold sensitivity: S1 bimodality 0.52, tools' automatic minus hemoglobin-guided 0.24, C1 0.66, C2 0.60, C3 0.66, C4 0.58, each with a wide cluster-bootstrap interval, against dashed lines at 0.70 (early stop) and 0.80 (final target). Specificity 0.86-0.92 is listed at right." width="700"></p>
 
 - **The decision.** It fell short of the development threshold, so the work stopped there, before any held-out data was generated, rather than changing the rules after seeing the results. Details are in the [diagnostic report](reports/phase5_report.md).

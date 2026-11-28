@@ -15,7 +15,7 @@ Start with **[Key findings in full](../FINDINGS.md)**: the seven findings with t
 | Read | For |
 | --- | --- |
 | [Literature review](phase0_report.md), sections 1–3 | The problem, what earlier studies did and did not show, and the gap this project fills |
-| [Main benchmark](phase4_report.md), section 2 | How the test data were built: samples, fake groups, planted changes, added contamination, methods |
+| [Main benchmark](phase4_report.md), section 2 | How the test data were built: samples, fake groups, planted differences, added contamination, methods |
 | Main benchmark, sections 4–5 | The primary results (false positives, planted differences kept) and secondary ones (dilution, fold-change accuracy, contamination estimates) |
 | Main benchmark, section 9 | The stress tests: FastCAR, equal contamination, composition mismatch, data-derived clusters |
 | [Warning diagnostic](phase5_report.md), abstract and section 7 | Why a check for unrepresentative soup did not reach its bar, and what that means |
@@ -35,8 +35,8 @@ Full comparison: sections 2–3 of the [literature review](phase0_report.md).
 | Report | Question | Answer in one line |
 | --- | --- | --- |
 | **[Literature review and study design](phase0_report.md)** (Phase 0) | Has anyone tested whether ambient-RNA correction protects group comparisons, against a known answer? | In a targeted search, no study combined planted truth, uneven contamination, sample-level comparisons, and tools versus filters. |
-| **[Reproducing the OSCA example; first SoupX test](phase2-3_report.md)** (Phases 2–3) | Can we reproduce the known hemoglobin false positive, and does SoupX remove it? | Reproduced. SoupX's two modes disagreed about which group was more contaminated: one made the false positive stronger, the other removed it. |
-| **[Main benchmark and stress tests](phase4_report.md)** (Phases 4 and 4b) | What does each method do to group comparisons, against a known answer? | Corrections remove ambient false positives when the empty-droplet soup matches the soup in cells. Filters remove planted differences too. Under strong mismatch, most corrections fail. |
+| **[Reproducing the OSCA example; first SoupX test](phase2-3_report.md)** (Phases 2–3) | Can the known hemoglobin false positive be reproduced, and does SoupX remove it? | Reproduced. SoupX's two modes disagreed about which group was more contaminated: one made the false positive stronger, the other removed it. |
+| **[Main benchmark and stress tests](phase4_report.md)** (Phases 4 and 4b) | What does each method do to group comparisons, against a known answer? | Corrections remove ambient false positives when the empty-droplet soup matches the soup in cells. Filters also remove genes with planted differences. Under strong mismatch, most corrections fail. |
 | **[Attempted warning diagnostic](phase5_report.md)** (Phase 5) | Can a user tell from real data whether correction can be trusted? | Not reliably: the best candidate reached 66% sensitivity in development, below the 70% early-stop threshold, so the work stopped before any held-out test. |
 
 ## Supporting documents

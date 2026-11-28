@@ -91,7 +91,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 ## 3. With a representative soup, correction tools remove almost all false differences
 
 - **Four configurations pass.** OSCA subtraction, both SoupX modes and DecontX kept false differences among class B genes to 5 or fewer at every level of added soup, on average over the 5 splits. The worst single split was 11, for SoupX automatic at 20%.
-- **Error rate on target.** Among all genes these four reported as different, 2–4% were false at every level of added soup, and 2–3% at 2–5% (the observed false-discovery proportion), against the nominal 5% used for every method.
+- **Error rate on target.** Among all genes these four reported as different, 2–4% were false at every level of added soup, and 2–3% at 2–5%, against the nominal 5% used for every method.
 - **FastCAR does not.** The tool designed for group comparisons, at its documented settings, left more than half of the false differences caused by the added soup at every level, 54–67% of no correction's (figure above).
 - **The condition.** All of this is with the soup in empty droplets matching the soup in cells. Finding 1 shows what happens when it does not.
 
@@ -123,7 +123,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 ## 6. Equal contamination in both groups is not automatically safe
 
 - **The test.** Both groups received the same amount of extra soup, with no differences planted, across 40 runs (10 splits, the 5 main ones and 5 more, × 4 cell types).
-- **The result.** Each sample got extra soup made from its own ambient RNA, so the two groups' soups still differed in make-up. SoupX marker-guided and DecontX then reported false differences in 6 and 7 of the 40 runs, against 1 and 0 without added soup. Every one of these calls went down in whichever group held two of the three pool 24 samples. The other tools stayed within 2 runs of their baseline.
+- **The result.** Each sample's extra soup was built as in the main benchmark, half its own ambient RNA and half red-blood-cell RNA, so the two groups' soups still differed in make-up. SoupX marker-guided and DecontX then reported false differences in 6 and 7 of the 40 runs, against 1 and 0 without added soup. Every one of these calls went down in whichever group held two of the three pool 24 samples. The other tools stayed within 2 runs of their baseline.
 - **The control.** When every sample was given the same added soup, the extra false differences largely disappeared: every method stayed within 2 runs of its baseline.
 <p align="center"><img src="figures/fig_equal_contamination.svg" alt="Grouped bar chart of runs with any false call, out of 40, for seven methods in three settings: no added soup, equal contamination, and the same added soup in every sample. SoupX marker-guided: 1, 6, 3. DecontX: 0, 7, 2. Every other method stays within 2 runs of its no-added-soup count. Both failures are marked." width="700"></p>
 

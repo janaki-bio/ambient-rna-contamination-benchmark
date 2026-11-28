@@ -113,7 +113,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 
 - **One dataset:** 11 mouse embryo samples. Three of them (pool 24) are technical replicates of one cell suspension. The 5 random splits all reuse the same samples, so they are not independent, and the ranges over splits given throughout are not confidence intervals.
 - **Simulated contamination:** extra soup was added to real data, not produced in a lab.
-- **Partial ground truth:** the known answer covers the planted differences and the added soup, not the ambient RNA already in the original samples.
+- **Partial ground truth:** the known answer covers the planted differences and the added soup, not the original soup already in the samples.
 - **Best-case tool settings:** the tools were given the true cell types and true marker genes. Giving SoupX and DecontX clusters found from the data instead did not make their results worse; the other methods were not tested this way.
 - **No differences were planted in genes most common in soup (r ≥ 10), such as hemoglobin in non-blood cells,** so the benchmark says nothing about real changes in those genes.
 - **Unknown capture rate:** how much soup a cell picks up compared with an empty droplet (c) is unknown, so two values were tested: c = 6, which matches SoupX's automatic estimates on a different dataset (Tal1), and c = 1, equal capture. The headline results are at c = 6.

@@ -27,6 +27,7 @@ The four simulation settings (f, c, r, w_cell) and the scenario names are also d
 | **Droplet** | A tiny oil droplet that should capture one cell plus a barcode, so every RNA molecule can be traced back to its cell. |
 | **UMI** | Unique molecular identifier: a tag that lets each original RNA molecule be counted once. "Counts" in this project are UMI counts. |
 | **Ambient RNA / soup** | RNA floating free in the sample, mostly from cells that broke open. Every droplet captures some, and it is counted as if the cell had made it. |
+| **Original soup / added soup** | The **original soup** is the ambient RNA each sample already had, in its cells and empty droplets, in both groups; it is not part of the known answer. The **added soup** is extra ambient RNA put into group B only, on top of the original: half each sample's own ambient RNA and half red-blood-cell RNA, added to both the cells and the empty droplets. |
 | **Empty droplet** | A droplet with no cell, so it holds only soup. Correction tools use empty droplets to learn what the soup looks like. |
 | **Soup profile** | The relative amount of each gene in the soup, estimated from empty droplets. |
 | **Soup range / window** | Which droplets (by total UMI count) are treated as empty when building the soup profile. SoupX and OSCA use droplets under about 100 UMIs by default. |
@@ -45,7 +46,7 @@ The four simulation settings (f, c, r, w_cell) and the scenario names are also d
 | **False positive** | A gene falsely reported as different between groups: the test says the groups differ, but the cells do not. In this project the main example is a **soup-rich gene with no planted difference** (class B) that looks higher in group B only because group B's droplets carry more soup. |
 | **FDR** | False discovery rate: the share of false positives that the test allows on average among the genes it reports (here 5%). Compare FDP, the share actually observed in one run. |
 | **FDP** | False discovery proportion: the share that actually were false in a given run. A well-behaved method has FDP close to its FDR target. |
-| **Planted difference** | A difference between groups A and B that the benchmark put in on purpose (see binomial thinning). The groups are random splits of healthy samples, so the planted differences are the only true ones, and a good method should find them. |
+| **Planted difference** | A change made on purpose to the cells' own RNA in one group (see binomial thinning). The groups are random splits of healthy samples, so the planted differences are the only true differences between them, and a good method should find them. The added soup is different: extra RNA laid over the cells, so any difference it creates is false. |
 | **Recovery** | The share of the planted differences that a method still finds. |
 | **Sensitivity / specificity** | For the Phase 5 diagnostic: the share of truly problematic cases it flagged / the share of fine cases it correctly left alone. |
 

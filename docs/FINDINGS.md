@@ -2,7 +2,7 @@
 
 The seven findings summarised in the [README](../README.md#key-findings), each with its evidence and figure. Unfamiliar terms are explained in the [glossary](GLOSSARY.md); gene classes A, B and C are defined in the [README](../README.md#gene-classes).
 
-A **false difference** means a gene falsely reported as different between groups. A **planted difference** is one the benchmark put in on purpose, which a good method should find. False-difference counts are the excess over each method's own run with no added ambient RNA, averaged over 5 splits. The splits share samples, so the ranges over splits are not confidence intervals.
+A **false difference** means a gene falsely reported as different between groups. A **planted difference** is a change made on purpose to the cells' own RNA in one group, which a good method should find. The added soup is different: extra RNA laid over the cells, so any difference it creates is false. False-difference counts are the excess over each method's own run with no added ambient RNA, averaged over 5 splits. The splits share samples, so the ranges over splits are not confidence intervals.
 
 ## Methods at a glance
 
@@ -22,7 +22,7 @@ How to read the columns:
 - **Excess false differences** are counted among soup-rich genes with no planted difference (class B), averaged over 5 splits; a correction passes when it leaves 5 or fewer, or 10% or less of no correction's count.
 - **Mismatch** levels are the red-blood-cell share of the soup that reached the cells; the empty droplets always had 50% (finding 1). "Other mismatch levels" covers 25%, 75% and 100% at 10% added soup, and 25% and 75% at 5%.
 - **Equal contamination** (finding 6) gave both groups the same amount of extra soup. New false calls fail the test when a method has 3 or more extra runs with any false call. Planted differences kept compares class C recovery with the method's own run without added soup (the test also checks class A). DecontX was inconclusive: it kept class A, and its class C recovery fell by more than 5 percentage points on average but in only 2 of 5 splits.
-- **OSCA filters** pass the false-difference tests only by discarding the genes, including planted differences (finding 4).
+- **OSCA filters** pass the false-difference tests only by discarding the genes, including genes with planted differences (finding 4).
 
 ## 1. When the empty-droplet soup misrepresents the soup in cells, correction can fail
 
@@ -95,7 +95,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 - **FastCAR does not.** The tool designed for group comparisons, at its documented settings, left more than half of the excess false differences at every level, 54–67% of no correction's (figure above).
 - **The condition.** All of this is with the soup in empty droplets matching the soup in cells. Finding 1 shows what happens when it does not.
 
-## 4. Gene filters remove false differences by throwing away planted differences
+## 4. Gene filters remove false differences by throwing away genes with planted differences
 
 - **How they work.** The OSCA book's filters drop genes that look ambient instead of correcting them, so class B genes are never reported (0 excess false differences).
 - **The cost.** They also drop soup-rich genes with a planted difference (class C): 6% of those planted differences were kept at 2% extra soup, and almost none from 5% on.

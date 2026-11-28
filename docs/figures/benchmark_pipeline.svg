@@ -21,7 +21,7 @@
   <rect x="495" y="58" width="200" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
   <circle cx="517" cy="82" r="12" fill="#3B6FB6"/>
   <text x="517" y="87" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
-  <text x="537" y="87" font-size="15" font-weight="bold" fill="#1F2328">Plant real changes</text>
+  <text x="537" y="87" font-size="15" font-weight="bold" fill="#1F2328">Plant differences</text>
   <text x="509" y="116" font-size="13" fill="#555B66">540 genes in 4 cell types:</text>
   <text x="509" y="135" font-size="13" fill="#555B66">half made higher in B,</text>
   <text x="509" y="154" font-size="13" fill="#555B66">half made lower</text>

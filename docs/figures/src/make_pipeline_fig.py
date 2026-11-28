@@ -15,7 +15,7 @@ W, H = 960, 530
 row1 = [
     ("1", "Real data", ["11 healthy mouse embryo", "samples (E8.0–E8.5),", "empty droplets included"]),
     ("2", "Two fake groups", ["A and B (5 and 6 samples),", "balanced for age and batch;", "5 random splits"]),
-    ("3", "Plant real changes", ["540 genes in 4 cell types:", "half made higher in B,", "half made lower"]),
+    ("3", "Plant differences", ["540 genes in 4 cell types:", "half made higher in B,", "half made lower"]),
     ("4", "Add extra soup to B", ["0–20% of a typical cell's", "counts; half of it from", "red blood cells"]),
 ]
 row2 = [

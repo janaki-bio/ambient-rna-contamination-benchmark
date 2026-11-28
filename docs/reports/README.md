@@ -16,7 +16,7 @@ Start with **[Key findings in full](../FINDINGS.md)**: the seven findings with t
 | --- | --- |
 | [Literature review](phase0_report.md), sections 1–3 | The problem, what earlier studies did and did not show, and the gap this project fills |
 | [Main benchmark](phase4_report.md), section 2 | How the test data were built: samples, fake groups, planted changes, added contamination, methods |
-| Main benchmark, sections 4–5 | The primary results (false positives, real changes kept) and secondary ones (dilution, fold-change accuracy, contamination estimates) |
+| Main benchmark, sections 4–5 | The primary results (false positives, planted differences kept) and secondary ones (dilution, fold-change accuracy, contamination estimates) |
 | Main benchmark, section 9 | The stress tests: FastCAR, equal contamination, composition mismatch, data-derived clusters |
 | [Warning diagnostic](phase5_report.md), abstract and section 7 | Why a check for unrepresentative soup did not reach its bar, and what that means |
 
@@ -26,7 +26,7 @@ Start with **[Key findings in full](../FINDINGS.md)**: the seven findings with t
 | --- | --- | --- | --- |
 | Decontamination benchmarks (Cargnelli et al. 2026; Nie et al. 2026; Schroeder et al. 2026) | How well tools clean the counts in each cell | Whether comparisons between groups end up right | Clean-looking counts can still give wrong group comparisons: a tool can leave a little soup in every cell of one group, or remove real signal along with the soup. Users act on the comparison, not on the counts. |
 | FastCAR (Berg et al. 2023) | Correction changes which genes come out significant in a real group comparison | Which version was correct | Real data has no answer key, so a reader cannot tell whether correction removed false results or real ones. |
-| DE benchmarks (Squair et al. 2021; Junttila et al. 2022) | Sample-level (pseudobulk) tests give accurate results on data with planted changes | How those tests behave when ambient RNA differs between groups | These benchmarks are why pseudobulk is the recommended test, but their test data had no ambient RNA. In the studies reviewed, the recommended test had not been checked against this problem. |
+| DE benchmarks (Squair et al. 2021; Junttila et al. 2022) | Sample-level (pseudobulk) tests give accurate results on data with planted differences | How those tests behave when ambient RNA differs between groups | These benchmarks are why pseudobulk is the recommended test, but their test data had no ambient RNA. In the studies reviewed, the recommended test had not been checked against this problem. |
 
 Full comparison: sections 2–3 of the [literature review](phase0_report.md).
 
@@ -36,7 +36,7 @@ Full comparison: sections 2–3 of the [literature review](phase0_report.md).
 | --- | --- | --- |
 | **[Literature review and study design](phase0_report.md)** (Phase 0) | Has anyone tested whether ambient-RNA correction protects group comparisons, against a known answer? | In a targeted search, no study combined planted truth, uneven contamination, sample-level comparisons, and tools versus filters. |
 | **[Reproducing the OSCA example; first SoupX test](phase2-3_report.md)** (Phases 2–3) | Can we reproduce the known hemoglobin false positive, and does SoupX remove it? | Reproduced. SoupX's two modes disagreed about which group was more contaminated: one made the false positive stronger, the other removed it. |
-| **[Main benchmark and stress tests](phase4_report.md)** (Phases 4 and 4b) | What does each method do to group comparisons, against a known answer? | Corrections remove ambient false positives when the empty-droplet soup matches the soup in cells. Filters remove real changes too. Under strong mismatch, most corrections fail. |
+| **[Main benchmark and stress tests](phase4_report.md)** (Phases 4 and 4b) | What does each method do to group comparisons, against a known answer? | Corrections remove ambient false positives when the empty-droplet soup matches the soup in cells. Filters remove planted differences too. Under strong mismatch, most corrections fail. |
 | **[Attempted warning diagnostic](phase5_report.md)** (Phase 5) | Can a user tell from real data whether correction can be trusted? | Not reliably: the best candidate reached 66% sensitivity in development, below the 70% early-stop threshold, so the work stopped before any held-out test. |
 
 ## Supporting documents

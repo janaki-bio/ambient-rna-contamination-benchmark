@@ -122,7 +122,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 
 ## 6. Equal contamination in both groups is not automatically safe
 
-- **The test.** Both groups received the same amount of extra soup, with no real changes planted, across 40 runs (10 splits × 4 cell types).
+- **The test.** Both groups received the same amount of extra soup, with no real changes planted, across 40 runs (10 splits, the 5 main ones and 5 more, × 4 cell types).
 - **The result.** Each sample got extra soup made from its own ambient RNA, so the two groups' soups still differed in make-up. SoupX marker-guided and DecontX then reported false differences in 6 and 7 of the 40 runs, against 1 and 0 without added soup. Every one of these calls went down in whichever group held two of the three pool 24 samples. The other tools stayed within 2 runs of their baseline.
 - **The control.** When every sample was given the same added soup, the extra false differences largely disappeared: every method stayed within 2 runs of its baseline.
 <p align="center"><img src="figures/fig_equal_contamination.svg" alt="Grouped bar chart of runs with any false call, out of 40, for seven methods in three settings: no added soup, equal contamination, and the same added soup in every sample. SoupX marker-guided: 1, 6, 3. DecontX: 0, 7, 2. Every other method stays within 2 runs of its no-added-soup count. Both failures are marked." width="700"></p>

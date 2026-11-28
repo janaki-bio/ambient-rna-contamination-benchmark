@@ -45,7 +45,8 @@ The four simulation settings (f, c, r, w_cell) and the scenario names are also d
 | **log2 fold change (log2FC)** | The size of a difference on a doubling scale: 1 = twice as high, −1 = half, 0 = no change. |
 | **False positive** | A gene falsely reported as different between groups: the test says the groups differ, but the cells do not. In this project the main example is a **soup-rich gene with no planted difference** (class B) that looks higher in group B only because group B's droplets carry more soup. |
 | **FDR** | False discovery rate: the share of false positives that the test allows on average among the genes it reports (here 5%). Compare FDP, the share actually observed in one run. |
-| **FDP** | False discovery proportion: the share that actually were false in a given run. A well-behaved method has FDP close to its FDR target. |
+| **FDP** | False discovery proportion: the share that actually were false in a given run. A well-behaved method has FDP close to its FDR target. The README calls it the share of reported differences that were false. |
+| **False differences caused by the added soup (excess)** | Among class B genes, a method's false differences with added soup minus its own on the same data without added soup, averaged over 5 splits. "False differences" on its own means all of them. |
 | **Planted difference** | A change made on purpose to the cells' own RNA in one group (see binomial thinning). The groups are random splits of healthy samples, so the planted differences are the only true differences between them, and a good method should find them. The added soup is different: extra RNA laid over the cells, so any difference it creates is false. |
 | **Recovery** | The share of the planted differences that a method still finds. |
 | **Sensitivity / specificity** | For the Phase 5 diagnostic: the share of truly problematic cases it flagged / the share of fine cases it correctly left alone. |

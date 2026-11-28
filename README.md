@@ -14,7 +14,7 @@ The table shows the main benchmark at 2–5% added soup in group B, with matchin
 | Correction (SoupX automatic, SoupX marker-guided, DecontX, OSCA subtraction) | 5 or fewer on average | 2–3% | 47–73% |
 | OSCA gene filters | 0 | 4–8% | 0–6% (the genes are removed) |
 
-\*Higher overall recovery does not mean a more reliable comparison. At 2% added soup, no correction found 86% of genes made higher in group B but only 63% of those made lower, and it also reported 43 false differences caused by the added soup. The corrections were more even between the two directions ([details](docs/FINDINGS.md#5-corrections-keep-only-some-planted-differences-in-soup-rich-genes-and-differ-in-which)).
+\*No correction's higher recovery is lopsided: at 2% added soup it found 86% of genes made higher in group B but only 63% of those made lower. The corrections were more even ([details](docs/FINDINGS.md#5-corrections-keep-only-some-planted-differences-in-soup-rich-genes-and-differ-in-which)).
 
 **Common misreadings**
 
@@ -54,19 +54,18 @@ The table shows the main benchmark at 2–5% added soup in group B, with matchin
   <img src="docs/figures/ambient_problem.svg" alt="Diagram. Top: droplets from group B hold more ambient RNA than droplets from group A, so an ambient gene such as hemoglobin looks higher in group B although the cells never changed. Bottom: correction tools estimate the ambient RNA from empty droplets and subtract it; this works when the ambient RNA in empty droplets matches the ambient RNA in cells, and fails when it differs strongly." width="820">
 </p>
 
-In droplet-based single-cell RNA sequencing, each droplet also captures RNA released by cells that broke open during sample preparation. This ambient RNA, or "soup", is counted as if the cell had made it, and when one group carries more of it, false differences follow; this has been reported in studies of mouse embryos, asthma, COVID-19 and dengue (see the [literature review](docs/reports/phase0_report.md)). Tools such as SoupX, DecontX, CellBender and FastCAR remove soup and are often run by default. **But removing soup does not guarantee a correct comparison:** a tool can leave a little soup behind, or remove some real signal. In the studies reviewed ([literature review](docs/reports/phase0_report.md), a targeted search), none combined planted, known differences; sample-level group comparisons; deliberately uneven contamination between groups; and correction tools and gene filters tested side by side.
+Every droplet captures some soup, which is counted as if the cell had made it. When one group carries more of it, false differences follow; this has been reported in studies of mouse embryos, asthma, COVID-19 and dengue (see the [literature review](docs/reports/phase0_report.md)). Tools such as SoupX, DecontX, CellBender and FastCAR remove soup and are often run by default. **But removing soup does not guarantee a correct comparison:** a tool can leave a little soup behind, or remove some real signal. In the studies reviewed (a targeted search), none combined planted, known differences; sample-level group comparisons; deliberately uneven contamination between groups; and correction tools and gene filters tested side by side.
 
-## Aim and approach
-
-**Aim.** To measure, against a known answer, whether ambient-RNA correction tools and gene filters protect comparisons between groups when one group carries more ambient RNA than the other.
-
-**Objectives.** Measure how many false differences uneven ambient RNA creates without correction; test whether gene filters and correction tools remove them while keeping planted differences, and whether correction itself creates new ones; find when correction stops working; and test whether a user could detect that from real data.
+## How the benchmark works
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, plant differences: 540 genes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer. A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
 The samples come from a public mouse embryo atlas (Pijuan-Sala et al. 2019); the 5 random splits are called seeds in the reports. Of the 540 planted differences per split, 140 are in moderately soup-rich genes (class C below). The benchmark scores two things: the false differences caused by the added soup in class B genes, and whether the planted differences in class C genes are found in the right direction.
 
 ### Why the added soup is built this way
+
+<details>
+<summary><b>Show the reasons</b></summary>
 
 - **Group B only:** that is the situation being tested, one group carrying more ambient RNA than the other, as when one condition has more broken cells.
 - **Half each sample's own ambient RNA:** so the added soup looks like that sample's real ambient RNA, taken from its true empty droplets.
@@ -75,6 +74,8 @@ The samples come from a public mouse embryo atlas (Pijuan-Sala et al. 2019); the
 - **Level as a share of a cell's counts:** comparable across samples of different sizes, and the same quantity the correction tools estimate (a contamination fraction).
 
 The half-and-half split itself is a fixed design choice, set before any method was run.
+
+</details>
 
 ### Gene classes
 
@@ -101,13 +102,13 @@ Terms are as defined under the opening table (*How to read the numbers*). In thi
 
 | Finding | Benchmark result | Why it matters |
 | --- | --- | --- |
-| 1. When the empty-droplet soup strongly misrepresented the soup in cells, correction left most class B false differences in place. | At 10% added soup, with cells receiving none of the red-blood-cell RNA in the empty-droplet soup: 160–182 class B false differences after the four correction configurations, against 205 without (mean of 5 splits). At moderate mismatch, results depended on the method; even at 5% added soup, with cells receiving 75% red-blood-cell RNA, SoupX automatic left 28 against 146 without correction. | Main contribution: tests directly what happens when the empty-droplet soup does not represent the soup in cells. |
-| 2. Without correction, extra soup made unchanged genes look higher, and diluted others so they looked lower. | At 2% added soup, 43 of the 351–382 class B pairs (about 1 in 8) became class B false differences; at 20% added soup, 99% of them did. At 20% added soup, another 150–190 genes per split falsely looked lower, because the added soup takes up part of each cell's counts and dilutes the genes it lacks (post hoc). | Measures a known risk against a known answer. The false decreases were not reported in the studies reviewed. |
-| 3. With a representative soup, four of five correction configurations removed nearly all class B false differences. | SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction: 5 or fewer class B false differences at every soup level (mean of 5 splits; one split reached 11); 2–4% of reported differences were false at every soup level (2–3% at 2–5% added soup), against the nominal 5%. FastCAR left more than half at every soup level (54–67% of no correction's count). | Tests correction on the outcome that matters: differences reported between groups, not just ambient RNA removed. |
+| 1. When the empty-droplet soup strongly misrepresented the soup in cells, correction left most class B false differences in place. | At 10% added soup, with cells receiving none of the red-blood-cell RNA in the empty-droplet soup: 160–182 class B false differences after the four correction configurations, against 205 without (mean of 5 splits). | Main contribution: tests directly what happens when the empty-droplet soup does not represent the soup in cells. |
+| 2. Without correction, extra soup made unchanged genes look higher, and diluted others so they looked lower. | At 2% added soup, 43 of the 351–382 class B pairs (about 1 in 8) became class B false differences; at 20% added soup, 99% of them did. At 20% added soup, another 150–190 genes per split falsely looked lower, diluted by the added soup (post hoc). | Measures a known risk against a known answer. The false decreases were not reported in the studies reviewed. |
+| 3. With a representative soup, four of five correction configurations removed nearly all class B false differences. | SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction: 5 or fewer class B false differences at every soup level (mean of 5 splits), and 2–4% of reported differences false, against the nominal 5%. FastCAR, the fifth, left 54–67% of no correction's count. | Tests correction on the outcome that matters: differences reported between groups, not just ambient RNA removed. |
 | 4. Gene filters removed class B false differences, but discarded genes with planted differences and missed false decreases. | 0 class B false differences. Kept 6% of class C planted differences at 2% added soup, almost none from 5% added soup on. 4–8% of reported differences were false at 2–5% added soup, 74–80% at 20% added soup. | Measures the cost of filtering, and shows how zero class B false differences can coexist with a high share of reported differences that were false. |
-| 5. Corrections kept only some planted differences in soup-rich genes, and no tool was a clear winner. | 47–73% of class C planted differences kept at 2–5% added soup. At 20% added soup without correction: 100% of genes made higher in group B found, 0% of those made lower. SoupX automatic kept the most, but its lead disappeared when pool 24, the sample pool with the most ambient RNA, was reduced or removed. | Measures what survives correction in group comparisons, and shows why genes made higher and lower should be reported separately. |
-| 6. Equal amounts of contamination did not always give a fair comparison. | Both groups got the same level of added soup, built as in the main benchmark (so half of each sample's was its own ambient RNA), and no planted differences. Runs with any false difference: 6 of 40 (10 splits, the 5 main ones and 5 more, × 4 cell types) with marker-guided SoupX and 7 of 40 with DecontX, against 1 and 0 without added soup. When every sample got the same added soup, the extra false differences largely disappeared. | Suggests that the make-up of the soup matters as well as its amount. The counts are small, so treat this as a warning, not a measured rate. |
-| 7. The warning check tested here did not reliably detect a mismatched soup. | Per sample: 66% sensitivity at 92% specificity, below the 70% at 90% it had to reach in development, so the work stopped there and the planned final test on new data (target 80%) was never run. Per comparison: it flagged nearly every comparison where correction failed (53 of 57), but also more than half of those where it worked (108 of 191), including all 67 mismatched comparisons where correction still worked. | A negative result for this check, not evidence that a reliable check is impossible. |
+| 5. Corrections kept only some planted differences in soup-rich genes, and no tool was a clear winner. | 47–73% of class C planted differences kept at 2–5% added soup. SoupX automatic kept the most, but its lead disappeared when pool 24, the pool with the most ambient RNA, was reduced or removed. | Measures what survives correction in group comparisons, and shows why genes made higher and lower should be reported separately. |
+| 6. Equal amounts of contamination did not always give a fair comparison. | Both groups got the same level of added soup, half of each made from the sample's own ambient RNA, and no planted differences. Runs with any false difference (of 40: 10 splits × 4 cell types): 6 with marker-guided SoupX and 7 with DecontX, against 1 and 0 without added soup. When every sample got identical added soup, the extra false differences largely disappeared. | Suggests that the make-up of the soup matters as well as its amount. The counts are small, so treat this as a warning, not a measured rate. |
+| 7. The warning check tested here did not reliably detect a mismatched soup. | Per sample: 66% sensitivity at 92% specificity, below the 70% at 90% it had to reach in development, so the work stopped there and the planned final test on new data (target 80%) was never run. | A negative result for this check, not evidence that a reliable check is impossible. |
 
 "Studies reviewed" means the [literature review](docs/reports/phase0_report.md) and section 7.5 of the [main report](docs/reports/phase4_report.md).
 
@@ -115,7 +116,7 @@ Terms are as defined under the opening table (*How to read the numbers*). In thi
 
 <p align="center"><img src="docs/figures/fig_mismatch.svg" alt="Bar chart in six panels, one per method: soup-rich genes with no planted difference (class B) falsely reported as different between groups (counts caused by the added soup), at 10% added soup, when the red-blood-cell share of the soup reaching the cells is 0%, 25%, 75% or 100% (the soup in empty droplets is always 50%). No correction: 195-285. All four corrections fail at 0% and differ at the other levels; marker-guided SoupX did not complete at 100%; OSCA filters stay at 0-2." width="820"></p>
 
-The amount of added soup is fixed at 10% in every bar; only its make-up changes. The share of red-blood-cell RNA in the soup that reached the cells runs from 0% to 100%, while the soup in empty droplets always had 50%. The matched 50% setting is the main benchmark run with the same genes and amounts, where all four correction configurations kept class B false differences at 2 or fewer on average.
+The amount of added soup is fixed at 10% in every bar; only its make-up changes. The share of red-blood-cell RNA in the soup that reached the cells runs from 0% to 100%, while the soup in empty droplets always had 50%. The matched 50% setting is the main benchmark.
 
 The scorecard behind this figure, how to read it, and a worked example of what happens when a method subtracts the wrong profile are under [finding 1](docs/FINDINGS.md#1-when-the-empty-droplet-soup-misrepresents-the-soup-in-cells-correction-can-fail) in the full findings.
 
@@ -130,7 +131,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 - **Treat ambient-gene filters as a warning flag, not a substitute for correction.** They avoid false differences in ambient genes by discarding those genes, including real changes.
 - **If the conclusion depends on ambient genes, compare correction methods as a sensitivity check, not as validation.** Disagreement shows the conclusion depends on the method. Agreement does not prove the ambient profile was representative: when the cells' ambient RNA lacked the red-blood-cell RNA in the empty-droplet profile, all four missed the benchmark criterion together.
 - **Ask whether the empty droplets represent the ambient RNA in the cells.** If a fragile cell population breaks open unevenly, or samples were prepared differently, corrected results can still be wrong. None of the tools tested checks this, and the diagnostic tested here could not reliably detect it.
-- **Check that each tool's soup profile comes from real empty droplets.** Tools often treat droplets under about 100 UMIs as empty. In one pool here the empty-droplet peak sat at 516–588 UMIs, so the default range missed it and the profile came from a low-count tail that is only about half soup-like. This checks the quality of the soup profile, not mismatch: the peak also sat outside the default range in 24% of contaminated samples whose soup matched (Phase 5, signal S5).
+- **Check that each tool's soup profile comes from real empty droplets.** Tools often treat droplets under about 100 UMIs as empty; in one pool here the empty-droplet peak sat at 516–588 UMIs, so the default range missed it. This checks the soup profile's quality, not mismatch.
 - **For marker-guided SoupX, check the marker genes in every sample's ambient RNA.** Treat disagreement between its automatic and marker-guided estimates as a warning, not as proof of a mismatch.
 
 ## Limitations
@@ -158,7 +159,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 | Rerun the benchmark or check the seed-1 outputs | [Reproduction guide](docs/REPRODUCE.md) |
 | See which step list runs each part of the benchmark | [Scripts guide](scripts/README.md) |
 
-An optional one-split rerun checks the pipeline against the seed-1 reference outputs (about 5 hours on a 6-core machine). A second optional rerun checks the soup-mismatch stress test on the same split (about 6.5 hours more). Both confirm that the computation reproduces exactly; they do not test whether the conclusions hold for other data. The reproduction guide has the commands, requirements and expected outputs, and the full benchmark instructions.
+Two optional reruns, about 5 and 6.5 hours, check that the pipeline reproduces the seed-1 reference outputs exactly; they do not test whether the conclusions hold for other data.
 
 ## Citation
 

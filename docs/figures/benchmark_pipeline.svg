@@ -56,9 +56,9 @@
   <circle cx="657" cy="306" r="12" fill="#3B6FB6"/>
   <text x="657" y="311" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
   <text x="677" y="311" font-size="15" font-weight="bold" fill="#1F2328">Score against the known answer</text>
-  <text x="649" y="340" font-size="13" fill="#555B66">False differences in no-change</text>
-  <text x="649" y="359" font-size="13" fill="#555B66">ambient genes (class B); real</text>
-  <text x="649" y="378" font-size="13" fill="#555B66">changes kept (class C); error rate</text>
+  <text x="649" y="340" font-size="13" fill="#555B66">False differences caused by the</text>
+  <text x="649" y="359" font-size="13" fill="#555B66">added soup (class B); planted</text>
+  <text x="649" y="378" font-size="13" fill="#555B66">differences kept (class C)</text>
   <rect x="35" y="430" width="890" height="76" rx="10" fill="#FFFFFF" stroke="#8A8F98" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="51" y="458" font-size="14" font-weight="bold" fill="#1F2328">Stress tests rerun steps 4–7 with:</text>
   <text x="290" y="458" font-size="13" fill="#555B66">soup in cells that differs from soup in empty droplets · the same amount of extra soup</text>

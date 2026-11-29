@@ -21,7 +21,7 @@ row1 = [
 row2 = [
     ("5", "Handle the soup", ["No correction · OSCA filters (2)", "OSCA subtraction · SoupX (2 modes)", "DecontX · FastCAR (stress tests)"]),
     ("6", "One shared comparison", ["The same pseudobulk test (edgeR)", "for every method, at a 5%", "false-discovery rate"]),
-    ("7", "Score against the known answer", ["False differences in no-change", "ambient genes (class B); real", "changes kept (class C); error rate"]),
+    ("7", "Score against the known answer", ["False differences caused by the", "added soup (class B); planted", "differences kept (class C)"]),
 ]
 
 out = []

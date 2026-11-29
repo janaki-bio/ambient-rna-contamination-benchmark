@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Helvetica, Arial, sans-serif">
+  <title>What the benchmark adds to group B, and the same-mix and different-mix cases</title>
+  <desc>The added soup is half soup like the sample's own and half soup from burst red blood cells. It goes into the empty droplets and into the droplets with a cell. Correction tools learn the soup from empty droplets and subtract it. With the same mix in both, 2 or fewer class B false differences are left at 10% added soup; when the cells get no red-blood-cell soup, 160 to 182 are left, against 205 without correction.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555B66"/></marker></defs>
+  <rect x="0" y="0" width="960" height="600" rx="14" fill="#FFFFFF"/>
+  <text x="35" y="40" font-size="20" fill="#1F2328" font-weight="bold" text-anchor="start">What the benchmark adds to group B</text>
+  <rect x="35" y="74" width="270" height="124" rx="10" fill="#F3F5F8" stroke="#8A8F98" stroke-width="1.5"/>
+  <text x="51" y="101" font-size="15" fill="#1F2328" font-weight="bold" text-anchor="start">Added soup</text>
+  <rect x="55.0" y="121.0" width="8" height="8" fill="#D9932B"/>
+  <text x="75" y="130" font-size="13" fill="#555B66" text-anchor="start">Soup like the sample's own</text>
+  <circle cx="59" cy="152" r="4.5" fill="#D1495B"/>
+  <text x="75" y="157" font-size="13" fill="#555B66" text-anchor="start">Soup from burst red blood cells</text>
+  <text x="51" y="184" font-size="13" fill="#555B66" text-anchor="start">Mixed half and half</text>
+  <line x1="306" y1="136" x2="377" y2="136" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="430" cy="136" r="48" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+  <rect x="397.2" y="115.2" width="8" height="8" fill="#D9932B"/>
+  <circle cx="456.4" cy="114.4" r="4.5" fill="#D1495B"/>
+  <rect x="457.2" y="146.4" width="8" height="8" fill="#D9932B"/>
+  <circle cx="406.0" cy="160.0" r="4.5" fill="#D1495B"/>
+  <rect x="426.0" y="98.4" width="8" height="8" fill="#D9932B"/>
+  <circle cx="434.8" cy="168.4" r="4.5" fill="#D1495B"/>
+  <path d="M270,74 V60 H640 V82" fill="none" stroke="#555B66" stroke-width="2" marker-end="url(#arr)"/>
+  <circle cx="640" cy="136" r="48" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+  <circle cx="640" cy="136" r="19.2" fill="#3B6FB6"/>
+  <rect x="607.2" y="115.2" width="8" height="8" fill="#D9932B"/>
+  <circle cx="666.4" cy="114.4" r="4.5" fill="#D1495B"/>
+  <rect x="667.2" y="146.4" width="8" height="8" fill="#D9932B"/>
+  <circle cx="616.0" cy="160.0" r="4.5" fill="#D1495B"/>
+  <rect x="636.0" y="98.4" width="8" height="8" fill="#D9932B"/>
+  <circle cx="644.8" cy="168.4" r="4.5" fill="#D1495B"/>
+  <text x="430" y="208" font-size="13" fill="#1F2328" text-anchor="middle">Empty droplet: soup only</text>
+  <text x="430" y="226" font-size="13" fill="#555B66" text-anchor="middle">Tools learn the soup here</text>
+  <text x="640" y="208" font-size="13" fill="#1F2328" text-anchor="middle">Droplet with a cell</text>
+  <text x="640" y="226" font-size="13" fill="#555B66" text-anchor="middle">Cell's own RNA plus soup</text>
+  <text x="730" y="116" font-size="13" fill="#1F2328" font-weight="bold" text-anchor="start">Correction tools assume</text>
+  <text x="730" y="136" font-size="13" fill="#555B66" text-anchor="start">the soup in cells has the</text>
+  <text x="730" y="156" font-size="13" fill="#555B66" text-anchor="start">same mix as the soup in</text>
+  <text x="730" y="176" font-size="13" fill="#555B66" text-anchor="start">empty droplets.</text>
+  <text x="35" y="282" font-size="20" fill="#1F2328" font-weight="bold" text-anchor="start">Same mix, or a different one (both at 10% added soup)</text>
+  <rect x="35" y="302" width="435" height="248" rx="10" fill="#FFFFFF" stroke="#3F8F5A" stroke-width="1.5"/>
+  <text x="51" y="330" font-size="15" fill="#1E6B3A" font-weight="bold" text-anchor="start">Same mix (main benchmark)</text>
+  <circle cx="115" cy="392" r="40" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+  <rect x="87.0" y="374.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="137.0" cy="374.0" r="4.5" fill="#D1495B"/>
+  <rect x="137.0" y="400.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="95.0" cy="412.0" r="4.5" fill="#D1495B"/>
+  <rect x="111.0" y="360.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="119.0" cy="419.0" r="4.5" fill="#D1495B"/>
+  <circle cx="235" cy="392" r="40" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+  <circle cx="235" cy="392" r="16.0" fill="#3B6FB6"/>
+  <rect x="207.0" y="374.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="257.0" cy="374.0" r="4.5" fill="#D1495B"/>
+  <rect x="257.0" y="400.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="215.0" cy="412.0" r="4.5" fill="#D1495B"/>
+  <rect x="231.0" y="360.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="239.0" cy="419.0" r="4.5" fill="#D1495B"/>
+  <text x="115" y="452" font-size="12" fill="#555B66" text-anchor="middle">Empty droplet</text>
+  <text x="235" y="452" font-size="12" fill="#555B66" text-anchor="middle">Droplet with a cell</text>
+  <text x="297" y="372" font-size="13" fill="#1F2328" font-weight="bold" text-anchor="start">Tools subtract</text>
+  <text x="297" y="392" font-size="13" fill="#555B66" text-anchor="start">the 50:50 mix they</text>
+  <text x="297" y="412" font-size="13" fill="#555B66" text-anchor="start">learned: it matches</text>
+  <text x="297" y="432" font-size="13" fill="#555B66" text-anchor="start">the cells' soup.</text>
+  <rect x="51" y="472" width="403" height="60" rx="8" fill="#E8F4EC" stroke="#3F8F5A" stroke-width="1"/>
+  <text x="67" y="497" font-size="14" fill="#1E6B3A" font-weight="bold" text-anchor="start">2 or fewer left</text>
+  <text x="67" y="518" font-size="13" fill="#1E6B3A" text-anchor="start">class B false differences, after correction</text>
+  <rect x="490" y="302" width="435" height="248" rx="10" fill="#FFFFFF" stroke="#C0394B" stroke-width="1.5"/>
+  <text x="506" y="330" font-size="15" fill="#A3262F" font-weight="bold" text-anchor="start">Different mix (mismatch test)</text>
+  <circle cx="570" cy="392" r="40" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+  <rect x="542.0" y="374.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="592.0" cy="374.0" r="4.5" fill="#D1495B"/>
+  <rect x="592.0" y="400.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="550.0" cy="412.0" r="4.5" fill="#D1495B"/>
+  <rect x="566.0" y="360.0" width="8" height="8" fill="#D9932B"/>
+  <circle cx="574.0" cy="419.0" r="4.5" fill="#D1495B"/>
+  <circle cx="690" cy="392" r="40" fill="#F3F5F8" stroke="#8A8F98" stroke-width="2"/>
+  <circle cx="690" cy="392" r="16.0" fill="#3B6FB6"/>
+  <rect x="662.0" y="374.0" width="8" height="8" fill="#D9932B"/>
+  <rect x="708.0" y="370.0" width="8" height="8" fill="#D9932B"/>
+  <rect x="712.0" y="400.0" width="8" height="8" fill="#D9932B"/>
+  <rect x="666.0" y="408.0" width="8" height="8" fill="#D9932B"/>
+  <rect x="686.0" y="360.0" width="8" height="8" fill="#D9932B"/>
+  <rect x="690.0" y="415.0" width="8" height="8" fill="#D9932B"/>
+  <text x="570" y="452" font-size="12" fill="#555B66" text-anchor="middle">Empty droplet</text>
+  <text x="690" y="452" font-size="12" fill="#555B66" text-anchor="middle">Droplet with a cell</text>
+  <text x="752" y="372" font-size="13" fill="#1F2328" font-weight="bold" text-anchor="start">Tools subtract</text>
+  <text x="752" y="392" font-size="13" fill="#555B66" text-anchor="start">the 50:50 mix they</text>
+  <text x="752" y="412" font-size="13" fill="#555B66" text-anchor="start">learned: wrong for</text>
+  <text x="752" y="432" font-size="13" fill="#555B66" text-anchor="start">these cells.</text>
+  <rect x="506" y="472" width="403" height="60" rx="8" fill="#FBEAEA" stroke="#C0394B" stroke-width="1"/>
+  <text x="522" y="497" font-size="14" fill="#A3262F" font-weight="bold" text-anchor="start">160–182 left</text>
+  <text x="522" y="518" font-size="13" fill="#A3262F" text-anchor="start">class B false differences, against 205 without correction</text>
+  <text x="925" y="580" font-size="12" fill="#8A8F98" text-anchor="end">Schematic, not data. The original soup, in every droplet of both groups, is not drawn.</text>
+</svg>

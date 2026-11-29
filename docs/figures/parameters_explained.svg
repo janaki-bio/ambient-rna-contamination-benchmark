@@ -26,7 +26,7 @@
 <circle cx="170" cy="249" r="6" fill="#3B6FB6"/>
 <text x="330" y="254" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">added soup</text>
 <circle cx="320" cy="249" r="6" fill="#D1495B"/>
-<text x="450" y="254" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">2-5% is typical of real group differences; 10-20% is severe.</text>
+<text x="450" y="254" font-size="13" font-weight="normal" fill="#555B66" text-anchor="start">2-5% is close to one real dataset (Tal1); 10-20% is severe.</text>
 <line x1="30" y1="280" x2="930" y2="280" stroke="#D0D7DE" stroke-width="1.5"/>
 <text x="30" y="320" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">c: How much soup reaches a cell compared with an empty droplet</text>
 <text x="30" y="344" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">Nobody can measure this in real data, so two values were tested.</text>
@@ -53,23 +53,23 @@
 <text x="690" y="523" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(SoupX's estimate on another dataset)</text>
 <line x1="30" y1="550" x2="930" y2="550" stroke="#D0D7DE" stroke-width="1.5"/>
 <text x="30" y="590" font-size="19" font-weight="bold" fill="#1F2328" text-anchor="start">r: How soup-like a gene is, which decides its class</text>
-<text x="30" y="614" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">r = gene's share in the added soup ÷ gene's share in the cell type. r = 10: ten times commoner in the soup.</text>
+<text x="30" y="614" font-size="14" font-weight="normal" fill="#555B66" text-anchor="start">r = gene's share in the added soup ÷ gene's share in the cell type. r = 10: ten times more common in the soup.</text>
 <rect x="90" y="651" width="171.60000000000002" height="34" rx="0" fill="#DCE8F7"/>
 <text x="175.8" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Class A</text>
-<text x="175.8" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">Real change,</text>
-<text x="175.8" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">not ambient</text>
+<text x="175.8" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">Planted difference,</text>
+<text x="175.8" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">not soup-rich</text>
 <rect x="261.6" y="651" width="155.99999999999994" height="34" rx="0" fill="#EEEEEE"/>
 <text x="339.6" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Not planted</text>
 <text x="339.6" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle"></text>
 <text x="339.6" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(ordinary genes)</text>
 <rect x="417.59999999999997" y="651" width="187.2000000000001" height="34" rx="0" fill="#E3DAF5"/>
 <text x="511.20000000000005" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Class C</text>
-<text x="511.20000000000005" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">Real change, ambient</text>
-<text x="511.20000000000005" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(moderately): hardest case</text>
+<text x="511.20000000000005" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">Planted difference,</text>
+<text x="511.20000000000005" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">moderately soup-rich</text>
 <rect x="604.8000000000001" y="651" width="265.19999999999993" height="34" rx="0" fill="#F7D9DD"/>
 <text x="737.4000000000001" y="673" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="middle">Class B</text>
-<text x="737.4000000000001" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">No change, ambient</text>
-<text x="737.4000000000001" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">(strongly)</text>
+<text x="737.4000000000001" y="741" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">No planted difference,</text>
+<text x="737.4000000000001" y="758" font-size="13" font-weight="normal" fill="#555B66" text-anchor="middle">strongly soup-rich</text>
 <line x1="90" y1="685" x2="870" y2="685" stroke="#555B66" stroke-width="2"/>
 <line x1="90" y1="685" x2="90" y2="693" stroke="#555B66" stroke-width="2"/>
 <text x="90" y="711" font-size="13" font-weight="normal" fill="#1F2328" text-anchor="middle">0</text>

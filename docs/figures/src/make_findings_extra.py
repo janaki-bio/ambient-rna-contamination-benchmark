@@ -66,7 +66,7 @@ ax.set_ylabel("Runs with any false call (of 40)")
 ax.legend(handles=[Patch(color=c, label=l) for l, _, c in series], loc="lower left", bbox_to_anchor=(0.0, 1.0),
           ncol=3, frameon=False, fontsize=9.5)
 title(fig, "Equal amounts of soup still produced false calls for two tools",
-      "Null runs: no real changes, both groups given extra soup at 5% (c = 6). A tool fails with 3 or more extra runs\nthan with no added soup. Giving every sample the same added soup removed most of the extra calls.")
+      "Null runs: no planted differences, both groups given extra soup at 5% (c = 6). A tool fails with 3 or more extra runs\nthan with no added soup. Giving every sample the same added soup removed most of the extra calls.")
 save(fig, "fig_equal_contamination")
 
 # ---------- What the false calls are, at 20% added soup ----------
@@ -79,7 +79,7 @@ fig, ax = plt.subplots(figsize=(9, 4.4)); frame(fig)
 ax.set_facecolor(SURF); ax.grid(axis="x", color=GRID, lw=0.8); ax.set_axisbelow(True)
 ax.spines["left"].set_visible(False); ax.tick_params(length=0)
 fig.subplots_adjust(left=0.23, right=0.86, top=0.62, bottom=0.16)
-cats = [("Ambient genes (r ≥ 1)", ORANGE), ("Diluted genes (r < 1)", BLUE), ("Planted, wrong direction", MAGENTA), ("True calls", NEUTRAL)]
+cats = [("Genes more common in the soup (r ≥ 1)", ORANGE), ("Diluted genes (r < 1)", BLUE), ("Planted, wrong direction", MAGENTA), ("True calls", NEUTRAL)]
 for i, (lab, tot, amb, dil, wrong) in enumerate(rows):
     y = len(rows) - 1 - i
     parts = [amb / tot, dil / tot, wrong / tot, 1 - (amb + dil + wrong) / tot]
@@ -97,6 +97,6 @@ ax.set_xlabel("Share of all genes reported as different (seed-mean totals, four 
 ax.legend(handles=[Patch(color=c, label=l) for l, c in cats], loc="lower left", bbox_to_anchor=(-0.02, 1.0),
           ncol=2, frameon=False, fontsize=9.5)
 title(fig, "The filters remove ambient false calls, but diluted genes stay",
-      "False and true calls at 20% added soup (c = 6; Table 9 of the main report).\nr: how much commoner a gene is in the added soup than in the cells.")
+      "False and true calls at 20% added soup (c = 6; Table 9 of the main report).\nr: how much more common a gene is in the added soup than in the cells.")
 save(fig, "fig_false_call_kinds")
 print("done")

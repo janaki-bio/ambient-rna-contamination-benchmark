@@ -35,7 +35,7 @@ for i,(lab,f) in enumerate([("f = 0",0),("f = 0.02",0.02),("f = 0.05",0.05),("f 
     t(bx+bw+12,yy+15,["no extra soup (baseline)","2% added soup","5%","10%","20%"][i],13,c=INK2)
 t(bx,by+5*30+14,"cell's own RNA",13,c=INK2); circ(bx-10,by+5*30+9,6,CELL)
 t(bx+150,by+5*30+14,"added soup",13,c=INK2); circ(bx+140,by+5*30+9,6,SOUP)
-t(bx+270,by+5*30+14,"2-5% is typical of real group differences; 10-20% is severe.",13,c=INK2)
+t(bx+270,by+5*30+14,"2-5% is close to one real dataset (Tal1); 10-20% is severe.",13,c=INK2)
 y=by+5*30+40; sep(y)
 
 # ---- c ----
@@ -58,14 +58,14 @@ y=cy+125; sep(y)
 # ---- r ----
 y+=40
 head(y,"r","How soup-like a gene is, which decides its class",
-     "r = gene's share in the added soup ÷ gene's share in the cell type. r = 10: ten times commoner in the soup.")
+     "r = gene's share in the added soup ÷ gene's share in the cell type. r = 10: ten times more common in the soup.")
 lx=90; lw=780; ly=y+95
 pos={0:0,1:0.22,3:0.42,10:0.66,"max":1.0}
 def X(k): return lx+lw*pos[k]
-segs=[(0,1,"#DCE8F7","Class A","Real change,","not ambient"),
+segs=[(0,1,"#DCE8F7","Class A","Planted difference,","not soup-rich"),
       (1,3,"#EEEEEE","Not planted","","(ordinary genes)"),
-      (3,10,"#E3DAF5","Class C","Real change, ambient","(moderately): hardest case"),
-      (10,"max","#F7D9DD","Class B","No change, ambient","(strongly)")]
+      (3,10,"#E3DAF5","Class C","Planted difference,","moderately soup-rich"),
+      (10,"max","#F7D9DD","Class B","No planted difference,","strongly soup-rich")]
 for a,b,col,name,l1,l2 in segs:
     r(X(a),ly-34,X(b)-X(a),34,col)
     mx=(X(a)+X(b))/2

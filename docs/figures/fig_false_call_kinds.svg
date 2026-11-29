@@ -270,7 +270,7 @@ z
 " style="fill: #eb6834; stroke: #eb6834; stroke-linejoin: miter"/>
     </g>
     <g id="text_20">
-     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="176.0252" y="95.301031" transform="rotate(-0 176.0252 95.301031)">Ambient genes (r ≥ 1)</text>
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="176.0252" y="95.301031" transform="rotate(-0 176.0252 95.301031)">Genes commoner in the soup (r ≥ 1)</text>
     </g>
     <g id="patch_18">
      <path d="M 149.4252 109.551773 
@@ -284,26 +284,26 @@ z
      <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="176.0252" y="109.551773" transform="rotate(-0 176.0252 109.551773)">Diluted genes (r &lt; 1)</text>
     </g>
     <g id="patch_19">
-     <path d="M 301.129809 95.301031 
-L 320.129809 95.301031 
-L 320.129809 88.651031 
-L 301.129809 88.651031 
+     <path d="M 369.696059 95.301031 
+L 388.696059 95.301031 
+L 388.696059 88.651031 
+L 369.696059 88.651031 
 z
 " style="fill: #e87ba4; stroke: #e87ba4; stroke-linejoin: miter"/>
     </g>
     <g id="text_22">
-     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="327.729809" y="95.301031" transform="rotate(-0 327.729809 95.301031)">Planted, wrong direction</text>
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="396.296059" y="95.301031" transform="rotate(-0 396.296059 95.301031)">Planted, wrong direction</text>
     </g>
     <g id="patch_20">
-     <path d="M 301.129809 109.551773 
-L 320.129809 109.551773 
-L 320.129809 102.901773 
-L 301.129809 102.901773 
+     <path d="M 369.696059 109.551773 
+L 388.696059 109.551773 
+L 388.696059 102.901773 
+L 369.696059 102.901773 
 z
 " style="fill: #dcdbd6; stroke: #dcdbd6; stroke-linejoin: miter"/>
     </g>
     <g id="text_23">
-     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="327.729809" y="109.551773" transform="rotate(-0 327.729809 109.551773)">True calls</text>
+     <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start" x="396.296059" y="109.551773" transform="rotate(-0 396.296059 109.551773)">True calls</text>
     </g>
    </g>
   </g>
@@ -312,7 +312,7 @@ z
   </g>
   <g id="text_25">
    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(25.92 45.461385)">False and true calls at 20% added soup (c = 6; Table 9 of the main report).</text>
-   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(25.92 58.064256)">r: how much commoner a gene is in the added soup than in the cells.</text>
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(25.92 58.064256)">r: how much more common a gene is in the added soup than in the cells.</text>
   </g>
  </g>
  <defs>

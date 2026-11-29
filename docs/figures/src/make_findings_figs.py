@@ -71,9 +71,9 @@ ax.annotate("43 genes\n(about 1 in 8)", (2, 43.4), (0.0, 160), fontsize=10, colo
 ax.set_xticks(F); ax.set_xticklabels([f"{x}%" for x in F])
 ax.set_xlim(-0.5, 20.4); ax.set_ylim(-35, 400)
 ax.set_xlabel("Extra soup added to group B (f)")
-ax.set_ylabel("Excess false differences\n(class B, above own baseline)", fontsize=9.5)
+ax.set_ylabel("Class B false differences\ncaused by the added soup", fontsize=9.5)
 title(fig, "Without correction, false differences pile up",
-      "Class B: 351-382 per split, excess over each method's own run with no added soup.\nNo real change; common in the extra ambient RNA. c = 6, mean of 5 seeds.")
+      "Class B: 351-382 pairs per split, counted above each method's own run without added soup.\nNo planted difference; common in the added soup. c = 6, mean of 5 splits.")
 save(fig, "fig_false_positives")
 
 # ---------- 2. Observed FDP vs extra soup ----------
@@ -125,13 +125,13 @@ for i, (m, u, d) in enumerate(zip(methods, up, down)):
     ax.text(d + 0.01, y - h / 2, f"{d:.2f}", va="center", fontsize=9.5, color=INK)
 ax.set_yticks(range(len(methods))); ax.set_yticklabels(methods[::-1], color=INK)
 ax.set_xlim(0, 1.08); ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0]); ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
-ax.set_xlabel("Planted real changes still found")
+ax.set_xlabel("Planted differences still found")
 from matplotlib.patches import Patch
 ax.legend(handles=[Patch(color=UPC, label="Made higher in group B"), Patch(color=DNC, label="Made lower in group B")],
           loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, frameon=False, fontsize=10)
 ax.set_ylim(-0.6, len(methods) - 0.4)
 title(fig, "Soup hides genes made lower in group B",
-      "Real-change ambient genes (class C), 20% extra soup.\nc = 6, mean of 5 seeds.")
+      "Soup-rich genes with a planted difference (class C), 20% added soup.\nc = 6, mean of 5 splits.")
 save(fig, "fig_real_changes")
 
 # ---------- 4. Composition mismatch: small multiples ----------
@@ -156,13 +156,13 @@ for ax, (name, vals, col) in zip(axes, data):
     ax.axhline(5, color=MUTED, lw=1, ls=(0, (2, 2)))
     if col == FILT:
         ax.text(1.5, 20, "0-2 at every level", ha="center", fontsize=8.5, color=INK2)
-axes[0].set_ylabel("Excess false differences\n(class B, above own baseline)", fontsize=9)
+axes[0].set_ylabel("Class B false differences\ncaused by the added soup", fontsize=9)
 axes[0].set_ylim(0, 300)
 fig.text(0.525, 0.09, "Red-blood-cell share of the soup that reached the cells (the soup in empty droplets was always 50% red-blood-cell RNA)",
          ha="center", color=INK2, fontsize=10)
 fig.text(0.525, 0.04, "0% = cells got none of the red-cell RNA;  100% = cells got only red-cell RNA.  The amount of soup is fixed at 10%; only its make-up changes.",
          ha="center", color=INK2, fontsize=9.5)
 title(fig, "When the soup in cells differs from the soup in empty droplets, corrections can fail",
-      "Excess no-change ambient genes (class B) falsely reported as different. 10% added soup, c = 6, mean of 5 seeds.\nDashed line: 5 genes. A 50% share would be a match (the main benchmark).")
+      "Class B false differences caused by the added soup. 10% added soup, c = 6, mean of 5 splits.\nDashed line: 5 genes. A 50% share would be matching soup (the main benchmark).")
 save(fig, "fig_mismatch")
 print("done")

@@ -438,7 +438,7 @@ z
    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0b0b0b" x="25.92" y="29.357813" transform="rotate(-0 25.92 29.357813)">Equal amounts of soup still produced false calls for two tools</text>
   </g>
   <g id="text_41">
-   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(25.92 52.085385)">Null runs: no real changes, both groups given extra soup at 5% (c = 6). A tool fails with 3 or more extra runs</text>
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(25.92 52.085385)">Null runs: no planted differences, both groups given extra soup at 5% (c = 6). A tool fails with 3 or more extra runs</text>
    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #52514e" transform="translate(25.92 64.688256)">than with no added soup. Giving every sample the same added soup removed most of the extra calls.</text>
   </g>
  </g>

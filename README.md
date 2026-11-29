@@ -70,8 +70,7 @@ Classes are set per cell type and per split, before any method runs. Genes outsi
 
 ---
 
-<details>
-<summary><h2>The problem</h2></summary>
+## The problem
 
 <p align="center">
   <img src="docs/figures/ambient_problem.svg" alt="Diagram. Top: droplets from group B hold more ambient RNA than droplets from group A, so an ambient gene such as hemoglobin looks higher in group B although the cells never changed. Bottom: correction tools estimate the ambient RNA from empty droplets and subtract it; this works when the ambient RNA in empty droplets matches the ambient RNA in cells, and fails when it differs strongly." width="820">
@@ -79,27 +78,19 @@ Classes are set per cell type and per split, before any method runs. Genes outsi
 
 Soup in a droplet with a cell is counted as if the cell had made it, and false differences between groups carrying different amounts have been reported in studies of mouse embryos, asthma, COVID-19 and dengue (see the [literature review](docs/reports/phase0_report.md)). Tools such as SoupX, DecontX, CellBender and FastCAR remove soup and are often run by default. **But removing soup does not guarantee a correct comparison:** a tool can leave a little soup behind, or remove some real signal. In the studies reviewed (a targeted search), none combined planted, known differences; sample-level group comparisons; deliberately uneven contamination between groups; and correction tools and gene filters tested side by side.
 
-</details>
-
-<details>
-<summary><h2>How the benchmark works</h2></summary>
+## How the benchmark works
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, plant differences: 540 genes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer: false differences caused by the added soup (class B) and planted differences kept (class C). A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
 The samples come from a public mouse embryo atlas ([Pijuan-Sala et al. 2019](#references)); the 5 random splits are called seeds in the reports. Of the 540 planted differences per split, 140 are in moderately soup-rich genes (class C). The benchmark scores two things: the false differences caused by the added soup in class B genes, and whether the planted differences in class C genes are found in the right direction.
 
-The [decision log](docs/decision_log.md) records, with dates, when each judged statement and pass/fail rule was set and what results had been seen at the time. Analyses added after results were known are labelled post hoc in the reports.
-
-</details>
-
-<details>
-<summary><h3>The added soup</h3></summary>
+### The added soup
 
 <p align="center"><img src="docs/figures/soup_mix.svg" alt="Diagram in two rows. Top, what the benchmark adds to group B: an added soup, half soup like the sample's own and half soup from burst red blood cells, goes into the empty droplets (soup only, where tools learn the soup) and into the droplets with a cell (the cell's own RNA plus soup); correction tools assume the soup in cells has the same mix as the soup in empty droplets. Bottom, at 10% added soup: with the same mix (main benchmark), tools subtract the mix they learned, which matches the cells' soup, and 2 or fewer class B false differences are left; with a different mix (mismatch test), the cells get no red-blood-cell soup, tools subtract the wrong mix, and 160-182 are left, against 205 without correction." width="820"></p>
 
 The added soup is half each sample's own soup, so it looks like that sample's real soup, and half red-blood-cell RNA, to imitate a fragile cell type bursting more in one group. Red-blood-cell RNA is already in these samples' original soup, and its hemoglobin genes are almost absent from the four tested cell types, which makes them clean test genes and gives marker-guided SoupX its markers. It goes into the empty droplets as well as the cells, because the tools learn the soup from empty droplets.
 
-</details>
+The [decision log](docs/decision_log.md) records, with dates, when each judged statement and pass/fail rule was set and what results had been seen at the time. Analyses added after results were known are labelled post hoc in the reports.
 
 ## Key findings
 
@@ -177,8 +168,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 - **CellBender was not tested,** because it needs a GPU at this data size.
 - **Clusters found from the data were checked under an earlier software image:** that stress test has not been rerun with the current image, whose clustering package (Seurat) changed version ([reproduction guide](docs/REPRODUCE.md)).
 
-<details>
-<summary><h2>Where to go next</h2></summary>
+## Where to go next
 
 | If you want to… | Start here |
 | --- | --- |
@@ -188,8 +178,6 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 | Inspect the code or rerun the benchmark | [Analysis scripts](analysis/README.md), [reproduction guide](docs/REPRODUCE.md) |
 
 Two optional reruns, about 5 and 6.5 hours, check that the pipeline reproduces the seed-1 reference outputs exactly; they do not test whether the conclusions hold for other data.
-
-</details>
 
 <details>
 <summary><h2>References</h2></summary>

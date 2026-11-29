@@ -95,7 +95,7 @@ The [decision log](docs/decision_log.md) records, with dates, when each judged s
 
 ## Key findings
 
-Terms are as defined under [How to read the numbers](#how-to-read-the-numbers). **Class B false differences** are the false differences caused by the added soup among class B genes; unless stated, values are means of the 5 splits. The evidence for each finding is in [FINDINGS.md](docs/FINDINGS.md), under the same number.
+Terms are as defined under [How to read the numbers](#how-to-read-the-numbers). **Class B false differences** are the false differences caused by the added soup among class B genes, and **matching soup** means the empty droplets hold the same soup mix as the cells; unless stated, values are means of the 5 splits. The evidence for each finding is in [FINDINGS.md](docs/FINDINGS.md), under the same number.
 
 **1. When the empty-droplet soup strongly misrepresented the soup in cells, correction left most class B false differences in place.** This is the main contribution. At 10% added soup, with cells receiving none of the red-blood-cell RNA that made up half of the empty-droplet soup, the four corrections left 160–182, against 205 without correction and 2 or fewer with matching soup.
 
@@ -110,7 +110,7 @@ Results depended on the method: at 5% added soup, with cells receiving 75% red-b
 
 The amount of added soup is fixed at 10% in every bar; only its make-up changes. The share of red-blood-cell RNA in the soup that reached the cells runs from 0% to 100%, while the soup in empty droplets always had 50%. The 50% setting, matching soup, is the main benchmark. The scorecard behind this figure, how to read it, and a worked example of what happens when a method subtracts the wrong profile are under [finding 1](docs/FINDINGS.md#1-when-the-empty-droplet-soup-misrepresents-the-soup-in-cells-correction-can-fail) in the full findings.
 
-**2. Without correction, extra soup made unchanged genes look higher, and diluted others so they looked lower.** At 2% added soup, 43 of the 351–382 class B pairs (about 1 in 8) became false differences, and at 20% added soup 99% did; at 20%, another 150–190 genes per split falsely looked lower, false decreases not reported in the studies reviewed.
+**2. Without correction, extra soup made unchanged genes look higher, and diluted others so they looked lower.** At 2% added soup, 43 of the 351–382 class B pairs (about 1 in 8) became false differences, and at 20% added soup 99% did; at 20%, another 150–190 genes per split falsely looked lower (post hoc), false decreases not reported in the studies reviewed.
 
 **3. With matching soup, four of five correction configurations removed nearly all class B false differences.** SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction left 5 or fewer at every level from 2% to 20% added soup, with 2–4% of their reported differences false; FastCAR, tested in the stress tests, left 54–67% of no correction's count.
 
@@ -128,13 +128,13 @@ Those false results at 20% added soup were mostly genes falsely lower from dilut
 <details>
 <summary>Higher against lower</summary>
 
-Without correction at 20% added soup, 100% of genes made higher in group B were found and 0% of those made lower. The losses differ by direction, so report genes made higher and lower separately.
+Without correction at 20% added soup, 100% of genes made higher in group B were found and 0% of those made lower. The corrections were more even but still lost more of the genes made lower: SoupX automatic, for example, found 70% of those made higher and 46% of those made lower. Report genes made higher and lower separately.
 
 </details>
 
 **6. Equal amounts of contamination did not always give a fair comparison.** With the same level of added soup in both groups and no planted differences, marker-guided SoupX and DecontX reported false differences in 6 and 7 of 40 runs (10 splits, the 5 main ones and 5 more, × 4 cell types), against 1 and 0 without added soup; with an identical soup mix in every sample, the extra false differences largely disappeared. The counts are small, so treat this as a warning, not a measured rate.
 
-**7. The warning check tested here did not reliably detect a mismatched soup.** It reached 66% sensitivity at 92% specificity per sample, below the 70% development bar; per comparison it flagged 53 of 57 failures but also 108 of 191 working comparisons. This is a negative result for this check, not proof that none can work.
+**7. The warning check tested here did not reliably detect a mismatched soup, and raised many false alarms.** It reached 66% sensitivity at 92% specificity per sample, below the 70% development bar; per comparison it flagged 53 of 57 failures but also 108 of 191 working comparisons, including all 67 mismatched comparisons where correction still worked. This is a negative result for this check, not proof that none can work.
 
 "Studies reviewed" means the [literature review](docs/reports/phase0_report.md) and section 7.5 of the [main report](docs/reports/phase4_report.md).
 

@@ -7,7 +7,10 @@ authors:
     given-names: Janaki
 repository-code: "https://github.com/janaki-bio/ambient-rna-contamination-benchmark"
 url: "https://github.com/janaki-bio/ambient-rna-contamination-benchmark"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
+version: 1.0.0
 keywords:
   - single-cell RNA-seq
   - ambient RNA

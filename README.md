@@ -1,6 +1,6 @@
 # Does ambient-RNA correction protect group comparisons in single-cell data?
 
-**In this benchmark, yes when the ambient RNA in empty droplets matches the ambient RNA in cells; often not when the two differ strongly.**
+**In this benchmark, yes when the ambient RNA in empty droplets matches the ambient RNA in cells; can fail badly when the two differ.**
 
 Four correction configurations (SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction) cut false differences caused by the added soup from 43–155 to 5 or fewer on average, at 2–5% added soup, when the soup in empty droplets matched the soup in the cells (matching soup). At 10% added soup they left 2 or fewer with matching soup, but 160–182, against 205 without correction, when the ambient RNA reaching the cells lacked the red-blood-cell RNA that made up half of the empty-droplet profile.
 

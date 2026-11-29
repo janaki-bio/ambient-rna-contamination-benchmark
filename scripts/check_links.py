@@ -20,7 +20,10 @@ files = [f for f in glob.glob("**/*.md", recursive=True) if not f.startswith(".g
 anchors = {}
 for f in files:
     seen, found = {}, set()
-    for h in re.findall(r"^#{1,6}\s+(.*)$", open(f, encoding="utf-8").read(), re.M):
+    text = open(f, encoding="utf-8").read()
+    # Markdown headings, and HTML headings (used inside <summary> for fold-out sections)
+    heads = re.findall(r"^#{1,6}\s+(.*)$|<h[1-6][^>]*>(.*?)</h[1-6]>", text, re.M)
+    for h in (m or html for m, html in heads):
         b = slug(h)
         n = seen.get(b, 0)
         seen[b] = n + 1

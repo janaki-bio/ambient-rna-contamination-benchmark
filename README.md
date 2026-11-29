@@ -54,10 +54,8 @@ The table shows the main benchmark at 2–5% added soup in group B, with matchin
 
 ---
 
-## The problem
-
 <details>
-<summary><b>Show the problem</b></summary>
+<summary><h2>The problem</h2></summary>
 
 <p align="center">
   <img src="docs/figures/ambient_problem.svg" alt="Diagram. Top: droplets from group B hold more ambient RNA than droplets from group A, so an ambient gene such as hemoglobin looks higher in group B although the cells never changed. Bottom: correction tools estimate the ambient RNA from empty droplets and subtract it; this works when the ambient RNA in empty droplets matches the ambient RNA in cells, and fails when it differs strongly." width="820">
@@ -67,10 +65,8 @@ Soup in a droplet with a cell is counted as if the cell had made it, and false d
 
 </details>
 
-## How the benchmark works
-
 <details>
-<summary><b>Show how the benchmark works: design, added soup, gene classes</b></summary>
+<summary><h2>How the benchmark works</h2></summary>
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, plant differences: 540 genes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer: false differences caused by the added soup (class B) and planted differences kept (class C). A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
@@ -148,10 +144,8 @@ Without correction at 20% added soup, 100% of genes made higher in group B were 
 
 "Studies reviewed" means the [literature review](docs/reports/phase0_report.md) and section 7.5 of the [main report](docs/reports/phase4_report.md).
 
-## What this means if you compare groups in single-cell data
-
 <details>
-<summary><b>Show the guidance</b></summary>
+<summary><h2>What this means if you compare groups in single-cell data</h2></summary>
 
 This guidance comes from one dataset under favourable conditions, so treat it as things to check, not rules.
 
@@ -181,10 +175,8 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 - **CellBender was not tested,** because it needs a GPU at this data size.
 - **Clusters found from the data were checked under an earlier software image:** that stress test has not been rerun with the current image, whose clustering package (Seurat) changed version ([reproduction guide](docs/REPRODUCE.md)).
 
-## Where to go next
-
 <details>
-<summary><b>Show where to go next</b></summary>
+<summary><h2>Where to go next</h2></summary>
 
 | If you want to… | Start here |
 | --- | --- |
@@ -197,10 +189,8 @@ Two optional reruns, about 5 and 6.5 hours, check that the pipeline reproduces t
 
 </details>
 
-## References
-
 <details>
-<summary><b>Show the references</b></summary>
+<summary><h2>References</h2></summary>
 
 Methods and data used in the benchmark. The full literature review is in the [Phase 0 report](docs/reports/phase0_report.md#references).
 
@@ -213,10 +203,8 @@ Methods and data used in the benchmark. The full literature review is in the [Ph
 
 </details>
 
-## Citation, licence and contact
-
 <details>
-<summary><b>Show citation, licence, contact and use of AI tools</b></summary>
+<summary><h2>Citation, licence and contact</h2></summary>
 
 A manuscript is in preparation: Janaki Balasubramanian, *Ambient RNA correction can leave false group differences when empty droplets misrepresent contamination: a ground-truth benchmark*. An archived release with a DOI will follow. Until then, please cite this repository; GitHub's "Cite this repository" button gives the details from `CITATION.cff`.
 

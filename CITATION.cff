@@ -11,6 +11,15 @@ url: "https://github.com/janaki-bio/ambient-rna-contamination-benchmark"
 # One licence here, because Zenodo's import rejects a list.
 license: MIT
 version: 1.0.0
+date-released: "2026-11-29"
+doi: 10.5281/zenodo.24650593
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24650593
+    description: All versions (resolves to the latest release).
+  - type: doi
+    value: 10.5281/zenodo.24650594
+    description: Version 1.0.0.
 abstract: >-
   A ground-truth benchmark of ambient-RNA correction for sample-level group
   comparisons in single-cell RNA-seq. Known differences are planted in 11

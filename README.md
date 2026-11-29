@@ -1,5 +1,7 @@
 # Does ambient-RNA correction protect group comparisons in single-cell data?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24650593.svg)](https://doi.org/10.5281/zenodo.24650593)
+
 **In this benchmark, yes when the ambient RNA in empty droplets matches the ambient RNA in cells; can fail badly when the two differ.**
 
 Four correction configurations (SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction) cut false differences caused by the added soup from 43–155 to 5 or fewer on average, at 2–5% added soup, when the soup in empty droplets matched the soup in the cells (matching soup). At 10% added soup they left 2 or fewer with matching soup, but 160–182, against 205 without correction, when the ambient RNA reaching the cells lacked the red-blood-cell RNA that made up half of the empty-droplet profile.
@@ -196,7 +198,9 @@ Methods and data used in the benchmark. The full literature review is in the [Ph
 <details>
 <summary><h2>Citation, licence and contact</h2></summary>
 
-A manuscript is in preparation: Janaki Balasubramanian, *Ambient RNA correction can leave false group differences when empty droplets misrepresent contamination: a ground-truth benchmark*. An archived release with a DOI will follow. Until then, please cite this repository; GitHub's "Cite this repository" button gives the details from `CITATION.cff`.
+To cite this benchmark, cite the archived release: Balasubramanian J. (2026). *Does ambient-RNA correction protect group comparisons in single-cell data? A ground-truth benchmark* (v1.0.0). Zenodo. [doi:10.5281/zenodo.24650593](https://doi.org/10.5281/zenodo.24650593). This DOI always points to the latest version; GitHub's "Cite this repository" button gives the same details from `CITATION.cff`.
+
+A manuscript is in preparation: Janaki Balasubramanian, *Ambient RNA correction can leave false group differences when empty droplets misrepresent contamination: a ground-truth benchmark*.
 
 **Licence.** Code, including the figure scripts in `docs/figures/src/`: MIT License (see `LICENSE`). All other content of `docs/`: CC BY 4.0 (see `LICENSE-docs`).
 

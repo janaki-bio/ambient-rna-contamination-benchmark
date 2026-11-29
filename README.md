@@ -11,7 +11,7 @@ Four correction configurations (SoupX automatic, SoupX marker-guided, DecontX an
 
 **What was tested.** Cells that break open during sample preparation release RNA, called ambient RNA or soup, which every droplet captures, empty or not. When one group of samples carries more of it than the other, genes common in that RNA can look higher in that group even though the cells have not changed. Hemoglobin RNA from broken red blood cells is the classic example. The benchmark starts from 11 healthy mouse embryo samples, splits them into two groups, plants known differences in the cells' own RNA, and adds ambient RNA to one group only. Every method then feeds the same sample-level (pseudobulk) comparison, which is scored against the planted answer. The added soup comes on top of the ambient RNA each sample already had (the original soup), and the known answer covers the planted differences and the added soup, not the original soup ([how the added soup is built](#how-the-benchmark-works)).
 
-The table shows the main benchmark at 2–5% added soup in group B, with matching soup and cells picking up six times as much soup as an empty droplet (c = 6). Class B: soup-rich genes with no planted difference; hemoglobin is the clearest case, but hemoglobin genes are left out of the scores (see below). Class C: moderately soup-rich genes with a planted difference ([gene classes](#how-the-benchmark-works)).
+The table shows the main benchmark at 2–5% added soup in group B, with matching soup and cells picking up six times as much soup as an empty droplet (c = 6). Class B: soup-rich genes with no planted difference; hemoglobin is the clearest case, but hemoglobin genes are left out of the scores (see below). Class C: moderately soup-rich genes with a planted difference ([gene classes](#gene-classes)).
 
 | Approach | Class B: false differences caused by the added soup (number, of 351–382 gene–cell-type pairs per split) | Share of all reported differences that were false (%) | Class C: planted differences still found (%) |
 | --- | --- | --- | --- |
@@ -20,6 +20,23 @@ The table shows the main benchmark at 2–5% added soup in group B, with matchin
 | OSCA gene filters | 0 | 4–8% | 0–6% (the genes are removed) |
 
 \*No correction's higher recovery is lopsided: at 2% added soup it found 86% of genes made higher in group B but only 63% of those made lower. The corrections were more even ([details](docs/FINDINGS.md#5-corrections-keep-only-some-planted-differences-in-soup-rich-genes-and-differ-in-which)).
+
+### Gene classes
+
+Groups A and B are the samples being compared. Classes A, B and C are kinds of genes; the letters are unrelated.
+
+| Class | Planted difference? | How soup-rich (r: share in the added soup ÷ share in the cell type) | A good method reports |
+| --- | --- | --- | --- |
+| **A** | Yes | No more common in the soup (r ≤ 1) | The difference (the easy case) |
+| **B** | No | At least 10 times (r ≥ 10), with at least 10 expected added counts per group B sample at 10% added soup. Example: hemoglobin in non-blood cells (not scored) | No difference; reporting one is a false positive |
+| **C** | Yes | 3 to 10 times (3 ≤ r < 10) | The difference, despite the soup (the hardest case; filters may discard it) |
+
+Classes are set per cell type and per split, before any method runs. Genes outside these classes, including those between classes A and C (1 < r < 3), are also checked for false results. The figure below explains r and the other settings the reports use: f (how much extra soup), c (how much soup a cell picks up) and w_cell (soup mismatch).
+
+<details>
+<summary><b>Show the settings explained (f, c, r, w_cell, scenario names)</b></summary>
+<p align="center"><img src="docs/figures/parameters_explained.svg" alt="Explainer of f, c, r, w_cell and scenario names" width="820"></p>
+</details>
 
 ### How to read the numbers
 
@@ -51,7 +68,6 @@ The table shows the main benchmark at 2–5% added soup in group B, with matchin
 > [!NOTE]
 > **Hemoglobin genes are left out of the scores,** because two methods are told that hemoglobin genes are pure soup, which would give them an unfair advantage on exactly those genes. This also hides a cost: marker-guided SoupX widened or reversed some hemoglobin differences (section 5.6 of the [main report](docs/reports/phase4_report.md#56-correction-on-marker-genes)).
 
-
 ---
 
 <details>
@@ -70,30 +86,13 @@ Soup in a droplet with a cell is counted as if the cell had made it, and false d
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, plant differences: 540 genes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer: false differences caused by the added soup (class B) and planted differences kept (class C). A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
-The samples come from a public mouse embryo atlas ([Pijuan-Sala et al. 2019](#references)); the 5 random splits are called seeds in the reports. Of the 540 planted differences per split, 140 are in moderately soup-rich genes (class C below). The benchmark scores two things: the false differences caused by the added soup in class B genes, and whether the planted differences in class C genes are found in the right direction.
+The samples come from a public mouse embryo atlas ([Pijuan-Sala et al. 2019](#references)); the 5 random splits are called seeds in the reports. Of the 540 planted differences per split, 140 are in moderately soup-rich genes (class C). The benchmark scores two things: the false differences caused by the added soup in class B genes, and whether the planted differences in class C genes are found in the right direction.
 
 ### The added soup
 
 <p align="center"><img src="docs/figures/soup_mix.svg" alt="Diagram in two rows. Top, what the benchmark adds to group B: an added soup, half soup like the sample's own and half soup from burst red blood cells, goes into the empty droplets (soup only, where tools learn the soup) and into the droplets with a cell (the cell's own RNA plus soup); correction tools assume the soup in cells has the same mix as the soup in empty droplets. Bottom, at 10% added soup: with the same mix (main benchmark), tools subtract the mix they learned, which matches the cells' soup, and 2 or fewer class B false differences are left; with a different mix (mismatch test), the cells get no red-blood-cell soup, tools subtract the wrong mix, and 160-182 are left, against 205 without correction." width="820"></p>
 
 The added soup is half each sample's own soup, so it looks like that sample's real soup, and half red-blood-cell RNA, to imitate a fragile cell type bursting more in one group. Red-blood-cell RNA is already in these samples' original soup, and its hemoglobin genes are almost absent from the four tested cell types, which makes them clean test genes and gives marker-guided SoupX its markers. It goes into the empty droplets as well as the cells, because the tools learn the soup from empty droplets.
-
-### Gene classes
-
-Groups A and B are the samples being compared. Classes A, B and C are kinds of genes; the letters are unrelated.
-
-| Class | Planted difference? | How soup-rich (r: share in the added soup ÷ share in the cell type) | A good method reports |
-| --- | --- | --- | --- |
-| **A** | Yes | No more common in the soup (r ≤ 1) | The difference (the easy case) |
-| **B** | No | At least 10 times (r ≥ 10), with at least 10 expected added counts per group B sample at 10% added soup. Example: hemoglobin in non-blood cells (not scored) | No difference; reporting one is a false positive |
-| **C** | Yes | 3 to 10 times (3 ≤ r < 10) | The difference, despite the soup (the hardest case; filters may discard it) |
-
-Classes are set per cell type and per split, before any method runs. Genes outside these classes, including those between classes A and C (1 < r < 3), are also checked for false results. The figure below explains r and the other settings the reports use: f (how much extra soup), c (how much soup a cell picks up) and w_cell (soup mismatch).
-
-<details>
-<summary><b>Show the settings explained (f, c, r, w_cell, scenario names)</b></summary>
-<p align="center"><img src="docs/figures/parameters_explained.svg" alt="Explainer of f, c, r, w_cell and scenario names" width="820"></p>
-</details>
 
 The [decision log](docs/decision_log.md) records, with dates, when each judged statement and pass/fail rule was set and what results had been seen at the time. Analyses added after results were known are labelled post hoc in the reports.
 

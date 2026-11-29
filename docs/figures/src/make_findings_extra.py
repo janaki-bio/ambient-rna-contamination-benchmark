@@ -79,7 +79,7 @@ fig, ax = plt.subplots(figsize=(9, 4.4)); frame(fig)
 ax.set_facecolor(SURF); ax.grid(axis="x", color=GRID, lw=0.8); ax.set_axisbelow(True)
 ax.spines["left"].set_visible(False); ax.tick_params(length=0)
 fig.subplots_adjust(left=0.23, right=0.86, top=0.62, bottom=0.16)
-cats = [("Genes commoner in the soup (r ≥ 1)", ORANGE), ("Diluted genes (r < 1)", BLUE), ("Planted, wrong direction", MAGENTA), ("True calls", NEUTRAL)]
+cats = [("Genes more common in the soup (r ≥ 1)", ORANGE), ("Diluted genes (r < 1)", BLUE), ("Planted, wrong direction", MAGENTA), ("True calls", NEUTRAL)]
 for i, (lab, tot, amb, dil, wrong) in enumerate(rows):
     y = len(rows) - 1 - i
     parts = [amb / tot, dil / tot, wrong / tot, 1 - (amb + dil + wrong) / tot]

@@ -101,7 +101,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 - **The cost.** They also drop soup-rich genes with a planted difference (class C): 6% of those planted differences were kept at 2% extra soup, and almost none from 5% on.
 - **The blind spot.** Genes that falsely look lower (finding 2) do not look ambient, so the filters keep them. At 20% extra soup, 74–80% of the genes the filters still reported as different were false. At lower levels (2–5%) this stayed at 4–8%.
 
-<p align="center"><img src="figures/fig_false_call_kinds.svg" alt="Stacked bar chart of all genes reported as different at 20% added soup. No correction: 62% genes commoner in the soup, 12% diluted genes, 1% planted genes in the wrong direction, 25% true calls, of 1,632 calls. OSCA 10% filter: 77% diluted genes, 23% true calls, of 214. OSCA control-gene filter: 82% diluted genes, 18% true calls, of 182." width="700"></p>
+<p align="center"><img src="figures/fig_false_call_kinds.svg" alt="Stacked bar chart of all genes reported as different at 20% added soup. No correction: 62% genes more common in the soup, 12% diluted genes, 1% planted genes in the wrong direction, 25% true calls, of 1,632 calls. OSCA 10% filter: 77% diluted genes, 23% true calls, of 214. OSCA control-gene filter: 82% diluted genes, 18% true calls, of 182." width="700"></p>
 
 *At 20% added soup the filters remove the ambient false calls, but the diluted genes they cannot see make up most of what they still report (shares of seed-mean totals, Table 9 of the main report).*
 

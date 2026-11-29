@@ -1,6 +1,6 @@
 # Does ambient-RNA correction protect group comparisons in single-cell data?
 
-**In this benchmark, yes when the ambient RNA in empty droplets matches the ambient RNA in cells; often not when the two differ.**
+**In this benchmark, yes when the ambient RNA in empty droplets matches the ambient RNA in cells; often not when the two differ strongly.**
 
 Four correction configurations (SoupX automatic, SoupX marker-guided, DecontX and OSCA subtraction) cut false differences caused by the added soup from 43–155 to 5 or fewer on average, at 2–5% added soup, when the soup in empty droplets matched the soup in the cells (matching soup). At 10% added soup they left 2 or fewer with matching soup, but 160–182, against 205 without correction, when the ambient RNA reaching the cells lacked the red-blood-cell RNA that made up half of the empty-droplet profile.
 
@@ -132,7 +132,7 @@ Without correction at 20% added soup, 100% of genes made higher in group B were 
 
 </details>
 
-**6. Equal amounts of contamination did not always give a fair comparison.** With the same level of added soup in both groups and no planted differences, marker-guided SoupX and DecontX reported false differences in 6 and 7 of 40 runs (10 splits × 4 cell types), against 1 and 0 without added soup; with an identical soup mix in every sample, the extra false differences largely disappeared. The counts are small, so treat this as a warning, not a measured rate.
+**6. Equal amounts of contamination did not always give a fair comparison.** With the same level of added soup in both groups and no planted differences, marker-guided SoupX and DecontX reported false differences in 6 and 7 of 40 runs (10 splits, the 5 main ones and 5 more, × 4 cell types), against 1 and 0 without added soup; with an identical soup mix in every sample, the extra false differences largely disappeared. The counts are small, so treat this as a warning, not a measured rate.
 
 **7. The warning check tested here did not reliably detect a mismatched soup.** It reached 66% sensitivity at 92% specificity per sample, below the 70% development bar; per comparison it flagged 53 of 57 failures but also 108 of 191 working comparisons. This is a negative result for this check, not proof that none can work.
 
@@ -153,7 +153,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 ## Limitations
 
 - **One dataset:** 11 mouse embryo samples. Three of them (pool 24) are technical replicates of one cell suspension. The 5 random splits all reuse the same samples, so they are not independent, and the ranges over splits given throughout are not confidence intervals.
-- **Simulated contamination:** extra soup was added to real data, not produced in a lab.
+- **Simulated contamination:** extra soup was added to real data, not produced in a lab. Every cell received the same expected amount of added soup, whatever its size, and the planted differences were made in the cells only: in real data a gene that rises in a cell type also rises slightly in the soup, so correction could remove part of a true difference, which this benchmark does not test ([report §7.7](docs/reports/phase4_report.md#77-limitations)).
 - **Partial ground truth:** the known answer covers the planted differences and the added soup, not the original soup already in the samples.
 - **Best-case tool settings:** the tools were given the true cell types and true marker genes. Giving SoupX and DecontX clusters found from the data instead did not make their results worse; the other methods were not tested this way.
 - **No differences were planted in genes most common in soup (r ≥ 10), such as hemoglobin in non-blood cells,** so the benchmark says nothing about real changes in those genes.
@@ -161,6 +161,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 - **The 2–5% range comes from one dataset and one tool:** it matches the contamination difference SoupX estimated between groups in the Tal1 data, so it is not independent of a tool being tested.
 - **Tool failures at c = 1:** at 10% added soup, one sample's empty droplets grew too large for the tools' empty-droplet range, so five methods could not run in the 3 of 5 splits that put it in group B; their results there rest on 2 splits ([report §5.5](docs/reports/phase4_report.md#55-results-at-c--1-and-tool-failures)).
 - **The red-blood-cell share of the added soup was fixed at 50%** before any method was run and was not varied (only a check of class sizes tried other shares); the mismatch test varied only the share reaching the cells.
+- **One test for group differences:** every method fed the same pseudobulk edgeR test; other tests were not tried.
 - **CellBender was not tested,** because it needs a GPU at this data size.
 
 ## Where to go next

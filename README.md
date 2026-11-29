@@ -152,7 +152,7 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 
 ## Limitations
 
-- **One dataset:** 11 mouse embryo samples. Three of them (pool 24) are technical replicates of one cell suspension. The 5 random splits all reuse the same samples, so they are not independent, and the ranges over splits given throughout are not confidence intervals.
+- **One dataset:** 11 mouse embryo samples and four tested cell types; no second dataset was run. Three of them (pool 24) are technical replicates of one cell suspension. The 5 random splits all reuse the same samples, so they are not independent, and the ranges over splits given throughout are not confidence intervals.
 - **Simulated contamination:** extra soup was added to real data, not produced in a lab. Every cell received the same expected amount of added soup, whatever its size, and the planted differences were made in the cells only: in real data a gene that rises in a cell type also rises slightly in the soup, so correction could remove part of a true difference, which this benchmark does not test ([report §7.7](docs/reports/phase4_report.md#77-limitations)).
 - **Partial ground truth:** the known answer covers the planted differences and the added soup, not the original soup already in the samples.
 - **Best-case tool settings:** the tools were given the true cell types and true marker genes. Giving SoupX and DecontX clusters found from the data instead did not make their results worse; the other methods were not tested this way.
@@ -160,9 +160,11 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 - **Unknown capture rate:** how much soup a cell picks up compared with an empty droplet (c) is unknown, so two values were tested: c = 6, which matches SoupX's automatic estimates on a different dataset (Tal1), and c = 1, equal capture. The headline results are at c = 6.
 - **The 2–5% range comes from one dataset and one tool:** it matches the contamination difference SoupX estimated between groups in the Tal1 data, so it is not independent of a tool being tested.
 - **Tool failures at c = 1:** at 10% added soup, one sample's empty droplets grew too large for the tools' empty-droplet range, so five methods could not run in the 3 of 5 splits that put it in group B; their results there rest on 2 splits ([report §5.5](docs/reports/phase4_report.md#55-results-at-c--1-and-tool-failures)).
+- **One kind of mismatch:** the only mismatch tested was in red-blood-cell RNA. How often, and how strongly, the soup in empty droplets misrepresents the soup in cells in real data was not measured, so how much finding 1 matters in practice is unknown.
 - **The red-blood-cell share of the added soup was fixed at 50%** before any method was run and was not varied (only a check of class sizes tried other shares); the mismatch test varied only the share reaching the cells.
-- **One test for group differences:** every method fed the same pseudobulk edgeR test; other tests were not tried.
+- **One test for group differences:** every method fed the same pseudobulk edgeR test; other tests, and adding each sample's contamination to the model as a covariate, were not tried.
 - **CellBender was not tested,** because it needs a GPU at this data size.
+- **Clusters found from the data were checked under an earlier software image:** that stress test has not been rerun with the current image, whose clustering package (Seurat) changed version ([reproduction guide](docs/REPRODUCE.md)).
 
 ## Where to go next
 

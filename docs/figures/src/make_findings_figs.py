@@ -71,7 +71,7 @@ ax.annotate("43 genes\n(about 1 in 8)", (2, 43.4), (0.0, 160), fontsize=10, colo
 ax.set_xticks(F); ax.set_xticklabels([f"{x}%" for x in F])
 ax.set_xlim(-0.5, 20.4); ax.set_ylim(-35, 400)
 ax.set_xlabel("Extra soup added to group B (f)")
-ax.set_ylabel("Class B – false differences\ncaused by the added soup", fontsize=9.5)
+ax.set_ylabel("False differences caused by\nthe added soup (class B)", fontsize=9.5)
 title(fig, "Without correction, false differences pile up",
       "Class B: 351-382 pairs per split, counted above each method's own run without added soup.\nNo planted difference; common in the added soup. c = 6, mean of 5 splits.")
 save(fig, "fig_false_positives")
@@ -156,7 +156,7 @@ for ax, (name, vals, col) in zip(axes, data):
     ax.axhline(5, color=MUTED, lw=1, ls=(0, (2, 2)))
     if col == FILT:
         ax.text(1.5, 20, "0-2 at every level", ha="center", fontsize=8.5, color=INK2)
-axes[0].set_ylabel("Class B – false differences\ncaused by the added soup", fontsize=9)
+axes[0].set_ylabel("False differences caused by\nthe added soup (class B)", fontsize=9)
 axes[0].set_ylim(0, 300)
 fig.text(0.525, 0.09, "Red-blood-cell share of the soup that reached the cells (the soup in empty droplets was always 50% red-blood-cell RNA)",
          ha="center", color=INK2, fontsize=10)

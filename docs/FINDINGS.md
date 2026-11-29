@@ -88,7 +88,7 @@ Tools can misjudge the *amount* as well. Marker-guided SoupX measures it from he
 
 <p align="center"><img src="figures/fig_false_positives.svg" alt="Line chart: soup-rich genes with no planted difference (class B) falsely reported as different between groups rise from 0 to about 364 for no correction and to about 240 for FastCAR as extra soup rises from 0% to 20%; four corrections stay at 5 or fewer; OSCA filters stay at 0." width="700"></p>
 
-## 3. With a representative soup, correction tools remove almost all false differences
+## 3. With matching soup, correction tools remove almost all false differences
 
 - **Four configurations pass.** OSCA subtraction, both SoupX modes and DecontX kept false differences among class B genes to 5 or fewer at every level of added soup, on average over the 5 splits. The worst single split was 11, for SoupX automatic at 20%.
 - **Error rate on target.** Among all genes these four reported as different, 2–4% were false at every level of added soup, and 2–3% at 2–5%, against the nominal 5% used for every method.

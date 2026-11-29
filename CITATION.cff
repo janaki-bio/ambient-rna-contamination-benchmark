@@ -7,9 +7,9 @@ authors:
     given-names: Janaki
 repository-code: "https://github.com/janaki-bio/ambient-rna-contamination-benchmark"
 url: "https://github.com/janaki-bio/ambient-rna-contamination-benchmark"
-license:
-  - MIT
-  - CC-BY-4.0
+# Code: MIT (LICENSE). Documentation in docs/: CC BY 4.0 (LICENSE-docs).
+# One licence here, because Zenodo's import rejects a list.
+license: MIT
 version: 1.0.0
 abstract: >-
   A ground-truth benchmark of ambient-RNA correction for sample-level group

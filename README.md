@@ -9,9 +9,9 @@ Four correction configurations (SoupX automatic, SoupX marker-guided, DecontX an
 
 ## At a glance
 
-**What was tested.** Cells that break open during sample preparation release RNA, called ambient RNA or soup, which every droplet captures, empty or not. When one group of samples carries more of it than the other, genes common in that RNA can look higher in that group even though the cells have not changed. Hemoglobin RNA from broken red blood cells is the classic example. The benchmark starts from 11 healthy mouse embryo samples, splits them into two groups, plants known differences in the cells' own RNA, and adds ambient RNA to one group only. Every method then feeds the same sample-level (pseudobulk) comparison, which is scored against the planted answer. The added soup comes on top of the ambient RNA each sample already had (the original soup), and the known answer covers the planted differences and the added soup, not the original soup ([how the added soup is built](#the-added-soup)).
+**What was tested.** Cells that break open during sample preparation release RNA, called ambient RNA or soup, which every droplet captures, empty or not. When one group of samples carries more of it than the other, genes common in that RNA can look higher in that group even though the cells have not changed. Hemoglobin RNA from broken red blood cells is the classic example. The benchmark starts from 11 healthy mouse embryo samples, splits them into two groups, plants known differences in the cells' own RNA, and adds ambient RNA to one group only. Every method then feeds the same sample-level (pseudobulk) comparison, which is scored against the planted answer. The added soup comes on top of the ambient RNA each sample already had (the original soup), and the known answer covers the planted differences and the added soup, not the original soup ([how the added soup is built](#how-the-benchmark-works)).
 
-The table shows the main benchmark at 2–5% added soup in group B, with matching soup and cells picking up six times as much soup as an empty droplet (c = 6). Class B: soup-rich genes with no planted difference; hemoglobin is the clearest case, but hemoglobin genes are left out of the scores (see below). Class C: moderately soup-rich genes with a planted difference ([gene classes](#gene-classes)).
+The table shows the main benchmark at 2–5% added soup in group B, with matching soup and cells picking up six times as much soup as an empty droplet (c = 6). Class B: soup-rich genes with no planted difference; hemoglobin is the clearest case, but hemoglobin genes are left out of the scores (see below). Class C: moderately soup-rich genes with a planted difference ([gene classes](#how-the-benchmark-works)).
 
 | Approach | Class B: false differences caused by the added soup (number, of 351–382 gene–cell-type pairs per split) | Share of all reported differences that were false (%) | Class C: planted differences still found (%) |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ The table shows the main benchmark at 2–5% added soup in group B, with matchin
 | Term | What it means | Example |
 | --- | --- | --- |
 | **Original soup** | The ambient RNA each sample already had, in its cells and empty droplets, in both groups. It is not part of the known answer. | – |
-| **Added soup** | Extra ambient RNA put into group B only, on top of the original soup: half each sample's own ambient RNA and half red-blood-cell RNA, added to both the cells and the empty droplets. The level is the share of a typical group B cell's counts, after the addition, that comes from it ([why it is built this way](#the-added-soup)); a share, so levels compare across samples of different sizes and match the contamination fraction the tools estimate. | At 2% added soup, 2% of a typical group B cell's counts come from the added soup. The 2–5% range is similar to the contamination difference between groups that SoupX estimated in the real Tal1 data (1 to 4 percentage points). |
+| **Added soup** | Extra ambient RNA put into group B only, on top of the original soup: half each sample's own ambient RNA and half red-blood-cell RNA, added to both the cells and the empty droplets. The level is the share of a typical group B cell's counts, after the addition, that comes from it ([why it is built this way](#how-the-benchmark-works)); a share, so levels compare across samples of different sizes and match the contamination fraction the tools estimate. | At 2% added soup, 2% of a typical group B cell's counts come from the added soup. The 2–5% range is similar to the contamination difference between groups that SoupX estimated in the real Tal1 data (1 to 4 percentage points). |
 | **Planted difference** | A change made on purpose to the cells' own RNA in one group. It is true, and a good method should find it. | 540 per split, in 4 cell types; half made higher in group B, half lower. |
 | **Soup-rich gene** | A gene much commoner in the added soup than in the cell type: at least 10 times for class B, 3 to 10 times for class C. Set per cell type. | Hemoglobin in non-blood cells. |
 | **False differences** | All genes a method reports as different between groups that have no planted difference, plus planted genes reported in the wrong direction. Some happen even without added soup, from noise or from the method itself. | – |
@@ -56,13 +56,21 @@ The table shows the main benchmark at 2–5% added soup in group B, with matchin
 
 ## The problem
 
+<details>
+<summary><b>Show the problem</b></summary>
+
 <p align="center">
   <img src="docs/figures/ambient_problem.svg" alt="Diagram. Top: droplets from group B hold more ambient RNA than droplets from group A, so an ambient gene such as hemoglobin looks higher in group B although the cells never changed. Bottom: correction tools estimate the ambient RNA from empty droplets and subtract it; this works when the ambient RNA in empty droplets matches the ambient RNA in cells, and fails when it differs strongly." width="820">
 </p>
 
 Soup in a droplet with a cell is counted as if the cell had made it, and false differences between groups carrying different amounts have been reported in studies of mouse embryos, asthma, COVID-19 and dengue (see the [literature review](docs/reports/phase0_report.md)). Tools such as SoupX, DecontX, CellBender and FastCAR remove soup and are often run by default. **But removing soup does not guarantee a correct comparison:** a tool can leave a little soup behind, or remove some real signal. In the studies reviewed (a targeted search), none combined planted, known differences; sample-level group comparisons; deliberately uneven contamination between groups; and correction tools and gene filters tested side by side.
 
+</details>
+
 ## How the benchmark works
+
+<details>
+<summary><b>Show how the benchmark works: design, added soup, gene classes</b></summary>
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, plant differences: 540 genes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer: false differences caused by the added soup (class B) and planted differences kept (class C). A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
@@ -92,6 +100,8 @@ Classes are set per cell type and per split, before any method runs. Genes outsi
 </details>
 
 The [decision log](docs/decision_log.md) records, with dates, when each judged statement and pass/fail rule was set and what results had been seen at the time. Analyses added after results were known are labelled post hoc in the reports.
+
+</details>
 
 ## Key findings
 
@@ -140,6 +150,9 @@ Without correction at 20% added soup, 100% of genes made higher in group B were 
 
 ## What this means if you compare groups in single-cell data
 
+<details>
+<summary><b>Show the guidance</b></summary>
+
 This guidance comes from one dataset under favourable conditions, so treat it as things to check, not rules.
 
 - **Don't treat an uncorrected comparison as definitive when ambient RNA may differ between groups.** Here, 2% added soup made about 1 in 8 soup-rich genes with no planted difference look different.
@@ -149,6 +162,8 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 - **Ask whether the empty droplets represent the soup in the cells,** for example if a fragile cell type bursts unevenly or samples were prepared differently. None of the tools tested checks this, and the diagnostic tested here could not reliably detect it.
 - **Check that each tool's soup profile comes from real empty droplets.** Tools often treat droplets under about 100 UMIs as empty; in one pool here the empty-droplet peak sat at 516–588 UMIs.
 - **For marker-guided SoupX, check the marker genes in every sample's soup,** and treat disagreement with SoupX's automatic estimate as a warning, not proof of a mismatch.
+
+</details>
 
 ## Limitations
 
@@ -168,6 +183,9 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 
 ## Where to go next
 
+<details>
+<summary><b>Show where to go next</b></summary>
+
 | If you want to… | Start here |
 | --- | --- |
 | See all seven findings with their figures | [Key findings in full](docs/FINDINGS.md) |
@@ -177,7 +195,12 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 
 Two optional reruns, about 5 and 6.5 hours, check that the pipeline reproduces the seed-1 reference outputs exactly; they do not test whether the conclusions hold for other data.
 
+</details>
+
 ## References
+
+<details>
+<summary><b>Show the references</b></summary>
 
 Methods and data used in the benchmark. The full literature review is in the [Phase 0 report](docs/reports/phase0_report.md#references).
 
@@ -188,7 +211,12 @@ Methods and data used in the benchmark. The full literature review is in the [Ph
 - Chen Y., Chen L., Lun A.T.L., Baldoni P.L., Smyth G.K. (2025). edgeR v4: powerful differential analysis of sequencing data with expanded functionality and improved support for small counts and larger datasets. *Nucleic Acids Research* 53, gkaf018. [doi:10.1093/nar/gkaf018](https://doi.org/10.1093/nar/gkaf018)
 - Pijuan-Sala B. et al. (2019). A single-cell molecular map of mouse gastrulation and early organogenesis. *Nature* 566, 490–495. [doi:10.1038/s41586-019-0933-9](https://doi.org/10.1038/s41586-019-0933-9)
 
+</details>
+
 ## Citation, licence and contact
+
+<details>
+<summary><b>Show citation, licence, contact and use of AI tools</b></summary>
 
 A manuscript is in preparation: Janaki Balasubramanian, *Ambient RNA correction can leave false group differences when empty droplets misrepresent contamination: a ground-truth benchmark*. An archived release with a DOI will follow. Until then, please cite this repository; GitHub's "Cite this repository" button gives the details from `CITATION.cff`.
 
@@ -199,3 +227,5 @@ A manuscript is in preparation: Janaki Balasubramanian, *Ambient RNA correction 
 ### Use of AI tools
 
 Claude Code (Anthropic) was used to assist with figure-generation scripts, code review and repository documentation. The author designed the benchmark, wrote the analysis code, made and documented the analytical decisions in the decision log, and checked the code and results.
+
+</details>

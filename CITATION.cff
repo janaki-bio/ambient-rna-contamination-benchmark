@@ -11,6 +11,15 @@ license:
   - MIT
   - CC-BY-4.0
 version: 1.0.0
+abstract: >-
+  A ground-truth benchmark of ambient-RNA correction for sample-level group
+  comparisons in single-cell RNA-seq. Known differences are planted in 11
+  healthy mouse embryo samples, extra ambient RNA is added to one group, and
+  seven correction and filtering configurations (SoupX, DecontX, FastCAR,
+  OSCA) are scored against the known answer. Correction removed nearly all
+  soup-caused false differences when the ambient RNA in empty droplets
+  matched the ambient RNA in cells, and left most of them when the two
+  differed strongly.
 keywords:
   - single-cell RNA-seq
   - ambient RNA
@@ -18,3 +27,5 @@ keywords:
   - benchmark
   - SoupX
   - DecontX
+  - FastCAR
+  - OSCA

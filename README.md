@@ -66,7 +66,7 @@ Soup in a droplet with a cell is counted as if the cell had made it, and false d
 
 <p align="center"><img src="docs/figures/benchmark_pipeline.svg" alt="Diagram of how the benchmark works. Top row, build test data with a known answer: 1, 11 healthy mouse embryo samples with their empty droplets; 2, two fake groups A and B, balanced for age and batch, over 5 random splits; 3, plant differences: 540 genes in 4 cell types, half made higher in B and half lower; 4, extra soup added to group B, 0 to 20% of a typical cell's counts, half from red blood cells. Bottom row, test every method the same way: 5, handle the soup (no correction, two OSCA filters, OSCA subtraction, SoupX in two modes, DecontX, and FastCAR in the stress tests); 6, the same pseudobulk edgeR test for every method at a 5% false-discovery rate; 7, score against the known answer: false differences caused by the added soup (class B) and planted differences kept (class C). A dashed box notes the stress tests and the Phase 5 diagnostic." width="820"></p>
 
-The samples come from a public mouse embryo atlas (Pijuan-Sala et al. 2019); the 5 random splits are called seeds in the reports. Of the 540 planted differences per split, 140 are in moderately soup-rich genes (class C below). The benchmark scores two things: the false differences caused by the added soup in class B genes, and whether the planted differences in class C genes are found in the right direction.
+The samples come from a public mouse embryo atlas ([Pijuan-Sala et al. 2019](#references)); the 5 random splits are called seeds in the reports. Of the 540 planted differences per split, 140 are in moderately soup-rich genes (class C below). The benchmark scores two things: the false differences caused by the added soup in class B genes, and whether the planted differences in class C genes are found in the right direction.
 
 ### The added soup
 
@@ -176,6 +176,17 @@ This guidance comes from one dataset under favourable conditions, so treat it as
 | Inspect the code or rerun the benchmark | [Analysis scripts](analysis/README.md), [reproduction guide](docs/REPRODUCE.md) |
 
 Two optional reruns, about 5 and 6.5 hours, check that the pipeline reproduces the seed-1 reference outputs exactly; they do not test whether the conclusions hold for other data.
+
+## References
+
+Methods and data used in the benchmark. The full literature review is in the [Phase 0 report](docs/reports/phase0_report.md#references).
+
+- Young M.D., Behjati S. (2020). SoupX removes ambient RNA contamination from droplet-based single-cell RNA sequencing data. *GigaScience* 9, giaa151. [doi:10.1093/gigascience/giaa151](https://doi.org/10.1093/gigascience/giaa151)
+- Yang S. et al. (2020). Decontamination of ambient RNA in single-cell RNA-seq with DecontX. *Genome Biology* 21, 57. [doi:10.1186/s13059-020-1950-6](https://doi.org/10.1186/s13059-020-1950-6)
+- Berg M. et al. (2023). FastCAR: fast correction for ambient RNA to facilitate differential gene expression analysis in single-cell RNA-sequencing datasets. *BMC Genomics* 24, 722. [doi:10.1186/s12864-023-09822-3](https://doi.org/10.1186/s12864-023-09822-3)
+- Lun A. et al. (2021). Multi-Sample Single-Cell Analyses with Bioconductor, chapter 5: Problems with ambient RNA (the OSCA filters and subtraction). [Bioconductor book](https://bioconductor.org/books/3.13/OSCA.multisample/ambient-problems.html)
+- Chen Y., Chen L., Lun A.T.L., Baldoni P.L., Smyth G.K. (2025). edgeR v4: powerful differential analysis of sequencing data with expanded functionality and improved support for small counts and larger datasets. *Nucleic Acids Research* 53, gkaf018. [doi:10.1093/nar/gkaf018](https://doi.org/10.1093/nar/gkaf018)
+- Pijuan-Sala B. et al. (2019). A single-cell molecular map of mouse gastrulation and early organogenesis. *Nature* 566, 490–495. [doi:10.1038/s41586-019-0933-9](https://doi.org/10.1038/s41586-019-0933-9)
 
 ## Citation, licence and contact
 

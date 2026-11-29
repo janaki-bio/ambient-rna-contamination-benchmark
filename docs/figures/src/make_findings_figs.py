@@ -163,6 +163,6 @@ fig.text(0.525, 0.09, "Red-blood-cell share of the soup that reached the cells (
 fig.text(0.525, 0.04, "0% = cells got none of the red-cell RNA;  100% = cells got only red-cell RNA.  The amount of soup is fixed at 10%; only its make-up changes.",
          ha="center", color=INK2, fontsize=9.5)
 title(fig, "When the soup in cells differs from the soup in empty droplets, corrections can fail",
-      "Class B – false differences caused by the added soup. 10% added soup, c = 6, mean of 5 splits.\nDashed line: 5 genes. A 50% share would be matching soup (the main benchmark).")
+      "c = 6, mean of 5 splits. Dashed line: 5 genes.\nA 50% red-blood-cell share would be matching soup (the main benchmark).")
 save(fig, "fig_mismatch")
 print("done")
